@@ -41,7 +41,7 @@ img{max-width:100%}
 .sb{position:relative}.sb svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:var(--mu);stroke-width:2;stroke-linecap:round;pointer-events:none}
 .sb input{width:100%;border:0;background:var(--sf);box-shadow:var(--sh);border-radius:14px;padding:12px 14px 12px 42px;font:inherit;color:var(--ink)}
 .sb input:focus{outline:2px solid var(--g)}
-main{animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+main{animation:pageIn .38s cubic-bezier(.2,.75,.25,1)}@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
 .eb{margin:0 0 4px;opacity:.8;font-size:12.5px}
 .hb{display:flex;gap:8px;flex-wrap:wrap}
 .st{font-size:20px;font-weight:700;margin:32px 0 12px}
@@ -51,7 +51,7 @@ main{animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translate
 @media(hover:hover){.pc:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(20,35,26,.08),0 12px 26px rgba(20,35,26,.10)}}
 .th{background:var(--gs);display:grid;place-items:center;font-size:40px;aspect-ratio:4/3;overflow:hidden;position:relative}.th img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
 .pb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
-.pb h3{margin:0;font-size:15px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.pb h3{margin:0;font-size:15.5px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
 .pf{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto}
 .pr{font-weight:700;color:var(--m)}.pr em{font-style:normal;font-weight:400;color:var(--mu);font-size:12.5px}.pr s{color:var(--mu);font-weight:400;font-size:12px}.pr small{font-weight:500;font-size:12.5px;color:var(--mu)}
 .plus{width:38px;height:38px;border-radius:50%;border:0;background:var(--g);color:var(--on);font-size:22px;line-height:1;display:grid;place-items:center;flex:none}
@@ -74,7 +74,7 @@ footer{padding:26px 0 10px;color:var(--mu);font-size:13px;text-align:center;line
 .bar{position:fixed;left:0;right:0;bottom:0;padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));z-index:10;pointer-events:none}.bar[hidden]{display:none!important}
 .bar button{pointer-events:auto;display:flex;width:100%;max-width:684px;margin:0 auto;justify-content:space-between;border:0;background:var(--g);color:var(--on);border-radius:16px;padding:15px 20px;font-weight:700;font-size:16px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
 .sheet{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(5,15,9,.5);z-index:40;display:none;align-items:flex-end;justify-content:center}.sheet.on{display:flex}
-.pane{background:var(--bg);width:100%;max-width:720px;max-height:94%;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:up .25s ease}@keyframes up{from{transform:translateY(40px);opacity:0}}
+.pane{background:var(--bg);width:100%;max-width:720px;max-height:94%;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:up .25s ease;box-shadow:0 -12px 40px rgba(0,0,0,.15)}@keyframes up{from{transform:translateY(40px);opacity:0}}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:8px}.pane h3{margin:0;font-size:22px}
 .x{border:0;background:none;font-size:22px;width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center}.x:hover{background:var(--ln)}
 .sec{background:var(--sf);border-radius:16px;padding:14px 16px;margin-top:12px;box-shadow:var(--sh)}
@@ -108,13 +108,13 @@ footer{padding:26px 0 10px;color:var(--mu);font-size:13px;text-align:center;line
 .act{display:grid;grid-template-columns:1fr 54px;gap:8px}.act a{color:var(--on)}.wa{background:#1a7f43;color:#fff!important}.call{background:var(--m);display:grid;place-items:center;font-size:20px}
 .done{text-align:center;padding:20px 0}.done .ck{font-size:54px}.done h3{font-size:25px}
 .ono{font-size:22px;font-weight:700;letter-spacing:1px;color:var(--m)}
-.toast{position:fixed;left:50%;bottom:calc(var(--navh) + 90px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:99px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:86vw;text-align:center}.toast.on{opacity:1}
+.toast{position:fixed;left:50%;bottom:calc(var(--navh) + 90px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:99px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:86vw;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.18)}.toast.on{opacity:1}
 .cf{position:fixed;top:-20px;width:9px;height:13px;z-index:70;animation:fall 2.2s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.cf{display:none}.prog i{transition:none}main,.pane{animation:none}.pc{transition:none}button:active{transform:none}}
 
 /* ---- v3: quick-commerce layout ---- */
 body{padding-bottom:calc(var(--navh) + 104px)}
-.hd{position:static;background:var(--hero);color:#fff;padding:12px 0 34px;border-radius:0 0 28px 28px}
+.hd{position:static;background:linear-gradient(135deg,#124c32 0%,#1c7048 58%,#2b8057 100%);color:#fff;padding:12px 0 34px;border-radius:0 0 28px 28px;box-shadow:0 8px 26px rgba(10,40,25,.12)}
 .hd .logo{color:#fff;font-size:26px}.hd .logo b{color:#ffc9cf}
 .hd .ib,.hd .ctl button{color:#fff}.hd .ib:hover,.hd .ctl button:hover{background:rgba(255,255,255,.16)}
 .hd .sb input{background:#fff;color:#15231a;box-shadow:none}
@@ -139,10 +139,10 @@ body{padding-bottom:calc(var(--navh) + 104px)}
 .hm img:first-child{grid-row:span 2}
 @media(max-width:430px){.hero{grid-template-columns:1fr .82fr;gap:10px;padding:16px 14px}.hero h1{font-size:20px}.hero p{font-size:12.5px}.hm{height:126px}.hero .solid,.hero .ghost{padding:7px 12px;font-size:12.5px}}
 .bs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -18px 0;padding:0 18px;scrollbar-width:none}
-.bnr{flex:none;width:86%;max-width:400px;scroll-snap-align:center;border-radius:20px;color:#fff;padding:16px 16px 16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:128px}
+.bnr{flex:none;width:86%;max-width:400px;scroll-snap-align:center;border-radius:20px;color:#fff;padding:16px 16px 16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:150px;box-shadow:0 8px 22px rgba(0,0,0,.08);position:relative;overflow:hidden}
 .bnr h3{margin:0 0 3px;font-size:18px;line-height:1.3}.bnr p{margin:0 0 10px;font-size:13px;opacity:.92}
 .bnr button{border:0;background:#fff;color:#15231a;border-radius:99px;padding:6px 16px;font-weight:600;font-size:14px}
-.bnr img{width:92px;height:92px;object-fit:cover;border-radius:50%;flex:none;border:3px solid rgba(255,255,255,.45)}
+.bnr img{width:108px;height:108px;object-fit:cover;border-radius:50%;flex:none;border:3px solid rgba(255,255,255,.45);box-shadow:0 8px 22px rgba(0,0,0,.18)}
 .cr{display:flex;gap:14px;overflow-x:auto;margin:22px -18px 0;padding:0 18px 4px;scrollbar-width:none}
 .cr button{flex:none;width:76px;border:0;background:none;text-align:center;font-size:13px;line-height:1.3;padding:0}
 .cr button span{display:block}
@@ -164,6 +164,103 @@ body{padding-bottom:calc(var(--navh) + 104px)}
 .empty b{display:block;color:var(--ink);font-size:18px;margin:6px 0 2px}
 .ib[hidden],#nb[hidden],.bar[hidden],#cform[hidden],#done[hidden]{display:none!important}
 
+/* ---- polish: interactions & smart shopping / services (v7) ---- */
+.st{letter-spacing:-.35px}
+.pc:active{transform:scale(.975)}
+.pc .th img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.pc:hover .th img{transform:scale(1.055)}}
+.sheet{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.sa{min-height:40px;padding:8px 4px}
+.sb input.has-mic{padding-right:50px}
+.sb .mic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#4c5a50;padding:0}
+.sb .mic:active{background:rgba(21,35,26,.08)}
+.service-showcase{margin-top:26px}
+.service-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.service-tile{min-width:0;overflow:hidden;border-radius:16px;background:var(--sf);box-shadow:var(--sh);border:1px solid var(--ln)}
+.service-tile img{display:block;width:100%;height:112px;object-fit:cover}
+.service-tile div{padding:9px 10px 11px}
+.service-tile b{display:block;font-size:12px;line-height:1.35}
+.service-tile small{display:block;color:var(--mu);font-size:10px;line-height:1.4;margin-top:4px}
+@media(min-width:700px){.service-tile img{height:160px}.service-tile div{padding:13px}.service-tile b{font-size:14px}.service-tile small{font-size:12px}}
+@media(max-width:360px){.service-tiles{gap:7px}.service-tile img{height:88px}.service-tile div{padding:7px}.service-tile b{font-size:11px}.service-tile small{font-size:9px}}
+.smart-hub{margin:28px 0 6px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#123c2a,#1e6544 70%,#327c54);color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 32px rgba(18,60,42,.16)}
+.smart-hub:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-70px;top:-75px;box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.023);pointer-events:none}
+.smart-hub-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.smart-kicker{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#f5d49d}
+.smart-hub h2{font-size:21px;line-height:1.25;margin:5px 0}
+.smart-hub p{font-size:12px;color:#d9e8dc;margin:0;max-width:390px;line-height:1.45}
+.smart-star{font-size:28px;color:#f6c777;line-height:1}
+.smart-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px;position:relative;z-index:1}
+.smart-action{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:15px;padding:11px 12px;text-align:left;min-height:86px;display:flex;flex-direction:column;gap:3px}
+.smart-action:active{background:rgba(255,255,255,.17)}
+.smart-action .ico{font-size:18px;line-height:1.1}
+.smart-action b{font-size:13px;line-height:1.3}
+.smart-action small{font-size:10.5px;color:#d9e8dc;line-height:1.35}
+.smart-minirow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:11.5px;position:relative;z-index:1}
+.smart-minirow b{font-size:15px;color:#fff;white-space:nowrap}
+@media(min-width:560px){.smart-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.smart-action{min-height:92px}.smart-hub{padding:22px}}
+.v6-search-note{margin:8px 0 12px;padding:10px 13px;background:var(--gs);color:var(--g);border-radius:12px;font-size:12.5px;line-height:1.45}
+.v6-detail-tip{background:var(--gs);color:var(--g);border-radius:12px;padding:10px 12px;margin-top:14px;font-size:12.5px;line-height:1.45}
+.v6-upsell{margin-top:14px;padding:12px;background:var(--gs);border-radius:14px}
+.v6-upsell>b{font-size:13px}
+.v6-suggest{display:grid;gap:7px;margin-top:8px}
+.v6-suggest>div{display:grid;grid-template-columns:1fr auto 34px;align-items:center;gap:8px;font-size:12.5px}
+.v6-suggest .us{min-width:0}
+.v6-suggest .us b{display:block;font-size:13px;line-height:1.3}
+.v6-suggest .up{font-weight:700;color:var(--m);white-space:nowrap}
+.v6-suggest button{border:0;background:var(--g);color:var(--on);border-radius:50%;height:32px;width:32px;font-size:18px;line-height:1;padding:0}
+.v6-budget-number{font-size:30px;font-weight:700;color:var(--g);margin:16px 0 2px}
+.v6-range{width:100%;accent-color:var(--g);margin:8px 0 18px;min-height:32px}
+.v6-budget-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.v6-budget-stats>div{background:var(--gs);border-radius:13px;padding:12px}
+.v6-budget-stats small,.v6-budget-stats b{display:block}
+.v6-budget-stats small{color:var(--mu)}.v6-budget-stats b{font-size:18px;color:var(--g)}
+.v6-budget-advice{margin-top:12px;padding:12px;border:1px solid var(--ln);border-radius:12px;font-size:13px;line-height:1.5}
+.v6-idea-row{display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+.v6-idea-row:last-of-type{border-bottom:0}
+.v6-idea-row .mini{width:64px;height:64px;border-radius:12px;font-size:28px}
+.v6-idea-info{display:flex;flex:1;flex-direction:column;min-width:0}
+.v6-idea-info b{font-size:13.5px;line-height:1.3}
+.v6-idea-info small{color:var(--mu);font-size:11.5px}
+.v6-idea-info strong{color:var(--m);font-size:13px;font-weight:700}
+.v6-recent{margin-top:8px}
+.mini{width:56px;height:56px;border-radius:12px;overflow:hidden;flex:none;background:var(--gs);display:grid;place-items:center;font-size:24px}
+.mini img{width:100%;height:100%;object-fit:cover;display:block}
+.v7-panel{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:15px;margin:12px 0;box-shadow:var(--sh)}
+.v7-panel h4{margin:0 0 5px;font-size:16px}
+.v7-panel p{font-size:12.5px;color:var(--mu);margin:0 0 12px;line-height:1.5}
+.v7-field{width:100%;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink);padding:11px 12px;font:inherit;outline:none;min-height:44px}
+.v7-field:focus{border-color:var(--g);outline:2px solid var(--g);outline-offset:0}
+.v7-row{display:flex;gap:8px;align-items:center}.v7-row .v7-field{flex:1;min-width:0}
+.v7-btn{border:0;border-radius:12px;background:var(--g);color:var(--on);padding:11px 14px;font-weight:700;white-space:nowrap;min-height:44px}
+.v7-btn.alt{background:var(--gs);color:var(--g)}.v7-btn.warn{background:rgba(155,38,56,.12);color:var(--m)}
+.v7-listitem{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.v7-listitem:last-child{border:0}.v7-listitem .v7-name{flex:1;min-width:0}.v7-listitem small{display:block;color:var(--mu);font-size:11.5px}
+.v7-listitem .mini{width:54px;height:54px}
+.v7-check{width:22px;height:22px;accent-color:var(--g);flex:none;margin:0}
+.v7-pill{border-radius:99px;padding:4px 9px;background:var(--gs);color:var(--g);font-size:10px;font-weight:700;white-space:nowrap}
+.v7-recipe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.v7-recipe{border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;text-align:left;min-height:110px}
+.v7-recipe strong{display:block;margin:7px 0 2px;font-size:13.5px;line-height:1.3}.v7-recipe small{color:var(--mu);font-size:11px;line-height:1.35;display:block}
+.v7-progress{display:flex;gap:0;margin:18px 0 8px}
+.v7-step{flex:1;text-align:center;position:relative;font-size:10px;color:var(--mu);line-height:1.3;padding-top:28px}
+.v7-step:before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:var(--ln);position:absolute;top:0;left:50%;margin-left:-11px;z-index:1}
+.v7-step:after{content:"";height:3px;background:var(--ln);position:absolute;top:10px;left:-50%;right:50%}
+.v7-step:first-child:after{display:none}
+.v7-step.done{color:var(--g);font-weight:700}
+.v7-step.done:before,.v7-step.done:after{background:var(--g)}
+.v7-empty{padding:18px;text-align:center;color:var(--mu);font-size:12.5px;background:var(--bg);border-radius:13px;line-height:1.5}
+.v7-switchline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:13px}
+.v7-switchline:last-of-type{border-bottom:0}
+.v7-switch{width:44px;height:26px;flex:none;appearance:none;-webkit-appearance:none;background:var(--ln);border-radius:99px;position:relative;transition:background .2s;margin:0;cursor:pointer}
+.v7-switch:checked{background:var(--g)}
+.v7-switch:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s}
+.v7-switch:checked:after{left:21px}
+.v7-btn[disabled]{opacity:.45}
+.v7-recipe:active{background:var(--gs)}
+.v7-note{font-size:12px;color:var(--mu);margin-top:10px;line-height:1.5}
+.v7-list-hero{display:flex;align-items:center;gap:11px;padding:8px 0}
+
 /* ---- mobile compatibility fallbacks for older Android WebView ---- */
 @supports not (aspect-ratio:4/3){
  .th{height:0;padding-top:75%}
@@ -178,6 +275,10 @@ body{padding-bottom:calc(var(--navh) + 104px)}
  .tl{display:flex}.tl>div{flex:1}
  .hero{display:flex}.hero>div:first-child{flex:1.15;min-width:0}.hero>.hm{flex:.85;margin-left:10px}
  .hm{display:flex;flex-wrap:wrap;gap:6px}.hm img{width:calc(50% - 3px);height:calc(50% - 3px)}
+ .service-tiles,.smart-actions,.v6-budget-stats,.v7-recipe-grid{display:flex;flex-wrap:wrap;margin:-4px}
+ .service-tile,.smart-action,.v6-budget-stats>div,.v7-recipe{flex:1 1 42%;margin:4px;min-width:0}
+ .v6-suggest>div{display:flex;align-items:center}
+ .v6-suggest>div .us{flex:1;min-width:0}.v6-suggest>div .up{margin-left:8px}.v6-suggest>div button{margin-left:8px;flex:none}
 }
 @media(min-width:560px){@supports not (display:grid){.grid>.pc{width:calc(33.333% - 12px)}}}
 </style>
@@ -186,7 +287,7 @@ body{padding-bottom:calc(var(--navh) + 104px)}
 <div class="hd"><div class="wrap">
 <div class="hr"><button class="ib" id="back" hidden aria-label="Back" data-al="back">‹</button><a class="logo" href="#home" aria-label="Ahan Mart">আহান<b>মার্ট</b></a><div class="ctl"><button id="lang" aria-label="Switch language" data-al="lang">EN</button><button id="theme" aria-label="Toggle theme" data-al="theme">☾</button></div></div>
 <div id="loc"></div>
-<div class="sb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search" autocapitalize="off" spellcheck="false" aria-label="Search products" data-al="search"></div>
+<div class="sb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search" autocapitalize="off" spellcheck="false" aria-label="Search products" data-al="search"><button class="mic" id="voice" type="button" hidden aria-label="Voice search" data-al="voice">🎙</button></div>
 </div></div>
 <main class="wrap" id="main"></main>
 <footer class="wrap"><div data-t="ft"></div><div><a href="https://wa.me/8801939994578" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:01939994578">01939994578</a></div><small data-t="foot"></small></footer>
@@ -261,7 +362,19 @@ nl:"বিশেষ নির্দেশ (যেমন: ঝাল কম)",addo
 pl:"মাসের বাজার",plh:"পরিবারের সদস্য সংখ্যা বেছে নিন। এটি একটি শুরুর তালিকা – পরে কার্টে বদলাতে পারবেন।",ppl:n=>`${n} জন`,addall:"সব অর্ডারে যোগ করুন",
 dt:"ধন্যবাদ!",dd:"WhatsApp-এ অর্ডারটি পাঠিয়ে দিন, আমরা শিগগিরই যোগাযোগ করব।",ono:"অর্ডার নম্বর",newo:"নতুন অর্ডার",copyo:"অর্ডার কপি করুন",shared:"শেয়ার লিংক কপি হয়েছে",
 msg:"আসসালামু আলাইকুম, আহান মার্টে অর্ডার",nmL:"নাম",phL:"মোবাইল",adL:"ঠিকানা",md:"ধরন",plL:"পেমেন্ট",sl:"সময়",cu:"কুপন",nt:"নোট",u:{kg:"কেজি",L:"লিটার"},
-back:"পেছনে",close:"বন্ধ করুন",lang:"ভাষা বদলান",theme:"থিম বদলান",fava:"পছন্দে যোগ করুন",favr:"পছন্দ থেকে সরান",add:"অর্ডারে যোগ করুন",inc:"সংখ্যা বাড়ান",dec:"সংখ্যা কমান",callbtn:"আহান মার্টে কল করুন",search:"পণ্য খুঁজুন",sort:"সাজান",foot:"ছবি: Wikimedia Commons ও WordPress Photo Directory (CC0/CC)"},
+back:"পেছনে",close:"বন্ধ করুন",lang:"ভাষা বদলান",theme:"থিম বদলান",fava:"পছন্দে যোগ করুন",favr:"পছন্দ থেকে সরান",add:"অর্ডারে যোগ করুন",inc:"সংখ্যা বাড়ান",dec:"সংখ্যা কমান",callbtn:"আহান মার্টে কল করুন",search:"পণ্য খুঁজুন",sort:"সাজান",
+voice:"ভয়েস সার্চ",listening:"বলুন, কী খুঁজছেন",voiceErr:"ভয়েস সার্চ শুরু করা যায়নি।",
+smartKick:"স্মার্ট শপিং সহকারী",smartTitle:"আপনার বাজার, আরও সহজ",smartSub:"বাজেট, পছন্দ ও কার্ট অনুযায়ী সহায়ক পরামর্শ",budget:"বাজেট প্ল্যানার",budgetD:"টাকার মধ্যে বাজার সাজান",ideas:"স্মার্ট সাজেশন",ideasD:"কার্টের সাথে মানানসই পণ্য",recipes:"রেসিপি থেকে কার্ট",recipesD:"উপকরণ এক ট্যাপে যোগ",lists:"পরিবারের তালিকা",listsD:n=>`${n}টি বাকি আইটেম`,tracker:"অর্ডার ট্র্যাকার",trackerD:"ডেমো স্ট্যাটাস দেখুন",settings:"শপিং সেটিংস",settingsD:"বিকল্প পণ্য ও পছন্দ",basket:"আপনার বর্তমান কার্ট",
+recent:"সম্প্রতি দেখেছেন",clear:"মুছুন",tip:"স্মার্ট টিপ: কার্টে যোগ করার আগে পরিমাণ ও নোট ঠিক করে নিন।",upsell:"আপনার বাজারের সাথে নিতে পারেন",
+foundResults:n=>`স্মার্ট সার্চে ${n}টি মিল`,trySearch:"যেমন “নাস্তা”, “মুদি”, “চিকেন” লিখতে পারেন",chooseMeal:"একটি খাবার বেছে নিন। ক্যাটালগে থাকা মিল পাওয়া পণ্য দেখানো হবে—এটি রান্নার পরিমাণ বা পুষ্টি নির্দেশনা নয়।",recipeTitle:"রেসিপি থেকে বাজারের তালিকা",matchedTitle:"মিলেছে এমন পণ্য",recipeNote:"পণ্যের দাম ও প্রাপ্যতা ডেমো ক্যাটালগ অনুযায়ী; দাম ছাড়া পণ্যের দাম পরে জানানো হবে।",
+houseTitle:"পরিবারের বাজারের তালিকা",listNamePh:"যেমন: সাপ্তাহিক বাজার",addBtn:"যোগ",noLists:"এখনো কোনো তালিকা নেই। শুরু করতে একটি তৈরি করুন।",quickAdd:"ক্যাটালগ থেকে দ্রুত যোগ",itemNamePh:"পণ্যের নাম লিখুন",done:"সম্পন্ন",onList:"তালিকায় আছে",listCart:"তালিকার পণ্য কার্টে যোগ",listAddAria:"কার্টে যোগ করুন",delList:"তালিকা মুছুন",
+trackerTitle:"অর্ডার ট্র্যাকার",demoOrder:"ডেমো অর্ডার",trackerNote:"এটি কেবল UI প্রিভিউ। বাস্তব অবস্থান বা ডেলিভারি আপডেট নয়।",noTrack:"এখনো কোনো ডেমো অর্ডার নেই। একটি অর্ডার দিন এবং ডেমো ট্র্যাকিং দেখুন।",prev:"আগের ধাপ",next:"পরবর্তী ধাপ",
+settingsTitle:"শপিং পছন্দ",subs:"বিকল্প পণ্য সাজেশন",subsD:"কোনো আইটেম না থাকলে বিকল্প দেখানোর ডেমো পছন্দ",remember:"কার্ট মনে রাখুন",rememberD:"এই ডেমো ব্রাউজারে কার্ট সংরক্ষিত থাকে",backendNote:"বাস্তব স্টক, দাম, বিকল্প অনুমোদন এবং অ্যাকাউন্ট সিঙ্কের জন্য ব্যাকএন্ড প্রয়োজন।",
+serviceTitle:"আমাদের সেবা",svc1:"ঘরে বাজার ডেলিভারি",svc1d:"দৈনন্দিন বাজার, বাসায় পৌঁছে",svc2:"হোমমেড খাবার",svc2d:"তাজা রান্না ও রেডি ফুড",svc3:"অর্ডার সহায়তা",svc3d:"ফোন ও WhatsApp-এ যোগাযোগ",
+budgetTitle:"স্মার্ট বাজেট প্ল্যানার",budgetNote:"আপনার সর্বোচ্চ বাজেট সেট করুন। এটি ডেমো হিসাব—চূড়ান্ত মূল্য কার্টে দেখুন।",budgetBasket:"কার্ট",budgetLeft:"বাজেট বাকি",overBudget:"আপনার কার্ট বাজেটের চেয়ে বেশি। অপ্রয়োজনীয় আইটেম বা পরিমাণ কমিয়ে দেখুন।",inBudget:"ভালো! আপনার বর্তমান কার্ট বাজেটের মধ্যে আছে।",finish:"সম্পন্ন",
+ideasTitle:"স্মার্ট সাজেশন",ideasNote:"আপনার কার্টের ক্যাটাগরির সাথে মিল আছে এমন পণ্য। সব তথ্য ডেমো ক্যাটালগ থেকে।",ideasEmpty:"আরও সাজেশনের জন্য কার্টে পণ্য যোগ করুন।",
+recipeNames:["সবজি খিচুড়ি","সকালের নাস্তা","বিকেলের নাস্তা","পরিবারের রান্না","অতিথি আপ্যায়ন"],recipeDescs:["চাল · ডাল · তেল · মসলা","পরোটা · ডিম · হালিম","নাগেট · পরোটা · ফ্রাইটার্স","চাল · ডাল · তেল · মসলা","তান্দুরী · বটি · হালিম"],
+foot:"ছবি: Wikimedia Commons ও WordPress Photo Directory (CC0/CC)"},
 en:{dto:"Deliver to",adda:"Add delivery address",svf:"Food",svfd:"Ready & frozen",svm:"Mart",svmd:"Daily groceries",seeall:"See all",nvh:"Home",nvs:"Saved",nvo:"Orders",nvc:"Cart",chf:f=>`Delivery ৳${f}`,eta:"30–45 min",chfr:"Free over ৳500",b1t:"Free delivery over ৳500",b1s:"Homemade food at your door",b2t:"Coupon AHAN10 – 10% off",b2s:"Enter the code at checkout",b3t:"Monthly bazaar in one tap",b3s:"Rice, dal and oil for your household",noord:"No orders yet",noordd:"Browse the menu and place your first order.",stat:["Sent","Confirmed","Preparing","On the way"],stnote:"We will confirm your order on WhatsApp.",reorder:"Order again",adt2:"Address saved",sv:"Save",adh:"Where should we deliver?",greet:"Assalamu Alaikum",brw:"Browse menu",shop:"Start shopping",plan:"Plan monthly bazaar",opn:"Start",m1:"Your monthly bazaar, all in one place.",mp:"Rice, dal, oil, spices and household essentials—delivered to your door.",inf:"Delivery & payment",sr:"Search products…",tp:"Today's pick",plsub:"Pick your household size and get a staples list in one tap.",popt:"Popular right now",pays:"bKash · Nagad · Cash on delivery",res:"Search results",cq:"Have a coupon code?",ft:"Homemade food & everyday groceries",h1:"Your home bazaar, within your budget.",hp:"Homemade food, frozen items and everyday groceries – with no travel cost.",dn:"Delivery area and time are confirmed after you order. Free delivery above ৳500.",
 sorts:["Featured","Price: low to high","Price: high to low","Name"],
 cats:["Popular","Combos","Ready food","Frozen","Rice & dal","Oil & ghee","Spices","Toiletries","❤ Saved"],
@@ -277,7 +390,19 @@ nl:"Special request (e.g. less spicy)",addo:"Add to order",upd:"Update",rm:"Remo
 pl:"Monthly bazaar",plh:"Choose your household size. This is a starting list – adjust it in the cart.",ppl:n=>`${n} people`,addall:"Add all to order",
 dt:"Thank you!",dd:"Send the order on WhatsApp if you have not yet. We will contact you shortly.",ono:"Order number",newo:"New order",copyo:"Copy order",shared:"Link copied",
 msg:"Assalamu Alaikum, order for Ahan Mart",nmL:"Name",phL:"Mobile",adL:"Address",md:"Mode",plL:"Payment",sl:"Time",cu:"Coupon",nt:"Note",u:{kg:"kg",L:"L"},
-back:"Back",close:"Close",lang:"Switch language",theme:"Toggle theme",fava:"Save to favourites",favr:"Remove from favourites",add:"Add to order",inc:"Increase quantity",dec:"Decrease quantity",callbtn:"Call Ahan Mart",search:"Search products",sort:"Sort products",foot:"Photos: Wikimedia Commons & WordPress Photo Directory (CC0/CC)"}
+back:"Back",close:"Close",lang:"Switch language",theme:"Toggle theme",fava:"Save to favourites",favr:"Remove from favourites",add:"Add to order",inc:"Increase quantity",dec:"Decrease quantity",callbtn:"Call Ahan Mart",search:"Search products",sort:"Sort products",
+voice:"Voice search",listening:"Listening…",voiceErr:"Voice search could not start.",
+smartKick:"SMART SHOPPING ASSIST",smartTitle:"Make your shopping smarter",smartSub:"Helpful suggestions based on your basket and budget",budget:"Budget planner",budgetD:"Plan within your budget",ideas:"Smart suggestions",ideasD:"Items that complement your cart",recipes:"Recipe to cart",recipesD:"Add ingredients in one tap",lists:"Household lists",listsD:n=>`${n} items remaining`,tracker:"Order tracker",trackerD:"View demo status",settings:"Shopping settings",settingsD:"Substitutions & preferences",basket:"Your current basket",
+recent:"Recently viewed",clear:"Clear",tip:"Smart tip: set quantity and an item note before adding to your basket.",upsell:"Goes well with your basket",
+foundResults:n=>`Smart search found ${n} matching item${n>1?"s":""}`,trySearch:"Try “breakfast”, “grocery”, or “chicken”",chooseMeal:"Choose a meal. Matching catalogue items are shown; this is not a recipe quantity or nutrition guide.",recipeTitle:"Build a basket from a meal",matchedTitle:"Matching catalogue items",recipeNote:"Prices and availability follow the catalogue; unpriced items are quoted later.",
+houseTitle:"Household shopping lists",listNamePh:"e.g. Weekly groceries",addBtn:"Add",noLists:"No lists yet. Create one to get started.",quickAdd:"Quick add from catalogue",itemNamePh:"Enter an item name",done:"Done",onList:"On your list",listCart:"Add list items to basket",listAddAria:"Add to basket",delList:"Delete list",
+trackerTitle:"Order tracker",demoOrder:"DEMO ORDER",trackerNote:"This is a UI preview only, not a live location or delivery update.",noTrack:"No demo order yet. Place an order to see a sample tracking timeline.",prev:"Previous",next:"Next step",
+settingsTitle:"Shopping preferences",subs:"Suggest alternatives",subsD:"Demo preference for substitute suggestions",remember:"Remember basket",rememberD:"Basket is stored in this browser",backendNote:"Live stock, pricing, approved substitutions and account sync require a backend.",
+serviceTitle:"Our services",svc1:"Grocery delivery",svc1d:"Everyday essentials delivered home",svc2:"Homemade food",svc2d:"Freshly prepared meals and snacks",svc3:"Order assistance",svc3d:"Help over phone and WhatsApp",
+budgetTitle:"Smart budget planner",budgetNote:"Set a spending limit. This is an illustrative estimate; final totals appear in your cart.",budgetBasket:"Basket",budgetLeft:"Remaining",overBudget:"Your basket is over budget. Review optional items or reduce quantities.",inBudget:"Great! Your current basket is within budget.",finish:"Done",
+ideasTitle:"Smart suggestions",ideasNote:"Items selected from categories already represented in your basket. Catalogue data is illustrative.",ideasEmpty:"Add items to your basket to get suggestions.",
+recipeNames:["Vegetable khichuri","Breakfast combo","Evening snacks","Family meal basics","Guest platter"],recipeDescs:["Rice · lentils · oil · spices","Parata · egg · halim","Nuggets · parata · fritters","Rice · lentils · oil · spices","Tandoori · boti · halim"],
+foot:"Photos: Wikimedia Commons & WordPress Photo Directory (CC0/CC)"}
 };
 // [cat,bn,en,price,emoji,popular,img,unit]  1 combo 2 ready 3 frozen 4 rice 5 oil 6 spice 7 toilet
 const D=[
@@ -328,16 +453,48 @@ function labels(){
  document.querySelectorAll("[data-t]").forEach(e=>{const v=t(e.dataset.t);if(typeof v==="string")e.textContent=v});
  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
  document.querySelectorAll("[data-al]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.al)));
+ const vb=$("voice");if(vb)vb.setAttribute("aria-label",t("voice"));
  const q=$("q");q.placeholder=t("sr");q.setAttribute("aria-label",t("search"));
  const s=$("slot"),si=s.selectedIndex;s.innerHTML=t("slots").map(x=>`<option>${x}</option>`).join("");s.selectedIndex=Math.max(0,si);
  syncSegs();syncLayout();
 }
 function sorted(a){const b=[...a],k=+S.sort;if(k===1)b.sort((x,y)=>(x.p||1e9)-(y.p||1e9));if(k===2)b.sort((x,y)=>y.p-x.p);if(k===3)b.sort((x,y)=>nm(x).localeCompare(nm(y)));return b}
+function normSearch(s){return String(s||"").toLowerCase().replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[^a-z0-9\u0980-\u09ff]+/g," ").trim()}
+const SEARCH_TERMS={"breakfast":["parata","ruti","egg","halim","breakfast"],"নাস্তা":["breakfast","parata","ruti","egg","halim"],"snack":["burger","nugget","fritter","wings","pasta","chotpoti"],"snacks":["burger","nugget","fritter","wings","pasta"],"chicken":["chicken","tandoori","wings","nugget"],"চিকেন":["chicken","tandoori","wings","nugget"],"grocery":["rice","dal","oil","sugar","salt","atta","grocery"],"মুদি":["grocery","rice","dal","oil","sugar","salt","atta"],"bazaar":["grocery","rice","dal","oil","মুদি"],"বাজার":["grocery","rice","dal","oil","মুদি"],"healthy":["dal","fish","moong","ghee"],"স্বাস্থ্যকর":["dal","fish","moong"],"budget":["rice","dal","atta","oil","sugar"],"কম দাম":["rice","dal","atta","oil","sugar"],"daily":["soap","oil","rice","dishwash","handwash"],"দৈনন্দিন":["soap","oil","rice","dishwash","handwash"]};
+function searchProduct(i,nq){if(!nq)return true;const hay=normSearch([i.bn,i.en,t("cats")[i.c],i.e].join(" "));if(hay.indexOf(nq)>=0)return true;const terms=SEARCH_TERMS[nq]||[];return terms.some(w=>hay.indexOf(normSearch(w))>=0)}
 const price=i=>i.p?`৳${F(i.p)}${OLD[i.id]?` <s>৳${F(OLD[i.id])}</s>`:""}`:`<em>${t("call")}</em>`;
 const ctl=i=>{const k=S.cart[i.id];return k?`<div class="qty"><button data-d="-1" data-n="${i.id}" aria-label="${t("dec")}">−</button><span>${F(k.q)}</span><button data-d="1" data-n="${i.id}" aria-label="${t("inc")}">+</button></div>`:`<button class="plus" data-a="${i.id}" aria-label="${t("add")}">+</button>`};
 const favBtn=(i,cls)=>`<button class="fv ${cls||"sm"}${S.fav[i.id]?" on":""}" data-f="${i.id}" aria-label="${S.fav[i.id]?t("favr"):t("fava")}" aria-pressed="${!!S.fav[i.id]}">♥</button>`;
 const card=i=>`<article class="pc" data-o="${i.id}" tabindex="0" aria-label="${esc(nm(i)+(i.p?" · ৳"+F(i.p):" · "+t("call")))}">${thumb(i,"",null,(OLD[i.id]?`<span class="bdg">−৳${F(OLD[i.id]-i.p)}</span>`:"")+favBtn(i))}<div class="pb"><h3>${nm(i)}</h3><div class="pf"><span class="pr">${price(i)}</span>${ctl(i)}</div></div></article>`;
 const sec=(title,list,go)=>`<div class="sc"><h2 class="st">${title}</h2>${go!==undefined?`<button class="sa" data-go="cat-${go}">${t("seeall")} ›</button>`:""}</div><div class="hs">${list.map(card).join("")}</div>`;
+function smartHub(){
+ const count=V7.lists.reduce((a,l)=>a+l.items.filter(x=>!x.done).length,0);
+ return `<section class="smart-hub"><div class="smart-hub-top"><div><span class="smart-kicker">${t("smartKick")}</span><h2>${t("smartTitle")}</h2><p>${t("smartSub")}</p></div><span class="smart-star">✦</span></div>
+ <div class="smart-actions">
+ <button class="smart-action" data-v6="budget"><span class="ico">৳</span><b>${t("budget")}</b><small>${t("budgetD")}</small></button>
+ <button class="smart-action" data-v6="ideas"><span class="ico">✦</span><b>${t("ideas")}</b><small>${t("ideasD")}</small></button>
+ <button class="smart-action" data-v7="recipes"><span class="ico">🍲</span><b>${t("recipes")}</b><small>${t("recipesD")}</small></button>
+ <button class="smart-action" data-v7="lists"><span class="ico">📝</span><b>${t("lists")}</b><small>${t("listsD")(F(count))}</small></button>
+ <button class="smart-action" data-v7="tracking"><span class="ico">🛵</span><b>${t("tracker")}</b><small>${t("trackerD")}</small></button>
+ <button class="smart-action" data-v7="settings"><span class="ico">⚙️</span><b>${t("settings")}</b><small>${t("settingsD")}</small></button>
+ </div>
+ <div class="smart-minirow"><span>${t("basket")}</span><b>${v6money(money().sub)}</b></div></section>`;
+}
+function recentSection(){
+ const recent=V6.recent.map(id=>D[id]).filter(Boolean).slice(0,6);
+ if(!recent.length)return "";
+ return `<section class="v6-recent"><div class="sc"><h2 class="st">${t("recent")}</h2><button class="sa" data-v6="clearrecent">${t("clear")}</button></div><div class="hs">${recent.map(card).join("")}</div></section>`;
+}
+function serviceShowcase(){
+ const tiles=[["svc1","svc1d","rice"],["svc2","svc2d","guest"],["svc3","svc3d","burger"]];
+ return `<section class="service-showcase"><h2 class="st">${t("serviceTitle")}</h2><div class="service-tiles">${tiles.map(([a,b,k])=>`<div class="service-tile"><img src="${IMG[k]}" alt="" loading="lazy" decoding="async"><div><b>${t(a)}</b><small>${t(b)}</small></div></div>`).join("")}</div></section>`;
+}
+function upsellHTML(){
+ const ids=Object.keys(S.cart).map(Number),cats=ids.map(id=>D[id]?D[id].c:0);
+ const suggest=D.filter(i=>!S.cart[i.id]&&i.p&&(!cats.length||cats.includes(i.c))).slice(0,3);
+ if(!suggest.length)return "";
+ return `<div class="v6-upsell"><b>${t("upsell")}</b><div class="v6-suggest">${suggest.map(i=>`<div><span class="us"><b>${nm(i)}</b></span><span class="up">${v6money(i.p)}</span><button data-a="${i.id}" aria-label="${t("add")}">＋</button></div>`).join("")}</div></div>`;
+}
 function home(){
  const f=S.svc==="food",ids=f?[0,1,2,3]:[4,5,6,7],hp=f?["burger","beefhalim","chot"]:["rice","mustardoil","turmeric"];
  return `<div class="sv"><button class="${f?"on":""}" data-svc="food" aria-pressed="${f}"><img src="${IMG.burger}" alt=""><div><b>${t("svf")}</b><small>${t("svfd")}</small></div></button><button class="${f?"":"on"}" data-svc="mart" aria-pressed="${!f}"><img src="${IMG.mustardoil}" alt=""><div><b>${t("svm")}</b><small>${t("svmd")}</small></div></button></div>
@@ -345,8 +502,9 @@ function home(){
  <section class="hero"><div><p class="eb">${t("greet")}</p><h1>${f?t("h1"):t("m1")}</h1><p>${f?t("hp"):t("mp")}</p><div class="hb"><button class="solid" data-go="${f?"cat-2":"cat-4"}">${f?t("brw"):t("shop")}</button><button class="ghost" data-plan>${t("plan")}</button></div></div><div class="hm" aria-hidden="true"><img src="${IMG[hp[0]]}" alt=""><img src="${IMG[hp[1]]}" alt=""><img src="${IMG[hp[2]]}" alt=""></div></section>
  <div class="bs">${BN.map(([g,k,im,a,l])=>`<div class="bnr" style="background:${g}"><div><h3>${t(k+"t")}</h3><p>${t(k+"s")}</p><button ${a}>${t(l)}</button></div><img src="${IMG[im]}" alt=""></div>`).join("")}</div>
  <div class="cr">${ids.map(n=>`<button data-go="cat-${n}" aria-label="${esc(t("cats")[n])}"><div class="c" style="--c:${COL[n]||"#e2cf72"}">${CIR[n]&&IMG[CIR[n]]?`<img src="${IMG[CIR[n]]}" alt="" loading="lazy">`:CEM[n]}</div><span>${t("cats")[n]}</span></button>`).join("")}</div>
- ${f?sec(t("popt"),D.filter(i=>i.pop),0)+sec(t("cats")[1],inCat(1),1)+sec(t("cats")[2],inCat(2).slice(0,8),2)+sec(t("cats")[3],inCat(3),3)
- :`<div class="pl"><div><b>${t("pl")}</b><p>${t("plsub")}</p></div><button class="solid2" data-plan>${t("opn")}</button></div>`+[4,5,6,7].map(n=>sec(t("cats")[n],inCat(n).slice(0,8),n)).join("")}
+ ${f?sec(t("popt"),D.filter(i=>i.pop),0)+smartHub()+sec(t("cats")[1],inCat(1),1)+sec(t("cats")[2],inCat(2).slice(0,8),2)+sec(t("cats")[3],inCat(3),3)
+ :`<div class="pl"><div><b>${t("pl")}</b><p>${t("plsub")}</p></div><button class="solid2" data-plan>${t("opn")}</button></div>`+smartHub()+[4,5,6,7].map(n=>sec(t("cats")[n],inCat(n).slice(0,8),n)).join("")}
+ ${recentSection()}${serviceShowcase()}
  <h2 class="st" style="margin-top:32px">${t("inf")}</h2><div class="inf"><div><span>🛵</span><span>${t("dn")}</span></div><div><span>💳</span><span>${t("pays")}</span></div><div><span>📞</span><a href="tel:01939994578" style="color:inherit;text-decoration:none">01939994578</a></div></div>`;
 }
 function catView(n,items,title){
@@ -364,12 +522,14 @@ function addrSheet(){
  open("sa");
 }
 function render(){
- const q=$("q").value.trim().toLowerCase(),v=S.view,sl=[...document.querySelectorAll(".hs,.bs,.cr,.chips")].map(e=>e.scrollLeft);
+ const q=$("q").value.trim(),nq=normSearch(q),v=S.view,sl=[...document.querySelectorAll(".hs,.bs,.cr,.chips")].map(e=>e.scrollLeft);
  $("back").hidden=!q&&v==="home";
  $("loc").innerHTML=`<button class="loc" data-addr><span>📍</span><div><small>${t("dto")}</small><b>${S.info.ad?esc(S.info.ad.slice(0,34)):t("adda")}</b></div><span>▾</span></button>`;
- $("main").innerHTML=(q?catView("s",D.filter(i=>(i.bn+" "+i.en+" "+t("cats")[i.c]).toLowerCase().includes(q)),t("res")):v==="home"?home():v==="saved"?catView(8,inCat(8),t("cats")[8]):v==="orders"?orders():catView(v,inCat(v),t("cats")[v]));
+ $("main").innerHTML=(nq?catView("s",D.filter(i=>searchProduct(i,nq)),t("res")):v==="home"?home():v==="saved"?catView(8,inCat(8),t("cats")[8]):v==="orders"?orders():catView(v,inCat(v),t("cats")[v]));
+ const hits=$("main").querySelectorAll(".pc").length;
+ if(nq&&hits)$("main").insertAdjacentHTML("afterbegin",`<div class="v6-search-note">✦ ${t("foundResults")(F(hits))} · ${t("trySearch")}</div>`);
  document.querySelectorAll(".hs,.bs,.cr,.chips").forEach((e,i)=>{if(sl[i])e.scrollLeft=sl[i]});
- document.querySelectorAll("[data-n]").forEach(a=>a.classList.toggle("on",!q&&a.dataset.n===(typeof v==="number"?"home":v)));
+ document.querySelectorAll("[data-n]").forEach(a=>a.classList.toggle("on",!nq&&a.dataset.n===(typeof v==="number"?"home":v)));
  const ls=Object.entries(S.cart),qty=ls.reduce((a,[,v2])=>a+v2.q,0),m=money(),unp=ls.some(([id])=>!D[id].p);
  $("bar").hidden=!qty;$("cc").textContent=t("items")(F(qty));$("ct").textContent=!m.sub&&unp?t("later"):"৳"+F(m.tot);
  $("nb").hidden=!qty;$("nb").textContent=F(qty);
@@ -380,7 +540,7 @@ function route(){const h=location.hash.slice(1),m=h.match(/^cat-([0-7])$/);S.vie
 function cartSheet(){
  const ls=Object.entries(S.cart);
  if(!ls.length){shut("sc");render();return}
- $("lines").innerHTML=ls.map(([id,v])=>{const i=D[id];return `<div class="ln"><div class="li"><img class="lt" src="${IMG[i.img]||""}" alt=""><div><b>${nm(i)}</b><small>${i.p?"৳"+F(i.p)+" × "+F(v.q):t("later")}${v.n?" · "+esc(v.n):""}</small></div></div><div class="qty"><button data-d="-1" data-n="${id}" aria-label="${t("dec")}">−</button><span>${F(v.q)}${un(i)}</span><button data-d="1" data-n="${id}" aria-label="${t("inc")}">+</button></div></div>`}).join("");
+ $("lines").innerHTML=ls.map(([id,v])=>{const i=D[id];return `<div class="ln"><div class="li"><img class="lt" src="${IMG[i.img]||""}" alt=""><div><b>${nm(i)}</b><small>${i.p?"৳"+F(i.p)+" × "+F(v.q):t("later")}${v.n?" · "+esc(v.n):""}</small></div></div><div class="qty"><button data-d="-1" data-n="${id}" aria-label="${t("dec")}">−</button><span>${F(v.q)}${un(i)}</span><button data-d="1" data-n="${id}" aria-label="${t("inc")}">+</button></div></div>`}).join("")+upsellHTML();
  const m=money(),unp=ls.some(([id])=>!D[id].p);
  $("pg").style.width=Math.min(100,m.sub/CFG.freeAt*100)+"%";
  $("pgt").textContent=m.mode==="pick"?t("pkn"):m.sub>=CFG.freeAt?t("got"):t("more")(F(CFG.freeAt-m.sub));
@@ -392,8 +552,9 @@ function cartSheet(){
 }
 function detail(id){
  const i=D[id],k=S.cart[id];S.det=id;S.dq=k?k.q:1;
+ V6.recent=[id,...V6.recent.filter(x=>x!==id)].slice(0,8);
  const pr=i.p?`৳${F(i.p)}${i.u?` <small>/ ${t("u")[i.u]}</small>`:""}${OLD[id]?` <s>৳${F(OLD[id])}</s>`:""}`:`<em>${t("call")}</em>`;
- $("spb").innerHTML=`<div class="sh"><h3 style="font-size:16px;color:var(--mu);font-weight:600">${t("cats")[i.c]}</h3><button class="x" data-x aria-label="${t("close")}">✕</button></div>${thumb(i,"th big",nm(i),favBtn(i,""))}<h3>${nm(i)}</h3><div class="mid"><small>${alt(i)}</small></div><p class="note" style="margin:6px 0 0">${t("catd")[i.c]}</p><div class="pr" style="font-size:22px;margin-top:8px">${pr}</div><textarea class="in" id="dn2" rows="1" maxlength="160" placeholder="${t("nl")}" style="margin-top:12px">${k&&k.n?esc(k.n):""}</textarea><div class="cta"><div class="qty"><button data-dq="-1" aria-label="${t("dec")}">−</button><span id="dqv">${F(S.dq)}${un(i)}</span><button data-dq="1" aria-label="${t("inc")}">+</button></div><button class="main" id="dadd">${k?t("upd"):t("addo")}${i.p?" · ৳"+F(i.p*S.dq):""}</button></div>${k?`<div style="text-align:center;margin-top:10px"><button class="x" style="font-size:14px;width:auto;height:auto;color:var(--m);padding:6px 10px" id="drm">${t("rm")}</button></div>`:""}`;
+ $("spb").innerHTML=`<div class="sh"><h3 style="font-size:16px;color:var(--mu);font-weight:600">${t("cats")[i.c]}</h3><button class="x" data-x aria-label="${t("close")}">✕</button></div>${thumb(i,"th big",nm(i),favBtn(i,""))}<h3>${nm(i)}</h3><div class="mid"><small>${alt(i)}</small></div><p class="note" style="margin:6px 0 0">${t("catd")[i.c]}</p><div class="pr" style="font-size:22px;margin-top:8px">${pr}</div><textarea class="in" id="dn2" rows="1" maxlength="160" placeholder="${t("nl")}" style="margin-top:12px">${k&&k.n?esc(k.n):""}</textarea><div class="cta"><div class="qty"><button data-dq="-1" aria-label="${t("dec")}">−</button><span id="dqv">${F(S.dq)}${un(i)}</span><button data-dq="1" aria-label="${t("inc")}">+</button></div><button class="main" id="dadd">${k?t("upd"):t("addo")}${i.p?" · ৳"+F(i.p*S.dq):""}</button></div>${k?`<div style="text-align:center;margin-top:10px"><button class="x" style="font-size:14px;width:auto;height:auto;color:var(--m);padding:6px 10px" id="drm">${t("rm")}</button></div>`:""}<div class="v6-detail-tip">✦ ${t("tip")}</div>`;
  open("sp");
 }
 function dqUpd(){const i=D[S.det];$("dqv").textContent=F(S.dq)+un(i);$("dadd").textContent=(S.cart[S.det]?t("upd"):t("addo"))+(i.p?" · ৳"+F(i.p*S.dq):"")}
@@ -484,6 +645,106 @@ $("wa").addEventListener("click",e=>{
  $("no").onclick=()=>{S.cart={};S.cpn=0;$("cpn").value="";$("cmsg").textContent="";shut("sc");labels();render()};
  labels();
 });
+/* ---- Ahan Mart V6/V7 smart shopping layer (frontend demo; illustrative data) ---- */
+const V6={recent:[],budget:1000};
+const v6money=n=>"৳"+F(n);
+const v6signed=n=>n<0?"−৳"+F(-n):"৳"+F(n);
+function v6norm(s){return String(s||"").toLowerCase().normalize("NFKC").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[^a-z0-9\u0980-\u09ff]+/g," ").trim()}
+const v7safe=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
+const V7={lists:v7safe("ahan_v7_lists",[]),substitutes:(()=>{try{return localStorage.getItem("ahan_v7_subs")!=="false"}catch(e){return true}})()};
+if(!Array.isArray(V7.lists))V7.lists=[];
+function v7save(){try{localStorage.setItem("ahan_v7_lists",JSON.stringify(V7.lists));localStorage.setItem("ahan_v7_subs",String(V7.substitutes))}catch(e){}}
+function v7modal(title,body){$("smb").innerHTML=`<div class="sh"><h3>${title}</h3><button class="x" data-x aria-label="${t("close")}">✕</button></div>${body}`;open("sm")}
+function v7find(terms){return D.filter(i=>terms.some(w=>v6norm(nm(i)+" "+alt(i)+" "+i.en+" "+i.bn).includes(v6norm(w))))}
+
+function v6showBudget(){
+ const sub=Object.entries(S.cart).reduce((a,[id,v])=>a+(D[id].p||0)*v.q,0);
+ $("smb").innerHTML=`<div class="sh"><h3>${t("budgetTitle")}</h3><button class="x" data-x aria-label="${t("close")}">✕</button></div><p class="note" style="margin-top:8px">${t("budgetNote")}</p><div class="v6-budget-number" id="v6budgetnum">${v6money(V6.budget)}</div><input class="v6-range" id="v6budget" type="range" min="200" max="10000" step="100" value="${V6.budget}" aria-label="${t("budgetTitle")}"><div class="v6-budget-stats"><div><small>${t("budgetBasket")}</small><b>${v6money(sub)}</b></div><div><small>${t("budgetLeft")}</small><b id="v6remain">${v6signed(V6.budget-sub)}</b></div></div><div class="v6-budget-advice" id="v6advice"></div><div class="cta"><button class="main" data-x>${t("finish")}</button></div>`;
+ open("sm");v6budgetUpdate();
+}
+function v6budgetUpdate(){
+ const el=$("v6budget");if(!el)return;
+ V6.budget=+el.value;
+ const sub=Object.entries(S.cart).reduce((a,[id,v])=>a+(D[id].p||0)*v.q,0);
+ $("v6budgetnum").textContent=v6money(V6.budget);
+ $("v6remain").textContent=v6signed(V6.budget-sub);
+ $("v6advice").textContent=sub>V6.budget?t("overBudget"):t("inBudget");
+}
+function v6ideas(){
+ const ids=Object.keys(S.cart).map(Number),cats=ids.map(id=>D[id]?D[id].c:0);
+ const items=D.filter(i=>!S.cart[i.id]&&(!cats.length||cats.includes(i.c))).slice(0,5);
+ $("smb").innerHTML=`<div class="sh"><h3>${t("ideasTitle")}</h3><button class="x" data-x aria-label="${t("close")}">✕</button></div><p class="note" style="margin-top:8px">${t("ideasNote")}</p>${items.map(i=>`<div class="v6-idea-row">${thumb(i,"mini")}<div class="v6-idea-info"><b>${nm(i)}</b><small>${alt(i)}</small><strong>${price(i)}</strong></div><button class="plus" data-a="${i.id}" aria-label="${t("add")}">+</button></div>`).join("")||`<div class="v7-empty">${t("ideasEmpty")}</div>`}`;
+ open("sm");
+}
+
+const RECIPES=[
+ {icon:"🍲",terms:["rice","dal","oil","turmeric","chilli","salt"]},
+ {icon:"🍳",terms:["parata","ruti","egg","halim","chaat"]},
+ {icon:"🥟",terms:["burger","nugget","fritter","wings","pasta","chotpoti"]},
+ {icon:"🍚",terms:["rice","dal","atta","oil","sugar","salt"]},
+ {icon:"🍽️",terms:["tandoori","boti","halim","chotpoti","parata","guest"]}
+];
+function v7recipes(){
+ const names=t("recipeNames"),descs=t("recipeDescs");
+ v7modal(t("recipeTitle"),`<p class="note" style="margin-top:8px">${t("chooseMeal")}</p><div class="v7-recipe-grid">${RECIPES.map((r,i)=>`<button class="v7-recipe" data-v7-recipe="${i}"><span style="font-size:25px">${r.icon}</span><strong>${esc(names[i]||"")}</strong><small>${esc(descs[i]||"")}</small></button>`).join("")}</div><p class="v7-note">${t("recipeNote")}</p>`);
+}
+function v7recipeItems(id){
+ const r=RECIPES[id]||RECIPES[0];
+ const found=v7find(r.terms).slice(0,8);
+ v7modal(t("matchedTitle"),`${found.map(i=>`<div class="v7-listitem">${thumb(i,"mini")}<div class="v7-name"><b>${nm(i)}</b><small>${price(i)}</small></div><button class="v7-btn alt" data-v7-add="${i.id}" aria-label="${t("addBtn")}">＋</button></div>`).join("")||`<div class="v7-empty">${t("none")}</div>`}<div class="cta"><button class="main" data-v7-addall="${found.map(i=>i.id).join(",")}">${t("addall")}</button></div>`);
+}
+function v7lists(){
+ const rows=V7.lists.map((l,li)=>`<div class="v7-panel"><div class="sh"><h4>${esc(l.name)}</h4><button class="x" data-v7-delete-list="${li}" aria-label="${t("delList")}">✕</button></div>${(l.items||[]).map((it,ii)=>`<div class="v7-listitem"><input class="v7-check" type="checkbox" data-v7-check="${li}:${ii}" ${it.done?"checked":""} aria-label="${esc(it.name)}"><div class="v7-name"><b>${esc(it.name)}</b><small>${it.done?t("done"):t("onList")}</small></div>${it.id!==undefined?`<button class="v7-btn alt" data-a="${it.id}" aria-label="${t("listAddAria")}">＋</button>`:""}</div>`).join("")}<button class="v7-btn" style="width:100%;margin-top:10px" data-v7-listcart="${li}">${t("listCart")}</button></div>`).join("");
+ v7modal(t("houseTitle"),`<div class="v7-row"><input class="v7-field" id="v7listname" maxlength="60" placeholder="${t("listNamePh")}" aria-label="${t("listNamePh")}"><button class="v7-btn" id="v7newlist" aria-label="${t("addBtn")}">＋</button></div>${rows?`<div style="margin-top:12px">${rows}</div>`:`<div class="v7-empty" style="margin-top:12px">${t("noLists")}</div>`}<div class="v7-panel"><h4>${t("quickAdd")}</h4><div class="v7-row"><input class="v7-field" id="v7item" maxlength="60" placeholder="${t("itemNamePh")}" aria-label="${t("itemNamePh")}"><button class="v7-btn" id="v7additem">${t("addBtn")}</button></div></div>`);
+}
+function v7tracking(){
+ const o=S.last;
+ if(!o){v7modal(t("trackerTitle"),`<div class="v7-empty">${t("noTrack")}</div>`);return}
+ const states=t("stat"),step=Math.max(0,Math.min(3,o.demoStep??1));
+ v7modal(t("trackerTitle"),`<div class="v7-panel"><span class="v7-pill">${t("demoOrder")}</span><h4 style="margin-top:8px">#${esc(o.ono||"")}</h4><p>${t("tot")}: ৳${F(o.total||0)}</p><div class="v7-progress">${states.map((s,i)=>`<div class="v7-step ${i<=step?"done":""}">${s}</div>`).join("")}</div><p>${t("trackerNote")}</p><div class="cta"><button class="v7-btn alt" id="v7stepback" aria-label="${t("prev")}" ${step<=0?"disabled":""}>←</button><button class="v7-btn" id="v7stepnext" ${step>=3?"disabled":""}>${t("next")} →</button></div></div>`);
+}
+function v7settings(){
+ v7modal(t("settingsTitle"),`<div class="v7-panel"><div class="v7-switchline"><span><b>${t("subs")}</b><small style="display:block;color:var(--mu)">${t("subsD")}</small></span><input class="v7-switch" id="v7subs" type="checkbox" ${V7.substitutes?"checked":""} aria-label="${t("subs")}"></div><div class="v7-switchline"><span><b>${t("remember")}</b><small style="display:block;color:var(--mu)">${t("rememberD")}</small></span><span class="v7-pill">ON</span></div><p style="margin-top:12px">${t("backendNote")}</p></div>`);
+}
+document.addEventListener("click",e=>{
+ const v6b=e.target.closest("[data-v6]");
+ if(v6b){const a=v6b.dataset.v6;if(a==="budget")v6showBudget();if(a==="ideas")v6ideas();if(a==="clearrecent"){V6.recent=[];render()}return}
+ const b=e.target.closest("[data-v7],[data-v7-recipe],[data-v7-add],[data-v7-addall],[data-v7-listcart],[data-v7-delete-list]");
+ if(b){
+  if(b.dataset.v7){const a=b.dataset.v7;if(a==="recipes")v7recipes();if(a==="lists")v7lists();if(a==="tracking")v7tracking();if(a==="settings")v7settings();return}
+  if(b.dataset.v7Recipe!==undefined){v7recipeItems(+b.dataset.v7Recipe);return}
+  if(b.dataset.v7Add!==undefined){const id=+b.dataset.v7Add;if(D[id]){chg(id,1);toast(t("adt"))}return}
+  if(b.dataset.v7Addall!==undefined){b.dataset.v7Addall.split(",").filter(x=>x!=="").forEach(id=>{if(D[+id])chg(+id,1)});shut("sm");toast(t("adt"));return}
+  if(b.dataset.v7DeleteList!==undefined){V7.lists.splice(+b.dataset.v7DeleteList,1);v7save();v7lists();return}
+  if(b.dataset.v7Listcart!==undefined){const l=V7.lists[+b.dataset.v7Listcart];if(l)(l.items||[]).filter(x=>!x.done&&x.id!==undefined).forEach(x=>chg(x.id,1));shut("sm");toast(t("adt"));return}
+ }
+ if(e.target.id==="v7newlist"){const el=$("v7listname"),name=el?el.value.trim():"";if(!name)return;V7.lists.unshift({name,items:[]});v7save();v7lists();return}
+ if(e.target.id==="v7additem"){const el=$("v7item"),name=el?el.value.trim():"";if(!name)return;if(!V7.lists.length)V7.lists.unshift({name:S.L==="bn"?"আমার বাজার":"My groceries",items:[]});const found=v7find([name])[0];V7.lists[0].items.push({name,id:found?found.id:undefined,done:false});v7save();v7lists();return}
+ if(e.target.id==="v7stepnext"||e.target.id==="v7stepback"){if(!S.last)return;S.last.demoStep=Math.max(0,Math.min(3,(S.last.demoStep??1)+(e.target.id==="v7stepnext"?1:-1)));save();v7tracking();return}
+});
+document.addEventListener("change",e=>{
+ if(e.target.matches("[data-v7-check]")){const [li,ii]=e.target.dataset.v7Check.split(":").map(Number);if(V7.lists[li]&&V7.lists[li].items[ii]){V7.lists[li].items[ii].done=e.target.checked;v7save();v7lists()}}
+ if(e.target.id==="v7subs"){V7.substitutes=e.target.checked;v7save()}
+});
+document.addEventListener("input",e=>{if(e.target.id==="v6budget")v6budgetUpdate()});
+(function initVoice(){
+ const q=$("q"),btn=$("voice");if(!q||!btn)return;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return;
+ btn.hidden=false;q.classList.add("has-mic");
+ let rec=null;
+ btn.addEventListener("click",()=>{
+  try{
+   if(rec){rec.stop();rec=null;return}
+   rec=new SR();rec.lang=S.L==="bn"?"bn-BD":"en-US";rec.interimResults=false;rec.maxAlternatives=1;
+   rec.onresult=e=>{q.value=e.results[0][0].transcript;render();toast(t("voice"))};
+   rec.onerror=()=>{rec=null;toast(t("voiceErr"))};
+   rec.onend=()=>{rec=null};
+   rec.start();toast(t("listening"));
+  }catch(e){rec=null;toast(t("voiceErr"))}
+ });
+})();
+
 labels();route();syncLayout();
 </script>
 </body>
