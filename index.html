@@ -282,17 +282,265 @@ body{padding-bottom:calc(var(--navh) + 104px)}
  .v6-suggest>div{display:flex;align-items:center}
  .v6-suggest>div .us{flex:1;min-width:0}.v6-suggest>div .up{margin-left:8px}.v6-suggest>div button{margin-left:8px;flex:none}
 }
-@media(min-width:560px){@supports not (display:grid){.grid>.pc{width:calc(33.333% - 12px)}}}
+.hd .ctl .erp-open{font-size:11px;font-weight:700;letter-spacing:.3px;line-height:1}
+.pc.oos{opacity:.72}
+.pc.oos .th img{filter:grayscale(.65);opacity:.75}
+.oos{font-size:11.5px;font-weight:700;color:var(--m);background:rgba(139,30,45,.09);border-radius:99px;padding:4px 8px;line-height:1.25;white-space:nowrap}
+#dadd[disabled]{opacity:.5;cursor:not-allowed}
+.erp-foot{margin:8px auto 0;border:0;background:none;color:var(--m);font-weight:700;font-size:12.5px;padding:8px 10px;min-height:40px;text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;justify-content:center}
+/* ---- Ahan Mart ERP workspace (scoped so it never leaks into the storefront) ---- */
+html.erp-open,body.erp-open{overflow:hidden!important}
+.erp-root{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;background:#f4f6f3;color:#17251c;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font:14px/1.45 "Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0px);--erp-bg:#f4f6f3;--erp-surface:#fff;--erp-ink:#17251c;--erp-muted:#6c7a70;--erp-line:#e3e9e4;--erp-green:#176b43;--erp-green2:#e7f4eb;--erp-red:#b83b4a;--erp-amber:#a86b13;--erp-blue:#3269a8;--erp-shadow:0 8px 28px rgba(25,60,36,.07);--erp-r:16px}
+.erp-root[hidden]{display:none!important}
+.erp-root *{box-sizing:border-box}
+.erp-root button,.erp-root input,.erp-root select,.erp-root textarea{font:inherit}
+.erp-root button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.erp-root button:active{transform:none}
+.erp-root button:focus-visible,.erp-root input:focus-visible,.erp-root select:focus-visible,.erp-root textarea:focus-visible,.erp-root [tabindex]:focus-visible{outline:3px solid #9bcfaf;outline-offset:2px}
+.erp-root img{max-width:100%}
+.erp-root a{color:var(--erp-green)}
+
+/* shell */
+.erp-layout{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.erp-side{background:#10291d;color:#eaf4ed;padding:20px 14px;display:flex;flex-direction:column;gap:15px;position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;z-index:40;-webkit-overflow-scrolling:touch}
+.erp-brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px;border-bottom:1px solid rgba(255,255,255,.13);position:relative}
+.erp-mark{width:42px;height:42px;border-radius:14px;background:#e1f2e5;color:#145c39;display:grid;place-items:center;font-size:23px;font-weight:900;flex:none}
+.erp-brand b{display:block;font-size:17px;line-height:1.25}
+.erp-brand small{display:block;font-size:10px;color:#a9c6b3;line-height:1.4}
+.erp-side-close{display:none;margin-left:auto;border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:9px;width:34px;height:34px;font-size:15px;flex:none}
+.erp-navgroup{display:grid;gap:4px}
+.erp-navlabel{font-size:9px;letter-spacing:1.4px;color:#8da99a;padding:7px 10px;font-weight:800}
+.erp-navbtn{border:0;background:transparent;color:#c9ddcf;text-align:left;padding:11px 11px;border-radius:10px;display:flex;align-items:center;gap:11px;font-weight:600;font-size:12.5px;min-height:42px;width:100%}
+.erp-navbtn:hover,.erp-navbtn.active{background:rgba(255,255,255,.12);color:#fff}
+.erp-navbtn .erp-ic{width:19px;text-align:center;font-size:15px;flex:none}
+.erp-navfoot{margin-top:auto;border-top:1px solid rgba(255,255,255,.13);padding:13px 8px 2px;color:#9eb8a6;font-size:10px;line-height:1.6}
+.erp-storebtn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:11px 12px;font-weight:700;font-size:12px;width:100%;text-align:center;min-height:44px}
+.erp-storebtn:hover{background:rgba(255,255,255,.16)}
+.erp-side-overlay{display:none}
+
+.erp-main{min-width:0}
+.erp-top{min-height:64px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--erp-line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 24px;position:sticky;top:0;z-index:30}
+.erp-topleft,.erp-topright{display:flex;align-items:center;gap:10px;min-width:0}
+.erp-topleft{flex:1;min-width:0}
+.erp-pagetitle{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.erp-topsearch{width:min(280px,26vw);border:1px solid var(--erp-line);background:#f8faf8;border-radius:10px;padding:9px 12px;color:var(--erp-ink);min-height:38px}
+.erp-topbadge{font-size:10px;font-weight:800;color:var(--erp-green);background:var(--erp-green2);border-radius:99px;padding:8px 11px;white-space:nowrap}
+.erp-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#dcefe2;color:var(--erp-green);font-weight:800;flex:none}
+.erp-hamb{display:none;border:1px solid var(--erp-line);background:#fff;border-radius:9px;width:38px;height:38px;font-size:17px;align-items:center;justify-content:center;flex:none;padding:0}
+.erp-storetop{border:1px solid var(--erp-line);background:#fff;color:var(--erp-green);border-radius:10px;padding:8px 12px;font-size:11px;font-weight:800;white-space:nowrap;min-height:38px}
+.erp-storetop:hover{background:var(--erp-green2)}
+.erp-content{max-width:1600px;margin:0 auto;padding:24px 24px 56px}
+
+/* headings, buttons, cards */
+.erp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:18px;flex-wrap:wrap}
+.erp-eyebrow{color:var(--erp-green);font-size:10px;font-weight:900;letter-spacing:1.2px}
+.erp-head h1{font-size:25px;letter-spacing:-.5px;margin:4px 0;line-height:1.25}
+.erp-sub{font-size:11.5px;color:var(--erp-muted);line-height:1.5;margin:0}
+.erp-actions{display:flex;gap:8px;flex-wrap:wrap}
+.erp-btn{border:1px solid var(--erp-line);background:#fff;color:#35453a;border-radius:10px;padding:10px 13px;font-size:11.5px;font-weight:800;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-align:center;line-height:1.25}
+.erp-btn.primary{background:var(--erp-green);border-color:var(--erp-green);color:#fff}
+.erp-btn.soft{background:var(--erp-green2);border-color:var(--erp-green2);color:var(--erp-green)}
+.erp-btn.danger{color:var(--erp-red);border-color:#f0d7da;background:#fff7f8}
+.erp-btn:disabled{opacity:.42;cursor:not-allowed}
+.erp-btn.small{padding:7px 10px;min-height:34px;font-size:10.5px;border-radius:8px}
+.erp-grid{display:grid;gap:14px}
+.erp-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}
+.erp-card{background:var(--erp-surface);border:1px solid var(--erp-line);border-radius:var(--erp-r);box-shadow:var(--erp-shadow);min-width:0}
+.erp-stat{padding:16px}
+.erp-stathead{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--erp-muted);font-size:10px;font-weight:800;line-height:1.35}
+.erp-staticon{width:32px;height:32px;border-radius:10px;background:var(--erp-green2);display:grid;place-items:center;font-size:15px;color:var(--erp-green);flex:none}
+.erp-stat strong{display:block;font-size:24px;letter-spacing:-.6px;margin:9px 0 2px;line-height:1.2}
+.erp-stat small{font-size:10.5px;color:var(--erp-muted);line-height:1.4}
+.erp-two{grid-template-columns:1.35fr 1fr}
+.erp-three{grid-template-columns:repeat(3,1fr)}
+.erp-cardhead{padding:15px 17px;border-bottom:1px solid var(--erp-line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.erp-cardhead h3{font-size:12.5px;margin:0}
+.erp-cardbody{padding:15px 17px}
+.erp-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+.erp-search,.erp-select,.erp-field input,.erp-field select,.erp-field textarea{border:1px solid var(--erp-line);border-radius:9px;background:#fff;color:var(--erp-ink);padding:9px 11px;font-size:12px;min-height:40px}
+.erp-search{min-width:180px;flex:1 1 180px}
+.erp-select{max-width:100%}
+
+/* tables */
+.erp-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.erp-root table{border-collapse:collapse;width:100%;white-space:nowrap}
+.erp-root th{text-align:left;font-size:9px;letter-spacing:.7px;text-transform:uppercase;color:#7c897f;background:#fafcf9;padding:11px 12px;font-weight:800}
+.erp-root td{padding:11px 12px;border-top:1px solid #eff2ef;font-size:11.5px;vertical-align:middle}
+.erp-root td b{font-size:11.5px}
+.erp-root td .erp-sel-inline{min-height:34px;padding:6px 8px;font-size:10.5px}
+.erp-muted{color:var(--erp-muted)}
+.erp-badge{display:inline-flex;align-items:center;border-radius:99px;padding:4px 8px;font-size:9.5px;font-weight:900;background:#e8f4eb;color:#247046;white-space:nowrap;line-height:1.3}
+.erp-badge.warn{background:#fff2dc;color:#8b5b0b}
+.erp-badge.red{background:#ffebed;color:#a53240}
+.erp-badge.blue{background:#eaf1fb;color:#2b5d98}
+.erp-empty{text-align:center;padding:30px 12px;color:var(--erp-muted);font-size:12px;line-height:1.5}
+.erp-nowrap{white-space:nowrap}
+.erp-prodcell{display:flex;align-items:center;gap:9px;min-width:190px;white-space:normal}
+.erp-thumb{width:38px;height:38px;border-radius:9px;object-fit:cover;flex:none;background:#e8eee9;display:block}
+.erp-thumb-lg{width:54px;height:54px;border-radius:11px}
+.erp-thumb-fallback{display:grid;place-items:center;font-size:19px}
+.erp-inline-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* dashboard */
+.erp-chart{height:175px;display:flex;align-items:flex-end;gap:12px;padding:12px 4px 0}
+.erp-barcol{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.erp-barcol>b{font-size:9px;font-weight:600;color:var(--erp-muted)}
+.erp-bar{width:min(35px,75%);background:linear-gradient(#78c694,#176b43);border-radius:6px 6px 2px 2px;min-height:3px}
+.erp-barcol small{font-size:9px;color:var(--erp-muted)}
+.erp-legend{font-size:10px;color:var(--erp-muted);font-weight:600}
+.erp-progress{height:7px;border-radius:10px;background:#edf1ed;overflow:hidden}
+.erp-progress i{display:block;height:100%;background:#55a977;border-radius:10px}
+
+/* POS */
+.erp-poslayout{display:grid;grid-template-columns:minmax(0,1fr) 365px;gap:14px;align-items:start}
+.erp-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.erp-product{padding:0;text-align:left;border:1px solid var(--erp-line);background:#fff;color:var(--erp-ink);border-radius:13px;overflow:hidden;min-width:0;transition:transform .2s,box-shadow .2s,border-color .2s;display:flex;flex-direction:column}
+.erp-product:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(21,59,36,.09);border-color:#b7d6c1}
+.erp-product img{width:100%;height:105px;object-fit:cover;display:block;background:#e8eee9}
+.erp-noimg{height:105px;display:grid;place-items:center;font-size:36px;background:#e8eee9}
+.erp-pinfo{padding:9px;width:100%;display:flex;flex-direction:column;flex:1}
+.erp-pinfo b{display:block;font-size:11.5px;min-height:31px;line-height:1.35}
+.erp-pinfo small{font-size:9.5px;color:var(--erp-muted);line-height:1.35}
+.erp-pprice{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--erp-green);font-weight:900;margin-top:7px;font-size:11.5px;line-height:1.3}
+.erp-pprice .erp-callprice{color:var(--erp-amber);font-size:10px}
+.erp-cart{position:sticky;top:80px}
+.erp-carthead{padding:14px 16px;border-bottom:1px solid var(--erp-line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.erp-cartitems{padding:8px 14px;max-height:300px;overflow:auto}
+.erp-cartrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--erp-line)}
+.erp-cartrow:last-child{border-bottom:0}
+.erp-cartrow b{font-size:11.5px;display:block;line-height:1.35}
+.erp-cartrow small{display:block;font-size:9.5px;color:var(--erp-muted);margin-top:2px}
+.erp-qty{display:flex;align-items:center;gap:5px}
+.erp-qty button{width:30px;height:30px;border:1px solid var(--erp-line);background:#fff;border-radius:8px;font-size:15px;line-height:1;display:grid;place-items:center;padding:0;color:var(--erp-ink)}
+.erp-qty b{min-width:18px;text-align:center;font-size:11.5px}
+.erp-cartfoot{padding:14px;border-top:1px solid var(--erp-line)}
+.erp-totalrow{display:flex;justify-content:space-between;gap:10px;margin:7px 0;font-size:11.5px}
+.erp-totalrow span:first-child{color:var(--erp-muted)}
+.erp-grand{font-size:17px;font-weight:900;border-top:1px dashed var(--erp-line);padding-top:9px;margin-top:10px}
+.erp-grand span:first-child{color:var(--erp-ink)}
+
+/* forms and modal */
+.erp-field{display:grid;gap:5px;margin:9px 0}
+.erp-field label{font-size:10.5px;color:var(--erp-muted);font-weight:800}
+.erp-field input,.erp-field select,.erp-field textarea{width:100%}
+.erp-field textarea{min-height:76px;resize:vertical}
+.erp-formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.erp-check{display:flex!important;align-items:center;gap:8px;font-size:12px!important;color:var(--erp-ink)!important;font-weight:600!important;min-height:40px;margin-top:6px}
+.erp-check input{width:20px!important;height:20px;min-height:0!important;accent-color:var(--erp-green);margin:0}
+.erp-modalbg{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(11,29,18,.68);z-index:60;display:none;align-items:center;justify-content:center;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.erp-modalbg.show{display:flex}
+.erp-modal{width:min(620px,100%);max-height:92vh;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;color:#1b2a20;border-radius:17px;box-shadow:0 25px 80px rgba(0,0,0,.28)}
+.erp-modalhead{padding:14px 18px;border-bottom:1px solid var(--erp-line);display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:#fff;z-index:1}
+.erp-modalhead h3{font-size:14px;margin:0;line-height:1.35}
+.erp-modalbody{padding:17px 18px}
+.erp-close{border:0;background:#eef2ee;color:#1b2a20;border-radius:8px;width:34px;height:34px;flex:none;font-size:14px}
+.erp-receipt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-width:340px;margin:auto;color:#1b2a20}
+.erp-receipt h2,.erp-receipt p{text-align:center}
+.erp-receipt h2{font-size:17px;margin:0 0 6px}
+.erp-receipt p{font-size:11px;line-height:1.6;margin:6px 0}
+.erp-receiptline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #b9c2ba;padding:5px 0;font-size:11px;line-height:1.45}
+.erp-receiptline span:first-child{min-width:0;word-break:break-word}
+
+/* toast, tabs, mobile bottom */
+.erp-toast{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#10291d;color:#fff;padding:12px 16px;border-radius:10px;z-index:70;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;font-size:11.5px;max-width:min(360px,86vw);line-height:1.45;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.erp-toast.on{opacity:1;transform:none}
+.erp-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.erp-tab{border:1px solid var(--erp-line);background:#fff;border-radius:99px;padding:8px 12px;font-size:10.5px;font-weight:800}
+.erp-tab.active{background:var(--erp-green);color:#fff;border-color:var(--erp-green)}
+.erp-mobilebottom{display:none}
+.erp-note{font-size:11.5px;color:var(--erp-muted);line-height:1.55;margin:10px 0 0}
+.erp-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.erp-kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--erp-line);font-size:12px}
+.erp-kv:last-child{border-bottom:0}
+.erp-kv b{white-space:nowrap}
+.erp-pill{display:inline-flex;align-items:center;gap:5px;background:var(--erp-green2);color:var(--erp-green);border-radius:99px;padding:4px 9px;font-size:10px;font-weight:800;white-space:nowrap}
+.erp-syncbox{background:var(--erp-green2);border:1px solid #cfe5d6;border-radius:12px;padding:12px 13px;font-size:11.5px;color:#24533a;line-height:1.55;margin:10px 0}
+.erp-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;background:#f4f6f3;border:1px solid var(--erp-line);border-radius:9px;padding:9px 10px;overflow:auto;white-space:pre-wrap;word-break:break-word;max-height:170px}
+
+@media(max-width:1100px){
+ .erp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .erp-poslayout{grid-template-columns:minmax(0,1fr) 330px}
+ .erp-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .erp-layout{display:block}
+ .erp-side{position:fixed;left:-276px;top:0;bottom:0;width:250px;height:100vh;height:100dvh;transition:left .23s;box-shadow:20px 0 40px rgba(0,0,0,.22);padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+ .erp-root.side-open .erp-side{left:0}
+ .erp-side-close{display:grid;place-items:center}
+ .erp-side-overlay{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(6,17,10,.5);z-index:35;border:0;padding:0;width:100%;height:100%}
+ .erp-root.side-open .erp-side-overlay{display:block}
+ .erp-hamb{display:inline-flex}
+ .erp-top{min-height:58px;padding:7px 12px;gap:7px}
+ .erp-pagetitle{font-size:15px}
+ .erp-topsearch{display:none}
+ .erp-topbadge{display:none}
+ .erp-storetop{padding:7px 9px;font-size:10.5px}
+ .erp-avatar{width:31px;height:31px;font-size:12px}
+ .erp-content{padding:17px 12px 92px}
+ .erp-head{align-items:flex-start;flex-direction:column;margin-bottom:14px}
+ .erp-head h1{font-size:22px}
+ .erp-actions{width:100%}
+ .erp-actions .erp-btn{flex:1 1 auto}
+ .erp-stats{gap:8px}
+ .erp-stat{padding:12px}
+ .erp-stat strong{font-size:20px}
+ .erp-two,.erp-three{grid-template-columns:1fr}
+ .erp-poslayout{grid-template-columns:1fr}
+ .erp-cart{position:static}
+ .erp-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .erp-product img,.erp-noimg{height:92px}
+ .erp-pinfo{padding:8px}
+ .erp-formgrid{grid-template-columns:1fr 1fr}
+ .erp-split{grid-template-columns:1fr}
+ .erp-search{min-width:130px}
+ .erp-cardbody{padding:12px}
+ .erp-cardhead{padding:13px}
+ .erp-mobilebottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);border-top:1px solid var(--erp-line);z-index:32;justify-content:space-around;padding:6px 3px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgba(15,40,24,.06)}
+ .erp-mobilebottom button{border:0;background:none;color:#64736a;font-size:9.5px;display:grid;gap:2px;justify-items:center;align-items:center;min-height:48px;flex:1;padding:3px 2px;border-radius:10px;font-weight:600}
+ .erp-mobilebottom button b{font-size:17px;line-height:1}
+ .erp-mobilebottom button.active{color:var(--erp-green);background:var(--erp-green2)}
+ .erp-modalbg{padding:10px;align-items:flex-end}
+ .erp-modal{width:100%;max-height:92vh;border-radius:17px 17px 12px 12px}
+ .erp-toast{left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:none;text-align:center}
+}
+@media(max-width:380px){
+ .erp-formgrid{grid-template-columns:1fr}
+ .erp-stats{grid-template-columns:1fr 1fr}
+ .erp-topbadge{display:none}
+ .erp-avatar{display:none}
+ .erp-brand small{font-size:9px}
+}
+@supports not (display:grid){
+ .erp-root .erp-grid,.erp-root .erp-formgrid,.erp-root .erp-split{display:flex;flex-wrap:wrap;margin:-5px}
+ .erp-root .erp-grid>*,.erp-root .erp-formgrid>*,.erp-root .erp-split>*{flex:1 1 200px;margin:5px;min-width:0}
+ .erp-root .erp-products{display:flex;flex-wrap:wrap;margin:-5px}
+ .erp-root .erp-product{width:calc(50% - 10px);margin:5px;flex:none}
+ .erp-root .erp-poslayout{display:block}
+ .erp-root .erp-cart{margin-top:14px}
+ .erp-root .erp-chart{display:flex}
+}
+@media print{
+ body.erp-open > *:not(#erp-root){display:none!important}
+ html.erp-open,body.erp-open{overflow:visible!important}
+ #erp-root{position:static!important;display:block!important;background:#fff!important;overflow:visible!important;padding:0!important}
+ #erp-root .erp-layout{display:block!important;min-height:0!important}
+ #erp-root .erp-side,#erp-root .erp-top,#erp-root .erp-mobilebottom,#erp-root .erp-toast,#erp-root .erp-no-print,#erp-root .erp-content,#erp-root .erp-side-overlay{display:none!important}
+ #erp-root .erp-modalbg{position:static!important;display:none!important;background:none!important;padding:0!important}
+ #erp-root .erp-modalbg.show{display:flex!important}
+ #erp-root .erp-modal{box-shadow:none!important;max-height:none!important;width:100%!important;border-radius:0!important;overflow:visible!important}
+ #erp-root .erp-modalhead{position:static!important}
+}
+
 </style>
 </head>
 <body>
 <div class="hd"><div class="wrap">
-<div class="hr"><button class="ib" id="back" hidden aria-label="Back" data-al="back">‹</button><a class="logo" href="#home" aria-label="Ahan Mart">আহান<b>মার্ট</b></a><div class="ctl"><button id="lang" aria-label="Switch language" data-al="lang">EN</button><button id="theme" aria-label="Toggle theme" data-al="theme">☾</button></div></div>
+<div class="hr"><button class="ib" id="back" hidden aria-label="Back" data-al="back">‹</button><a class="logo" href="#home" aria-label="Ahan Mart">আহান<b>মার্ট</b></a><div class="ctl"><button id="erpBtn" class="erp-open" type="button" aria-label="Open management ERP" data-al="erpAria" data-erp-open>ERP</button><button id="lang" aria-label="Switch language" data-al="lang">EN</button><button id="theme" aria-label="Toggle theme" data-al="theme">☾</button></div></div>
 <div id="loc"></div>
 <div class="sb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search" autocapitalize="off" spellcheck="false" aria-label="Search products" data-al="search"><button class="mic" id="voice" type="button" hidden aria-label="Voice search" data-al="voice">🎙</button></div>
 </div></div>
 <main class="wrap" id="main"></main>
-<footer class="wrap"><div data-t="ft"></div><div><a href="https://wa.me/8801939994578" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:01939994578">01939994578</a></div><small data-t="foot"></small></footer>
+<footer class="wrap"><div data-t="ft"></div><div><a href="https://wa.me/8801939994578" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:01939994578">01939994578</a></div><button class="erp-foot" type="button" data-erp-open data-t="erpFoot">Management ERP (staff)</button><small data-t="foot"></small></footer>
 <div class="bar" id="bar" hidden><button id="cartBtn"><span id="cc"></span><span id="ct"></span></button></div>
 <nav class="nav" id="nav" aria-label="Main">
 <a href="#home" data-n="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span data-t="nvh"></span></a>
@@ -325,6 +573,59 @@ body{padding-bottom:calc(var(--navh) + 104px)}
 <div id="done" class="done" hidden></div>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="erp-root" class="erp-root" hidden role="dialog" aria-modal="true" aria-label="Ahan Mart Retail and Food ERP">
+ <div class="erp-layout">
+  <aside class="erp-side" id="erp-side" aria-label="ERP modules">
+   <div class="erp-brand"><div class="erp-mark" aria-hidden="true">A</div><div><b>Ahan Mart</b><small>Retail • Food • Grocery ERP</small></div><button type="button" class="erp-side-close" data-erp-action="close-side" aria-label="Close menu">✕</button></div>
+   <div class="erp-navgroup"><div class="erp-navlabel">OVERVIEW</div>
+    <button type="button" class="erp-navbtn active" data-erp-page="dashboard"><span class="erp-ic">▦</span>Dashboard</button>
+    <button type="button" class="erp-navbtn" data-erp-page="pos"><span class="erp-ic">▣</span>Point of Sale</button>
+    <button type="button" class="erp-navbtn" data-erp-page="orders"><span class="erp-ic">☷</span>Orders &amp; Fulfilment</button>
+    <button type="button" class="erp-navbtn" data-erp-page="sales"><span class="erp-ic">↗</span>Sales &amp; Invoices</button>
+   </div>
+   <div class="erp-navgroup"><div class="erp-navlabel">CATALOGUE &amp; OPERATIONS</div>
+    <button type="button" class="erp-navbtn" data-erp-page="products"><span class="erp-ic">▤</span>Products &amp; Categories</button>
+    <button type="button" class="erp-navbtn" data-erp-page="inventory"><span class="erp-ic">▣</span>Inventory &amp; Stock</button>
+    <button type="button" class="erp-navbtn" data-erp-page="purchases"><span class="erp-ic">⇩</span>Purchasing &amp; Receiving</button>
+    <button type="button" class="erp-navbtn" data-erp-page="recipes"><span class="erp-ic">♨</span>Recipes &amp; Ingredients</button>
+    <button type="button" class="erp-navbtn" data-erp-page="production"><span class="erp-ic">◈</span>Kitchen / Production</button>
+    <button type="button" class="erp-navbtn" data-erp-page="delivery"><span class="erp-ic">➤</span>Delivery Management</button>
+   </div>
+   <div class="erp-navgroup"><div class="erp-navlabel">RELATIONSHIPS &amp; FINANCE</div>
+    <button type="button" class="erp-navbtn" data-erp-page="customers"><span class="erp-ic">♙</span>Customers &amp; Loyalty</button>
+    <button type="button" class="erp-navbtn" data-erp-page="suppliers"><span class="erp-ic">♧</span>Suppliers</button>
+    <button type="button" class="erp-navbtn" data-erp-page="expenses"><span class="erp-ic">৳</span>Expenses &amp; Cashbook</button>
+    <button type="button" class="erp-navbtn" data-erp-page="staff"><span class="erp-ic">♟</span>Staff &amp; Shifts</button>
+    <button type="button" class="erp-navbtn" data-erp-page="reports"><span class="erp-ic">▥</span>Reports &amp; Analytics</button>
+   </div>
+   <div class="erp-navgroup"><div class="erp-navlabel">CONFIGURATION</div>
+    <button type="button" class="erp-navbtn" data-erp-page="settings"><span class="erp-ic">⚙</span>Settings &amp; Data</button>
+   </div>
+   <div class="erp-navfoot">AHAN MART ERP · LOCAL WORKSPACE<br>Browser-local records · Shared catalogue</div>
+   <button type="button" class="erp-storebtn" data-erp-action="close">← Back to storefront</button>
+  </aside>
+  <button type="button" class="erp-side-overlay" id="erp-side-overlay" data-erp-action="close-side" aria-label="Close menu" tabindex="-1"></button>
+  <main class="erp-main">
+   <header class="erp-top">
+    <div class="erp-topleft"><button type="button" class="erp-hamb" id="erp-hamb" aria-label="Open ERP menu" aria-controls="erp-side" aria-expanded="false">☰</button><div class="erp-pagetitle" id="erp-crumb">Dashboard</div></div>
+    <div class="erp-topright"><input class="erp-topsearch" placeholder="Search products…" id="erp-global-search" aria-label="Search products"><span class="erp-topbadge">● LOCAL WORKSPACE</span><button type="button" class="erp-storetop" data-erp-action="close">← Store</button><div class="erp-avatar" aria-hidden="true">AM</div></div>
+   </header>
+   <div class="erp-content" id="erp-view"></div>
+  </main>
+ </div>
+ <nav class="erp-mobilebottom" id="erp-mobilebottom" aria-label="ERP quick navigation">
+  <button type="button" data-erp-page="dashboard"><b>▦</b>Home</button>
+  <button type="button" data-erp-page="pos"><b>▣</b>POS</button>
+  <button type="button" data-erp-page="orders"><b>☷</b>Orders</button>
+  <button type="button" data-erp-page="inventory"><b>▤</b>Stock</button>
+  <button type="button" data-erp-page="reports"><b>▥</b>Reports</button>
+ </nav>
+ <div class="erp-modalbg" id="erp-modal-bg" role="dialog" aria-modal="true" aria-labelledby="erp-modal-title">
+  <div class="erp-modal"><div class="erp-modalhead"><h3 id="erp-modal-title">Details</h3><button type="button" class="erp-close" data-erp-action="close-modal" aria-label="Close dialog">✕</button></div><div class="erp-modalbody" id="erp-modal-body"></div></div>
+ </div>
+ <div class="erp-toast" id="erp-toast" role="status" aria-live="polite"></div>
+</div>
+
 
 <script>
 /* Embedded photo data: WebP (1200x900, q78) sourced from Wikimedia Commons / WordPress Photo Directory (CC0 / CC). */
@@ -376,7 +677,7 @@ serviceTitle:"আমাদের সেবা",svc1:"ঘরে বাজার �
 budgetTitle:"স্মার্ট বাজেট প্ল্যানার",budgetNote:"আপনার সর্বোচ্চ বাজেট সেট করুন। এটি ডেমো হিসাব—চূড়ান্ত মূল্য কার্টে দেখুন।",budgetBasket:"কার্ট",budgetLeft:"বাজেট বাকি",overBudget:"আপনার কার্ট বাজেটের চেয়ে বেশি। অপ্রয়োজনীয় আইটেম বা পরিমাণ কমিয়ে দেখুন।",inBudget:"ভালো! আপনার বর্তমান কার্ট বাজেটের মধ্যে আছে।",finish:"সম্পন্ন",
 ideasTitle:"স্মার্ট সাজেশন",ideasNote:"আপনার কার্টের ক্যাটাগরির সাথে মিল আছে এমন পণ্য। সব তথ্য ডেমো ক্যাটালগ থেকে।",ideasEmpty:"আরও সাজেশনের জন্য কার্টে পণ্য যোগ করুন।",
 recipeNames:["সবজি খিচুড়ি","সকালের নাস্তা","বিকেলের নাস্তা","পরিবারের রান্না","অতিথি আপ্যায়ন"],recipeDescs:["চাল · ডাল · তেল · মসলা","পরোটা · ডিম · হালিম","নাগেট · পরোটা · ফ্রাইটার্স","চাল · ডাল · তেল · মসলা","তান্দুরী · বটি · হালিম"],
-foot:"ছবি: Wikimedia Commons ও WordPress Photo Directory (CC0/CC)"},
+sold:"স্টক শেষ",erpAria:"ম্যানেজমেন্ট ERP খুলুন",erpFoot:"ম্যানেজমেন্ট ERP (স্টাফ)",foot:"ছবি: Wikimedia Commons ও WordPress Photo Directory (CC0/CC)"},
 en:{dto:"Deliver to",adda:"Add delivery address",svf:"Food",svfd:"Ready & frozen",svm:"Mart",svmd:"Daily groceries",seeall:"See all",nvh:"Home",nvs:"Saved",nvo:"Orders",nvc:"Cart",chf:f=>`Delivery ৳${f}`,eta:"30–45 min",chfr:"Free over ৳500",b1t:"Free delivery over ৳500",b1s:"Homemade food at your door",b2t:"Coupon AHAN10 – 10% off",b2s:"Enter the code at checkout",b3t:"Monthly bazaar in one tap",b3s:"Rice, dal and oil for your household",noord:"No orders yet",noordd:"Browse the menu and place your first order.",stat:["Sent","Confirmed","Preparing","On the way"],stnote:"We will confirm your order on WhatsApp.",reorder:"Order again",adt2:"Address saved",sv:"Save",adh:"Where should we deliver?",greet:"Assalamu Alaikum",brw:"Browse menu",shop:"Start shopping",plan:"Plan monthly bazaar",opn:"Start",m1:"Your monthly bazaar, all in one place.",mp:"Rice, dal, oil, spices and household essentials—delivered to your door.",inf:"Delivery & payment",sr:"Search products…",tp:"Today's pick",plsub:"Pick your household size and get a staples list in one tap.",popt:"Popular right now",pays:"bKash · Nagad · Cash on delivery",res:"Search results",cq:"Have a coupon code?",ft:"Homemade food & everyday groceries",h1:"Your home bazaar, within your budget.",hp:"Homemade food, frozen items and everyday groceries – with no travel cost.",dn:"Delivery area and time are confirmed after you order. Free delivery above ৳500.",
 sorts:["Featured","Price: low to high","Price: high to low","Name"],
 cats:["Popular","Combos","Ready food","Frozen","Rice & dal","Oil & ghee","Spices","Toiletries","❤ Saved"],
@@ -404,7 +705,7 @@ serviceTitle:"Our services",svc1:"Grocery delivery",svc1d:"Everyday essentials d
 budgetTitle:"Smart budget planner",budgetNote:"Set a spending limit. This is an illustrative estimate; final totals appear in your cart.",budgetBasket:"Basket",budgetLeft:"Remaining",overBudget:"Your basket is over budget. Review optional items or reduce quantities.",inBudget:"Great! Your current basket is within budget.",finish:"Done",
 ideasTitle:"Smart suggestions",ideasNote:"Items selected from categories already represented in your basket. Catalogue data is illustrative.",ideasEmpty:"Add items to your basket to get suggestions.",
 recipeNames:["Vegetable khichuri","Breakfast combo","Evening snacks","Family meal basics","Guest platter"],recipeDescs:["Rice · lentils · oil · spices","Parata · egg · halim","Nuggets · parata · fritters","Rice · lentils · oil · spices","Tandoori · boti · halim"],
-foot:"Photos: Wikimedia Commons & WordPress Photo Directory (CC0/CC)"}
+sold:"Sold out",erpAria:"Open management ERP",erpFoot:"Management ERP (staff)",foot:"Photos: Wikimedia Commons & WordPress Photo Directory (CC0/CC)"}
 };
 // [cat,bn,en,price,emoji,popular,img,unit]  1 combo 2 ready 3 frozen 4 rice 5 oil 6 spice 7 toilet
 const D=[
@@ -429,7 +730,8 @@ const nm=i=>S.L==="bn"?i.bn:i.en,alt=i=>S.L==="bn"?i.en:i.bn;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const un=i=>i.u?" "+t("u")[i.u]:"";
 const byEn=n=>D.find(i=>i.en===n);
-const inCat=n=>n===0?D.filter(i=>i.pop):n===8?D.filter(i=>S.fav[i.id]):D.filter(i=>i.c===n);
+const avail=i=>!!i&&i.active!==false&&(i.stock===undefined||i.stock>0);
+const inCat=n=>{const a=D.filter(i=>i.active!==false);return n===0?a.filter(i=>i.pop):n===8?a.filter(i=>S.fav[i.id]):a.filter(i=>i.c===n)};
 function toast(s){const e=$("toast");e.textContent=s;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),1600)}
 let lastFocus=null;
 function syncLock(){const any=!!document.querySelector(".sheet.on");document.body.classList.toggle("lock",any);document.documentElement.classList.toggle("lock",any);if(!any&&lastFocus){const f=lastFocus;lastFocus=null;try{if(f&&document.contains(f))f.focus({preventScroll:true})}catch(e){}}}
@@ -465,9 +767,9 @@ function normSearch(s){return String(s||"").toLowerCase().replace(/[০-৯]/g,d
 const SEARCH_TERMS={"breakfast":["parata","ruti","egg","halim","breakfast"],"নাস্তা":["breakfast","parata","ruti","egg","halim"],"snack":["burger","nugget","fritter","wings","pasta","chotpoti"],"snacks":["burger","nugget","fritter","wings","pasta"],"chicken":["chicken","tandoori","wings","nugget"],"চিকেন":["chicken","tandoori","wings","nugget"],"grocery":["rice","dal","oil","sugar","salt","atta","grocery"],"মুদি":["grocery","rice","dal","oil","sugar","salt","atta"],"bazaar":["grocery","rice","dal","oil","মুদি"],"বাজার":["grocery","rice","dal","oil","মুদি"],"healthy":["dal","fish","moong","ghee"],"স্বাস্থ্যকর":["dal","fish","moong"],"budget":["rice","dal","atta","oil","sugar"],"কম দাম":["rice","dal","atta","oil","sugar"],"daily":["soap","oil","rice","dishwash","handwash"],"দৈনন্দিন":["soap","oil","rice","dishwash","handwash"]};
 function searchProduct(i,nq){if(!nq)return true;const hay=normSearch([i.bn,i.en,t("cats")[i.c],i.e].join(" "));if(hay.indexOf(nq)>=0)return true;const terms=SEARCH_TERMS[nq]||[];return terms.some(w=>hay.indexOf(normSearch(w))>=0)}
 const price=i=>i.p?`৳${F(i.p)}${OLD[i.id]?` <s>৳${F(OLD[i.id])}</s>`:""}`:`<em>${t("call")}</em>`;
-const ctl=i=>{const k=S.cart[i.id];return k?`<div class="qty"><button data-d="-1" data-n="${i.id}" aria-label="${t("dec")}">−</button><span>${F(k.q)}</span><button data-d="1" data-n="${i.id}" aria-label="${t("inc")}">+</button></div>`:`<button class="plus" data-a="${i.id}" aria-label="${t("add")}">+</button>`};
+const ctl=i=>{if(!avail(i))return `<span class="oos">${t("sold")}</span>`;const k=S.cart[i.id];return k?`<div class="qty"><button data-d="-1" data-n="${i.id}" aria-label="${t("dec")}">−</button><span>${F(k.q)}</span><button data-d="1" data-n="${i.id}" aria-label="${t("inc")}">+</button></div>`:`<button class="plus" data-a="${i.id}" aria-label="${t("add")}">+</button>`};
 const favBtn=(i,cls)=>`<button class="fv ${cls||"sm"}${S.fav[i.id]?" on":""}" data-f="${i.id}" aria-label="${S.fav[i.id]?t("favr"):t("fava")}" aria-pressed="${!!S.fav[i.id]}">♥</button>`;
-const card=i=>`<article class="pc" data-o="${i.id}" tabindex="0" aria-label="${esc(nm(i)+(i.p?" · ৳"+F(i.p):" · "+t("call")))}">${thumb(i,"",null,(OLD[i.id]?`<span class="bdg">−৳${F(OLD[i.id]-i.p)}</span>`:"")+favBtn(i))}<div class="pb"><h3>${nm(i)}</h3><div class="pf"><span class="pr">${price(i)}</span>${ctl(i)}</div></div></article>`;
+const card=i=>{const ok=avail(i);return `<article class="pc${ok?"":" oos"}" data-o="${i.id}" tabindex="0" aria-label="${esc(nm(i)+(i.p?" · ৳"+F(i.p):" · "+t("call"))+(ok?"":" · "+t("sold")))}">${thumb(i,"",null,(OLD[i.id]?`<span class="bdg">−৳${F(OLD[i.id]-i.p)}</span>`:"")+favBtn(i))}<div class="pb"><h3>${nm(i)}</h3><div class="pf"><span class="pr">${price(i)}</span>${ctl(i)}</div></div></article>`};
 const sec=(title,list,go)=>`<div class="sc"><h2 class="st">${title}</h2>${go!==undefined?`<button class="sa" data-go="cat-${go}">${t("seeall")} ›</button>`:""}</div><div class="hs">${list.map(card).join("")}</div>`;
 function smartHub(){
  const count=V7.lists.reduce((a,l)=>a+l.items.filter(x=>!x.done).length,0);
@@ -483,7 +785,7 @@ function smartHub(){
  <div class="smart-minirow"><span>${t("basket")}</span><b>${v6money(money().sub)}</b></div></section>`;
 }
 function recentSection(){
- const recent=V6.recent.map(id=>D[id]).filter(Boolean).slice(0,6);
+ const recent=V6.recent.map(id=>D[id]).filter(i=>avail(i)).slice(0,6);
  if(!recent.length)return "";
  return `<section class="v6-recent"><div class="sc"><h2 class="st">${t("recent")}</h2><button class="sa" data-v6="clearrecent">${t("clear")}</button></div><div class="hs">${recent.map(card).join("")}</div></section>`;
 }
@@ -493,7 +795,7 @@ function serviceShowcase(){
 }
 function upsellHTML(){
  const ids=Object.keys(S.cart).map(Number),cats=ids.map(id=>D[id]?D[id].c:0);
- const suggest=D.filter(i=>!S.cart[i.id]&&i.p&&(!cats.length||cats.includes(i.c))).slice(0,3);
+ const suggest=D.filter(i=>!S.cart[i.id]&&i.p&&avail(i)&&(!cats.length||cats.includes(i.c))).slice(0,3);
  if(!suggest.length)return "";
  return `<div class="v6-upsell"><b>${t("upsell")}</b><div class="v6-suggest">${suggest.map(i=>`<div><span class="us"><b>${nm(i)}</b></span><span class="up">${v6money(i.p)}</span><button data-a="${i.id}" aria-label="${t("add")}">＋</button></div>`).join("")}</div></div>`;
 }
@@ -504,7 +806,7 @@ function home(){
  <section class="hero"><div><p class="eb">${t("greet")}</p><h1>${f?t("h1"):t("m1")}</h1><p>${f?t("hp"):t("mp")}</p><div class="hb"><button class="solid" data-go="${f?"cat-2":"cat-4"}">${f?t("brw"):t("shop")}</button><button class="ghost" data-plan>${t("plan")}</button></div></div><div class="hm" aria-hidden="true"><img src="${IMG[hp[0]]}" alt=""><img src="${IMG[hp[1]]}" alt=""><img src="${IMG[hp[2]]}" alt=""></div></section>
  <div class="bs">${BN.map(([g,k,im,a,l])=>`<div class="bnr" style="background:${g}"><div><h3>${t(k+"t")}</h3><p>${t(k+"s")}</p><button ${a}>${t(l)}</button></div><img src="${IMG[im]}" alt=""></div>`).join("")}</div>
  <div class="cr">${ids.map(n=>`<button data-go="cat-${n}" aria-label="${esc(t("cats")[n])}"><div class="c" style="--c:${COL[n]||"#e2cf72"}">${CIR[n]&&IMG[CIR[n]]?`<img src="${IMG[CIR[n]]}" alt="" loading="lazy">`:CEM[n]}</div><span>${t("cats")[n]}</span></button>`).join("")}</div>
- ${f?sec(t("popt"),D.filter(i=>i.pop),0)+smartHub()+sec(t("cats")[1],inCat(1),1)+sec(t("cats")[2],inCat(2).slice(0,8),2)+sec(t("cats")[3],inCat(3),3)
+ ${f?sec(t("popt"),D.filter(i=>i.pop&&i.active!==false),0)+smartHub()+sec(t("cats")[1],inCat(1),1)+sec(t("cats")[2],inCat(2).slice(0,8),2)+sec(t("cats")[3],inCat(3),3)
  :`<div class="pl"><div><b>${t("pl")}</b><p>${t("plsub")}</p></div><button class="solid2" data-plan>${t("opn")}</button></div>`+smartHub()+[4,5,6,7].map(n=>sec(t("cats")[n],inCat(n).slice(0,8),n)).join("")}
  ${recentSection()}${serviceShowcase()}
  <h2 class="st" style="margin-top:32px">${t("inf")}</h2><div class="inf"><div><span>🛵</span><span>${t("dn")}</span></div><div><span>💳</span><span>${t("pays")}</span></div><div><span>📞</span><a href="tel:01939994578" style="color:inherit;text-decoration:none">01939994578</a></div></div>`;
@@ -527,7 +829,7 @@ function render(){
  const q=$("q").value.trim(),nq=normSearch(q),v=S.view,sl=[...document.querySelectorAll(".hs,.bs,.cr,.chips")].map(e=>e.scrollLeft);
  $("back").hidden=!q&&v==="home";
  $("loc").innerHTML=`<button class="loc" data-addr><span>📍</span><div><small>${t("dto")}</small><b>${S.info.ad?esc(S.info.ad.slice(0,34)):t("adda")}</b></div><span>▾</span></button>`;
- $("main").innerHTML=(nq?catView("s",D.filter(i=>searchProduct(i,nq)),t("res")):v==="home"?home():v==="saved"?catView(8,inCat(8),t("cats")[8]):v==="orders"?orders():catView(v,inCat(v),t("cats")[v]));
+ $("main").innerHTML=(nq?catView("s",D.filter(i=>avail(i)&&searchProduct(i,nq)),t("res")):v==="home"?home():v==="saved"?catView(8,inCat(8),t("cats")[8]):v==="orders"?orders():catView(v,inCat(v),t("cats")[v]));
  const hits=$("main").querySelectorAll(".pc").length;
  if(nq&&hits)$("main").insertAdjacentHTML("afterbegin",`<div class="v6-search-note">✦ ${t("foundResults")(F(hits))} · ${t("trySearch")}</div>`);
  document.querySelectorAll(".hs,.bs,.cr,.chips").forEach((e,i)=>{if(sl[i])e.scrollLeft=sl[i]});
@@ -542,7 +844,7 @@ function route(){const h=location.hash.slice(1),m=h.match(/^cat-([0-7])$/);S.vie
 function cartSheet(){
  const ls=Object.entries(S.cart);
  if(!ls.length){shut("sc");render();return}
- $("lines").innerHTML=ls.map(([id,v])=>{const i=D[id];return `<div class="ln"><div class="li"><img class="lt" src="${IMG[i.img]||""}" alt=""><div><b>${nm(i)}</b><small>${i.p?"৳"+F(i.p)+" × "+F(v.q):t("later")}${v.n?" · "+esc(v.n):""}</small></div></div><div class="qty"><button data-d="-1" data-n="${id}" aria-label="${t("dec")}">−</button><span>${F(v.q)}${un(i)}</span><button data-d="1" data-n="${id}" aria-label="${t("inc")}">+</button></div></div>`}).join("")+upsellHTML();
+ $("lines").innerHTML=ls.map(([id,v])=>{const i=D[id];return `<div class="ln"><div class="li"><img class="lt" src="${IMG[i.img]||""}" alt=""><div><b>${nm(i)}</b><small>${!avail(i)?t("sold"):i.p?"৳"+F(i.p)+" × "+F(v.q):t("later")}${v.n?" · "+esc(v.n):""}</small></div></div><div class="qty"><button data-d="-1" data-n="${id}" aria-label="${t("dec")}">−</button><span>${F(v.q)}${un(i)}</span><button data-d="1" data-n="${id}" aria-label="${t("inc")}">+</button></div></div>`}).join("")+upsellHTML();
  const m=money(),unp=ls.some(([id])=>!D[id].p);
  $("pg").style.width=Math.min(100,m.sub/CFG.freeAt*100)+"%";
  $("pgt").textContent=m.mode==="pick"?t("pkn"):m.sub>=CFG.freeAt?t("got"):t("more")(F(CFG.freeAt-m.sub));
@@ -553,10 +855,10 @@ function cartSheet(){
  render();
 }
 function detail(id){
- const i=D[id],k=S.cart[id];S.det=id;S.dq=k?k.q:1;
+ const i=D[id],k=S.cart[id],ok=avail(i);S.det=id;S.dq=k?k.q:1;
  V6.recent=[id,...V6.recent.filter(x=>x!==id)].slice(0,8);
  const pr=i.p?`৳${F(i.p)}${i.u?` <small>/ ${t("u")[i.u]}</small>`:""}${OLD[id]?` <s>৳${F(OLD[id])}</s>`:""}`:`<em>${t("call")}</em>`;
- $("spb").innerHTML=`<div class="sh"><h3 style="font-size:16px;color:var(--mu);font-weight:600">${t("cats")[i.c]}</h3><button class="x" data-x aria-label="${t("close")}">✕</button></div>${thumb(i,"th big",nm(i),favBtn(i,""))}<h3>${nm(i)}</h3><div class="mid"><small>${alt(i)}</small></div><p class="note" style="margin:6px 0 0">${t("catd")[i.c]}</p><div class="pr" style="font-size:22px;margin-top:8px">${pr}</div><textarea class="in" id="dn2" rows="1" maxlength="160" placeholder="${t("nl")}" style="margin-top:12px">${k&&k.n?esc(k.n):""}</textarea><div class="cta"><div class="qty"><button data-dq="-1" aria-label="${t("dec")}">−</button><span id="dqv">${F(S.dq)}${un(i)}</span><button data-dq="1" aria-label="${t("inc")}">+</button></div><button class="main" id="dadd">${k?t("upd"):t("addo")}${i.p?" · ৳"+F(i.p*S.dq):""}</button></div>${k?`<div style="text-align:center;margin-top:10px"><button class="x" style="font-size:14px;width:auto;height:auto;color:var(--m);padding:6px 10px" id="drm">${t("rm")}</button></div>`:""}<div class="v6-detail-tip">✦ ${t("tip")}</div>`;
+ $("spb").innerHTML=`<div class="sh"><h3 style="font-size:16px;color:var(--mu);font-weight:600">${t("cats")[i.c]}</h3><button class="x" data-x aria-label="${t("close")}">✕</button></div>${thumb(i,"th big",nm(i),favBtn(i,""))}<h3>${nm(i)}</h3><div class="mid"><small>${alt(i)}</small></div><p class="note" style="margin:6px 0 0">${t("catd")[i.c]}</p><div class="pr" style="font-size:22px;margin-top:8px">${pr}</div><textarea class="in" id="dn2" rows="1" maxlength="160" placeholder="${t("nl")}" style="margin-top:12px">${k&&k.n?esc(k.n):""}</textarea><div class="cta"><div class="qty"><button data-dq="-1" aria-label="${t("dec")}">−</button><span id="dqv">${F(S.dq)}${un(i)}</span><button data-dq="1" aria-label="${t("inc")}">+</button></div><button class="main" id="dadd"${ok?"":" disabled"}>${ok?((k?t("upd"):t("addo"))+(i.p?" · ৳"+F(i.p*S.dq):"")):t("sold")}</button></div>${k?`<div style="text-align:center;margin-top:10px"><button class="x" style="font-size:14px;width:auto;height:auto;color:var(--m);padding:6px 10px" id="drm">${t("rm")}</button></div>`:""}<div class="v6-detail-tip">✦ ${t("tip")}</div>`;
  open("sp");
 }
 function dqUpd(){const i=D[S.det];$("dqv").textContent=F(S.dq)+un(i);$("dadd").textContent=(S.cart[S.det]?t("upd"):t("addo"))+(i.p?" · ৳"+F(i.p*S.dq):"")}
@@ -565,7 +867,7 @@ function planner(){
  $("smb").innerHTML=`<div class="sh"><h3>${t("pl")}</h3><button class="x" data-x aria-label="${t("close")}">✕</button></div><p class="note" style="margin-top:8px">${t("plh")}</p><div class="seg fam">${[2,4,6].map(p=>`<label><input type="radio" name="fam" value="${p}" ${p===S.fam?"checked":""}><span>${t("ppl")(F(p))}</span></label>`).join("")}</div>${rows.map(([i,q])=>`<div class="ln"><div class="li"><img class="lt" src="${IMG[i.img]||""}" alt=""><div><b>${nm(i)}</b><small>${alt(i)}</small></div></div><b class="pq">${F(q)}${un(i)}</b></div>`).join("")}<div class="cta"><button class="main" id="addall">${t("addall")}</button></div>`;
  open("sm");
 }
-function chg(id,d){const cur=S.cart[id]?S.cart[id].q:0,v=cur+d;if(v<=0)delete S.cart[id];else S.cart[id]={q:v,n:S.cart[id]?S.cart[id].n:""};if(d>0&&cur===0)toast(t("adt"));if($("sc").classList.contains("on"))cartSheet();else render()}
+function chg(id,d){const cur=S.cart[id]?S.cart[id].q:0,v=cur+d;if(d>0&&!avail(D[id])){toast(t("sold"));return}if(d>0&&D[id].stock!==undefined&&v>D[id].stock){toast(t("sold"));return}if(v<=0)delete S.cart[id];else S.cart[id]={q:v,n:S.cart[id]?S.cart[id].n:""};if(d>0&&cur===0)toast(t("adt"));if($("sc").classList.contains("on"))cartSheet();else render()}
 function toggleFav(id){
  if(S.fav[id])delete S.fav[id];else S.fav[id]=true;
  document.querySelectorAll(`[data-f="${id}"]`).forEach(b=>{b.classList.toggle("on",!!S.fav[id]);b.setAttribute("aria-pressed",!!S.fav[id]);b.setAttribute("aria-label",S.fav[id]?t("favr"):t("fava"))});
@@ -585,7 +887,7 @@ document.addEventListener("click",e=>{
   if(d.plan!==undefined){planner();return}
   if(d.svc){if(S.svc!==d.svc){S.svc=d.svc;render()}return}
   if(d.addr!==undefined){addrSheet();return}
-  if(d.again!==undefined){S.cart=JSON.parse(JSON.stringify(S.last.cart||{}));render();$("cartBtn").click();return}
+  if(d.again!==undefined){const c={};Object.entries((S.last&&S.last.cart)||{}).forEach(([id,v])=>{const it=D[id];if(it&&avail(it)){const mq=it.stock!==undefined?Math.max(1,Math.min(v.q,it.stock)):v.q;c[id]={q:mq,n:v.n||""}}});S.cart=c;render();$("cartBtn").click();return}
   if(d.a!==undefined){chg(+d.a,1);return}
   if(d.n!==undefined&&d.d!==undefined){chg(+d.n,+d.d);return}
   if(d.f!==undefined){toggleFav(+d.f);return}
@@ -603,11 +905,11 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&e.target.id==="cpn"){e.preventDefault();$("apply").click()}
 });
 $("sp").addEventListener("click",e=>{
- if(e.target.id==="dadd"){const n=$("dn2").value.trim().slice(0,160);S.cart[S.det]={q:S.dq,n};toast(t("adt"));shut("sp");render();if($("sc").classList.contains("on"))cartSheet()}
+ if(e.target.id==="dadd"){const i=D[S.det];if(!avail(i)||(i.stock!==undefined&&S.dq>i.stock)){toast(t("sold"));return}const n=$("dn2").value.trim().slice(0,160);S.cart[S.det]={q:S.dq,n};toast(t("adt"));shut("sp");render();if($("sc").classList.contains("on"))cartSheet()}
  if(e.target.id==="drm"){delete S.cart[S.det];shut("sp");render();if($("sc").classList.contains("on"))cartSheet()}
 });
 $("sm").addEventListener("change",e=>{if(e.target.name==="fam"){S.fam=+e.target.value;planner()}});
-$("sm").addEventListener("click",e=>{if(e.target.id==="addall"){PLAN(S.fam).forEach(([n,q])=>{const it=byEn(n);if(it)S.cart[it.id]={q,n:S.cart[it.id]?S.cart[it.id].n:""}});shut("sm");render();toast(t("adt"))}});
+$("sm").addEventListener("click",e=>{if(e.target.id==="addall"){PLAN(S.fam).forEach(([n,q])=>{const it=byEn(n);if(it&&avail(it)){const mq=it.stock!==undefined?Math.min(q,it.stock):q;if(mq>0)S.cart[it.id]={q:mq,n:S.cart[it.id]?S.cart[it.id].n:""}}});shut("sm");render();toast(t("adt"))}});
 $("q").oninput=render;
 document.addEventListener("change",e=>{if(e.target.type==="radio")syncSegs();if(e.target.id==="sort"){S.sort=+e.target.value;render()}});
 $("back").onclick=()=>{if($("q").value){$("q").value="";render()}else go("home")};
@@ -637,10 +939,21 @@ $("apply").onclick=()=>{S.cpn=$("cpn").value.trim().toUpperCase()===CFG.code;car
 $("wa").addEventListener("click",e=>{
  const nm_=$("nm").value.trim(),ph=$("ph").value.trim(),ad=$("ad").value.trim(),m=money();
  if(!nm_||!ph||(m.mode==="del"&&!ad)){e.preventDefault();$("err").textContent=t("er");return}
+ const bad=Object.entries(S.cart).find(([id,v])=>{const it=D[id];return !it||!avail(it)||(it.stock!==undefined&&v.q>it.stock)});
+ if(bad){e.preventDefault();toast(t("sold"));return}
  $("err").textContent="";
  const ono="AM"+Date.now().toString(36).slice(-5).toUpperCase(),msg=summary(m,ono);
  e.currentTarget.href="https://wa.me/"+CFG.phone+"?text="+encodeURIComponent(msg);
- S.info={nm:nm_,ph,ad};S.last={cart:JSON.parse(JSON.stringify(S.cart)),ono,total:m.tot};save();confetti();
+ const pm=document.querySelector("[name=pm]:checked").value;
+ S.info={nm:nm_,ph,ad};S.last={cart:JSON.parse(JSON.stringify(S.cart)),ono,total:m.tot};save();
+ try{
+  if(window.AhanERP&&typeof window.AhanERP.recordStorefrontOrder==="function"){
+   const edb=window.AhanERP.getDb?window.AhanERP.getDb():null;
+   const items=Object.entries(S.cart).map(([id,v])=>{const it=D[id],ep=edb&&edb.products?edb.products.find(x=>String(x.id)===String(id)):null;return{id:it.id,qty:v.q,price:Number(it.p)||0,name:it.en,cost:ep?Number(ep.cost)||0:0}});
+   window.AhanERP.recordStorefrontOrder({ref:ono,date:new Date().toISOString(),customer:nm_,phone:ph,address:ad,channel:"WhatsApp",total:m.tot,mode:m.mode,slot:$("slot").value,payment:pm==="cod"?"Cash":pm==="bkash"?"bKash":"Nagad",items:items,status:"New"});
+  }
+ }catch(err){}
+ confetti();
  $("cform").hidden=true;$("done").hidden=false;
  $("done").innerHTML=`<div class="ck">✅</div><h3>${t("dt")}</h3><p class="note">${t("dd")}</p><div class="note">${t("ono")}</div><div class="ono">#${ono}</div><div class="cta"><button class="cp" id="co" style="border:1.5px solid var(--g);background:none;border-radius:99px;padding:11px 18px;font-weight:600;color:var(--g);margin-top:0">${t("copyo")}</button><button class="main" id="no">${t("newo")}</button></div>`;
  $("co").onclick=()=>copyText(msg);
@@ -657,7 +970,7 @@ const V7={lists:v7safe("ahan_v7_lists",[]),substitutes:(()=>{try{return localSto
 if(!Array.isArray(V7.lists))V7.lists=[];
 function v7save(){try{localStorage.setItem("ahan_v7_lists",JSON.stringify(V7.lists));localStorage.setItem("ahan_v7_subs",String(V7.substitutes))}catch(e){}}
 function v7modal(title,body){$("smb").innerHTML=`<div class="sh"><h3>${title}</h3><button class="x" data-x aria-label="${t("close")}">✕</button></div>${body}`;open("sm")}
-function v7find(terms){return D.filter(i=>terms.some(w=>v6norm(nm(i)+" "+alt(i)+" "+i.en+" "+i.bn).includes(v6norm(w))))}
+function v7find(terms){return D.filter(i=>avail(i)&&terms.some(w=>v6norm(nm(i)+" "+alt(i)+" "+i.en+" "+i.bn).includes(v6norm(w))))}
 
 function v6showBudget(){
  const sub=Object.entries(S.cart).reduce((a,[id,v])=>a+(D[id].p||0)*v.q,0);
@@ -674,7 +987,7 @@ function v6budgetUpdate(){
 }
 function v6ideas(){
  const ids=Object.keys(S.cart).map(Number),cats=ids.map(id=>D[id]?D[id].c:0);
- const items=D.filter(i=>!S.cart[i.id]&&(!cats.length||cats.includes(i.c))).slice(0,5);
+ const items=D.filter(i=>!S.cart[i.id]&&avail(i)&&(!cats.length||cats.includes(i.c))).slice(0,5);
  $("smb").innerHTML=`<div class="sh"><h3>${t("ideasTitle")}</h3><button class="x" data-x aria-label="${t("close")}">✕</button></div><p class="note" style="margin-top:8px">${t("ideasNote")}</p>${items.map(i=>`<div class="v6-idea-row">${thumb(i,"mini")}<div class="v6-idea-info"><b>${nm(i)}</b><small>${alt(i)}</small><strong>${price(i)}</strong></div><button class="plus" data-a="${i.id}" aria-label="${t("add")}">+</button></div>`).join("")||`<div class="v7-empty">${t("ideasEmpty")}</div>`}`;
  open("sm");
 }
@@ -748,6 +1061,885 @@ document.addEventListener("input",e=>{if(e.target.id==="v6budget")v6budgetUpdate
 })();
 
 labels();route();syncLayout();
+</script>
+<script>
+/* Ahan Mart Retail & Food ERP workspace — isolated IIFE, scoped DOM and local persistence. */
+(function(){
+"use strict";
+const root=document.getElementById("erp-root");
+if(!root)return;
+const $=function(id){return document.getElementById("erp-"+id)};
+const view=$("view"),toastEl=$("toast"),modalBg=$("modal-bg");
+const esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+const sum=function(a){return a.reduce(function(x,y){return x+(Number(y)||0)},0)};
+const today=function(){return new Date().toISOString().slice(0,10)};
+const money=function(n){return "৳"+Number(n||0).toLocaleString("en-BD",{maximumFractionDigits:2})};
+const pad=function(n,l){let x=String(n);while(x.length<l)x="0"+x;return x};
+const uid=function(){return Date.now()+Math.floor(Math.random()*1000)};
+const CATS={1:"Combos",2:"Ready Food",3:"Frozen & Ready-to-cook",4:"Groceries",5:"Oil & Ghee",6:"Spices & Pickles",7:"Personal Care"};
+const STORE_KEY="ahan_erp_full_v2";
+const STOCK_BY_CAT={1:24,2:12,3:36,4:28,5:18,6:20,7:15};
+const PAGE_TITLES={dashboard:"Dashboard",pos:"Point of Sale",orders:"Orders & Fulfilment",sales:"Sales & Invoices",products:"Products & Categories",inventory:"Inventory & Stock",purchases:"Purchasing & Receiving",recipes:"Recipes & Ingredients",production:"Kitchen / Production",delivery:"Delivery Management",customers:"Customers & Loyalty",suppliers:"Suppliers",expenses:"Expenses & Cashbook",staff:"Staff & Shifts",reports:"Reports & Analytics",settings:"Settings & Data"};
+const ORDER_STATUSES=["New","Confirmed","Preparing","Ready","Out for delivery","Completed","Cancelled"];
+const BATCH_STATUSES=["Planned","In progress","Ready","Cancelled"];
+const DELIVERY_STATUSES=["Assigned","Picked up","On the way","Delivered","Failed"];
+const PAY_METHODS=["Cash","bKash","Nagad","Card","Due / Credit"];
+
+/* ---------- local database, seeded from the storefront's real catalogue ---------- */
+function baseProducts(){
+ const src=(typeof D!=="undefined"&&Array.isArray(D))?D:[];
+ return src.map(function(p,i){
+  return {id:p.id,category:p.c,name:p.en,bn:p.bn,price:Math.max(0,Number(p.p)||0),unit:p.u||"pcs",sku:"AH-"+pad(i+1,4),stock:STOCK_BY_CAT[p.c]||12,emoji:p.e||"▤",img:p.img||"",active:true,low:5,cost:p.p?Math.round(p.p*0.68):0};
+ });
+}
+const BASE_PRODUCTS=baseProducts();
+function defaultSettings(){return {store:"Ahan Mart",address:"Dhaka, Bangladesh",phone:(typeof CFG!=="undefined"&&CFG.bkash)||"01939994578",invoice:"AH",vat:0,service:50,pointsRate:1}}
+function defaults(){
+ return {schema:2,products:BASE_PRODUCTS.map(function(p){return Object.assign({},p)}),sales:[],orders:[],purchases:[],customers:[{id:1,name:"Walk-in Customer",phone:"",address:"Dhaka",points:0}],suppliers:[{id:1,name:"Local Wholesale Market",phone:"",address:"Dhaka"}],expenses:[],staff:[{id:1,name:"Store Manager",role:"Manager",phone:"",shift:"Morning",status:"Active"}],recipes:[],production:[],deliveries:[],cashbook:[],settings:defaultSettings()};
+}
+function normalizeDb(raw){
+ const base=defaults();
+ if(!raw||typeof raw!=="object"||Array.isArray(raw))return base;
+ const out=Object.assign({},base,raw);
+ ["sales","orders","purchases","expenses","staff","recipes","production","deliveries","cashbook","suppliers","customers"].forEach(function(k){if(!Array.isArray(out[k]))out[k]=base[k]});
+ out.settings=Object.assign({},base.settings,raw.settings||{});
+ if(!Array.isArray(raw.products)||!raw.products.length){out.products=base.products}
+ else{
+  const aligned=Number(raw.schema)>=2;
+  out.products=raw.products.map(function(p,idx){
+   let d=null;
+   if(typeof D!=="undefined"&&Array.isArray(D)){
+    if(aligned){const n=Number(p.id);d=(isFinite(n)&&n>=0&&n<D.length)?D[n]:null}
+    else{d=D.find(function(x){return x.en===p.name})||D.find(function(x){return x.bn===p.bn})||null}
+   }
+   const price=Math.max(0,Number(p.price!=null?p.price:(d?d.p:0))||0);
+   const stock=Math.max(0,Number(p.stock)||0);
+   return {id:d?d.id:(isFinite(Number(p.id))?Number(p.id):uid()+idx),category:Number(p.category)||(d?d.c:4),name:String(p.name||(d?d.en:"New product")),bn:String(p.bn||(d?d.bn:"")),price:price,unit:p.unit||(d&&d.u)||"pcs",sku:String(p.sku||("AH-"+pad(idx+1,4))),stock:stock,emoji:p.emoji||(d?d.e:"▤"),img:(d&&d.img)||((p.img&&typeof IMG!=="undefined"&&IMG[p.img])?p.img:""),active:p.active!==false,low:Math.max(0,Number(p.low)||5),cost:Math.max(0,Number(p.cost)||0)};
+  });
+ }
+ out.schema=2;
+ return out;
+}
+let db;
+try{db=normalizeDb(JSON.parse(localStorage.getItem(STORE_KEY)||"null"))}catch(e){db=defaults()}
+
+let page="dashboard",cart={},filter="",posCat="",toastTimer=null,isOpenFlag=false,sideOpen=false,lastFocus=null;
+let posDiscount=0,posCustomer="",posPay="Cash";
+
+function notify(s){toastEl.textContent=s;toastEl.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("on")},2400)}
+function save(){
+ try{localStorage.setItem(STORE_KEY,JSON.stringify(db))}catch(e){}
+ syncStorefront(false);
+}
+function syncStorefront(allowRender){
+ let priceOrVis=false;
+ try{
+  if(typeof D==="undefined"||!Array.isArray(D))return false;
+  db.products.forEach(function(p){
+   let d=D[p.id];
+   if(!d&&Number(p.id)===D.length){
+    d={id:D.length,c:Number(p.category)||4,bn:p.bn||p.name,en:p.name,p:0,e:p.emoji||"▤",pop:0,img:"",u:p.unit||""};
+    D.push(d);
+    priceOrVis=true;
+   }
+   if(!d)return;
+   const wasUnavailable=d.active===false||(d.stock!==undefined&&d.stock<=0);
+   const np=Math.max(0,Number(p.price)||0),ns=Math.max(0,Math.round(Number(p.stock)||0)),na=p.active!==false;
+   if(d.p!==np){d.p=np;priceOrVis=true}
+   if(d.stock!==ns)d.stock=ns;
+   if(d.active!==na)d.active=na;
+   const nowUnavailable=na===false||ns<=0;
+   if(wasUnavailable!==nowUnavailable)priceOrVis=true;
+  });
+ }catch(e){}
+ if(priceOrVis&&allowRender&&!isOpenFlag){
+  try{if(typeof render==="function")render()}catch(e){}
+ }
+ return priceOrVis;
+}
+
+/* ---------- shared helpers ---------- */
+function findProduct(id){return db.products.find(function(p){return String(p.id)===String(id)})}
+function productPhoto(p){
+ if(!p)return "";
+ let key=p.img;
+ if((!key||typeof IMG==="undefined"||!IMG[key])&&p.id>=0&&p.id<=(typeof D!=="undefined"?D.length-1:-1))key=D[p.id].img;
+ return key&&typeof IMG!=="undefined"&&IMG[key]?IMG[key]:"";
+}
+function photoHTML(p,cls){
+ const src=productPhoto(p);
+ if(src)return '<img class="'+esc(cls||"erp-thumb")+'" src="'+esc(src)+'" alt="" loading="lazy" decoding="async">';
+ return '<span class="'+esc(cls||"erp-thumb")+' erp-thumb-fallback" aria-hidden="true">'+esc(p.emoji||"▤")+'</span>';
+}
+function priceText(p){return Number(p.price)>0?money(p.price):"Call for price"}
+function productCell(p){return '<div class="erp-prodcell">'+photoHTML(p,"erp-thumb")+'<div><b>'+esc(p.name)+'</b><br><small class="erp-muted">'+esc(p.bn||"")+'</small></div></div>'}
+function badge(text,cls){return '<span class="erp-badge'+(cls?" "+cls:"")+'">'+esc(text)+'</span>'}
+function head(t,s,a){return '<div class="erp-head"><div><div class="erp-eyebrow">AHAN MART MANAGEMENT SUITE</div><h1>'+t+'</h1><div class="erp-sub">'+s+'</div></div><div class="erp-actions">'+(a||"")+'</div></div>'}
+function card(t,b,x){return '<section class="erp-card"><div class="erp-cardhead"><h3>'+t+'</h3>'+(x||"")+'</div><div class="erp-cardbody">'+b+'</div></section>'}
+function stat(t,v,i,s){return '<div class="erp-card erp-stat"><div class="erp-stathead">'+t+'<span class="erp-staticon">'+i+'</span></div><strong>'+v+'</strong><small>'+s+'</small></div>'}
+function table(headers,rows){
+ return '<div class="erp-tablewrap"><table><thead><tr>'+headers.map(function(h){return "<th>"+h+"</th>"}).join("")+'</tr></thead><tbody>'+(rows.join("")||'<tr><td colspan="'+headers.length+'"><div class="erp-empty">No records yet.</div></td></tr>')+'</tbody></table></div>';
+}
+function actionBtn(label,action,attrs,cls){
+ return '<button type="button" class="erp-btn '+(cls||"small")+'" data-erp-action="'+action+'" '+(attrs||"")+'>'+label+'</button>';
+}
+function navBtn(label,p,primary){return '<button type="button" class="erp-btn'+(primary?" primary":"")+'" data-erp-action="nav" data-erp-page="'+p+'">'+label+'</button>'}
+
+/* ---------- modal ---------- */
+function modal(title,body){
+ $("modal-title").textContent=title;
+ $("modal-body").innerHTML=body;
+ modalBg.classList.add("show");
+}
+function closeModal(){modalBg.classList.remove("show")}
+function modalOpen(){return modalBg.classList.contains("show")}
+
+/* ---------- navigation and shell ---------- */
+function syncNav(){
+ document.querySelectorAll("[data-erp-page]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-erp-page")===page)});
+ $("crumb").textContent=PAGE_TITLES[page]||"Dashboard";
+}
+function setSide(open){
+ sideOpen=!!open;
+ root.classList.toggle("side-open",sideOpen);
+ const h=$("hamb");if(h)h.setAttribute("aria-expanded",sideOpen?"true":"false");
+}
+function renderPage(){
+ save();
+ syncNav();
+ const pages={dashboard:dashboard,pos:pos,orders:orders,sales:sales,products:products,inventory:inventory,purchases:purchases,recipes:recipes,production:production,delivery:delivery,customers:customers,suppliers:suppliers,expenses:expenses,staff:staff,reports:reports,settings:settings};
+ (pages[page]||dashboard)();
+}
+function nav(p){
+ page=PAGE_TITLES[p]?p:"dashboard";
+ filter="";
+ setSide(false);
+ renderPage();
+ root.scrollTop=0;
+}
+
+/* ---------- dashboard ---------- */
+function dashboard(){
+ const td=today();
+ const d=db.sales.filter(function(s){return String(s.date||"").slice(0,10)===td});
+ const rev=sum(d.map(function(s){return s.total}));
+ const month=db.sales.filter(function(s){return String(s.date||"").slice(0,7)===td.slice(0,7)});
+ const mrev=sum(month.map(function(s){return s.total}));
+ const low=db.products.filter(function(p){return p.stock<=p.low});
+ const pending=db.orders.filter(function(o){return ["Completed","Cancelled"].indexOf(o.status)<0});
+ const bars=Array.from({length:7},function(_,i){
+  const x=new Date();x.setDate(x.getDate()-6+i);
+  const k=x.toISOString().slice(0,10);
+  const v=sum(db.sales.filter(function(s){return String(s.date||"").slice(0,10)===k}).map(function(s){return s.total}));
+  return {d:x.toLocaleDateString("en",{weekday:"short"}),v:v};
+ });
+ const max=Math.max(1,...bars.map(function(x){return x.v}));
+ view.innerHTML=head("Good day, Ahan Mart 👋","Your business at a glance · "+new Date().toLocaleDateString(),navBtn("＋ New sale","pos",true)+navBtn("Receive stock","purchases",false))
+ +'<div class="erp-grid erp-stats">'
+ +stat("TODAY'S SALES",money(rev),"৳",d.length+" transaction"+(d.length===1?"":"s"))
+ +stat("MONTHLY REVENUE",money(mrev),"↗",month.length+" invoice"+(month.length===1?"":"s"))
+ +stat("OPEN ORDERS",String(pending.length),"☷","Awaiting fulfilment")
+ +stat("LOW STOCK",String(low.length),"⚠","Reorder attention")
+ +'</div><div class="erp-grid erp-two">'
+ +card("Sales overview · 7 days",'<div class="erp-chart">'+bars.map(function(x){return '<div class="erp-barcol"><b>'+esc(x.v?Math.round(x.v):"")+'</b><div class="erp-bar" style="height:'+Math.max(3,x.v/max*125)+'px"></div><small>'+esc(x.d)+'</small></div>'}).join("")+'</div>','<span class="erp-legend">BDT sales</span>')
+ +card("Operations snapshot",
+   '<div class="erp-totalrow"><span>Orders awaiting fulfilment</span><b>'+pending.length+'</b></div>'
+  +'<div class="erp-totalrow"><span>Kitchen production batches</span><b>'+db.production.length+'</b></div>'
+  +'<div class="erp-totalrow"><span>Active delivery tasks</span><b>'+db.deliveries.filter(function(x){return x.status!=="Delivered"}).length+'</b></div>'
+  +'<div class="erp-totalrow"><span>Active staff</span><b>'+db.staff.filter(function(x){return x.status==="Active"}).length+'</b></div>'
+  +'<div class="erp-totalrow"><span>Stock value at cost</span><b>'+money(sum(db.products.map(function(p){return p.stock*p.cost})))+'</b></div>')
+ +'</div><div style="height:14px"></div><div class="erp-grid erp-two">'
+ +card("Recent sales",salesTable(db.sales.slice().reverse().slice(0,5)))
+ +card("Low stock watch",table(["PRODUCT","ON HAND","REORDER"],low.slice(0,7).map(function(p){return '<tr><td><b>'+esc(p.name)+'</b></td><td>'+badge(String(p.stock),"red")+'</td><td>'+p.low+'</td></tr>'})))
+ +'</div>';
+}
+
+/* ---------- sales ---------- */
+function salesTable(list){
+ return table(["INVOICE","DATE","CUSTOMER","PAYMENT","TOTAL","STATUS","ACTION"],list.map(function(s){
+  const dt=new Date(s.date);
+  return '<tr><td><b>'+esc(s.invoice)+'</b></td><td>'+esc(isNaN(dt.getTime())?String(s.date||""):dt.toLocaleDateString())+'</td><td>'+esc(s.customer)+'</td><td>'+esc(s.pay)+'</td><td><b>'+money(s.total)+'</b></td><td>'+badge(s.status,s.status==="Due"?"warn":"")+'</td><td>'+actionBtn("View","invoice",'data-erp-id="'+esc(s.id)+'"')+'</td></tr>';
+ }));
+}
+function sales(){
+ view.innerHTML=head("Sales &amp; Invoices","Completed transactions, payment status and receipts",actionBtn("Export CSV","export",'data-erp-kind="sales"')+navBtn("＋ New sale","pos",true))
+ +card("Invoice register",salesTable(db.sales.slice().reverse()));
+}
+function showInvoice(id){
+ const s=db.sales.find(function(x){return String(x.id)===String(id)});
+ if(!s)return;
+ const st=s.items.map(function(i){return '<div class="erp-receiptline"><span>'+esc(i.name)+' × '+esc(i.qty)+'</span><b>'+money(i.price*i.qty)+'</b></div>'}).join("");
+ modal("Invoice "+s.invoice,'<div class="erp-receipt"><h2>'+esc(db.settings.store)+'</h2><p>'+esc(db.settings.address)+'<br>'+esc(db.settings.phone)+'<br><b>INVOICE '+esc(s.invoice)+'</b></p>'
+ +'<div class="erp-receiptline"><span>Date</span><span>'+esc(new Date(s.date).toLocaleString())+'</span></div>'
+ +'<div class="erp-receiptline"><span>Customer</span><span>'+esc(s.customer)+'</span></div>'
+ +st
+ +'<div class="erp-receiptline"><span>Subtotal</span><b>'+money(s.subtotal)+'</b></div>'
+ +'<div class="erp-receiptline"><span>Discount</span><b>−'+money(s.discount)+'</b></div>'
+ +'<div class="erp-receiptline"><span>VAT</span><b>'+money(s.vat)+'</b></div>'
+ +'<div class="erp-receiptline" style="font-size:15px"><b>TOTAL</b><b>'+money(s.total)+'</b></div>'
+ +'<p>Payment: '+esc(s.pay)+'<br>Thank you!</p></div>'
+ +'<div class="erp-actions erp-no-print" style="justify-content:center;margin-top:16px">'+actionBtn("Print receipt","print","","primary")+actionBtn("Close","close-modal","")+'</div>');
+}
+
+/* ---------- point of sale ---------- */
+function capturePos(){
+ const c=$("pos-customer");if(c)posCustomer=c.value;
+ const pm=$("pay-method");if(pm)posPay=pm.value;
+ const d=$("discount");if(d)posDiscount=Math.max(0,Number(d.value)||0);
+}
+function posItems(){
+ return Object.entries(cart).map(function(e){return {p:findProduct(e[0]),q:Number(e[1])||0}}).filter(function(x){return x.p&&x.q>0});
+}
+function posTotals(){
+ const items=posItems();
+ const sub=sum(items.map(function(x){return Number(x.p.price)*x.q}));
+ const d=Math.max(0,Number(posDiscount)||0),v=sub*Number(db.settings.vat||0)/100;
+ const total=Math.max(0,sub+v-d);
+ const box=$("pos-totals");
+ if(box)box.innerHTML='<div class="erp-totalrow"><span>Subtotal</span><b>'+money(sub)+'</b></div><div class="erp-totalrow"><span>VAT ('+esc(db.settings.vat||0)+'%)</span><b>'+money(v)+'</b></div>'+(d?'<div class="erp-totalrow"><span>Discount</span><b>−'+money(d)+'</b></div>':'')+'<div class="erp-totalrow erp-grand"><span>Total</span><b>'+money(total)+'</b></div>';
+ const btn=$("pos-checkout");
+ if(btn){btn.disabled=!items.length;btn.textContent="Complete sale · "+money(total)}
+}
+function tiles(list){
+ return list.map(function(p){
+  const src=productPhoto(p);
+  const vis=src?'<img src="'+esc(src)+'" alt="" loading="lazy" decoding="async">':'<span class="erp-noimg" aria-hidden="true">'+esc(p.emoji||"▤")+'</span>';
+  const pr=Number(p.price)>0?'<span>'+money(p.price)+'</span>':'<span class="erp-callprice">Call for price</span>';
+  return '<button type="button" class="erp-product" data-erp-action="pos-add" data-erp-id="'+esc(p.id)+'" aria-label="Add '+esc(p.name)+' to sale">'+vis+'<div class="erp-pinfo"><b>'+esc(p.name)+'</b><small>'+esc(p.sku)+' · Stock '+esc(p.stock)+' '+esc(p.unit||"")+'</small><div class="erp-pprice">'+pr+'<span>＋</span></div></div></button>';
+ }).join("")||'<div class="erp-empty" style="grid-column:1/-1">No matching products.</div>';
+}
+function posTiles(){
+ const q=filter.toLowerCase();
+ const list=db.products.filter(function(p){return p.active&&(!posCat||String(p.category)===String(posCat))&&((p.name+" "+p.bn+" "+p.sku).toLowerCase().indexOf(q)>=0)});
+ const el=$("pos-tiles");if(el)el.innerHTML=tiles(list);
+}
+function pos(){
+ const q=filter.toLowerCase();
+ const list=db.products.filter(function(p){return p.active&&(!posCat||String(p.category)===String(posCat))&&((p.name+" "+p.bn+" "+p.sku).toLowerCase().indexOf(q)>=0)});
+ const items=posItems();
+ const sub=sum(items.map(function(x){return Number(x.p.price)*x.q}));
+ const disc=Math.max(0,Number(posDiscount)||0),vat=sub*Number(db.settings.vat||0)/100,total=Math.max(0,sub+vat-disc);
+ view.innerHTML=head("Point of Sale","Fast counter checkout · search by product name, Bangla name or SKU · printable invoice",actionBtn("Clear cart","pos-clear",""))
+ +'<div class="erp-poslayout"><div><div class="erp-toolbar"><input class="erp-search" data-erp-pos-search placeholder="Search product, বাংলা name or SKU…" aria-label="Search POS products" value="'+esc(filter)+'"><select class="erp-select" data-erp-pos-cat aria-label="Filter POS category"><option value="">All categories</option>'+Object.entries(CATS).map(function(e){return '<option value="'+e[0]+'"'+(String(posCat)===String(e[0])?" selected":"")+'>'+esc(e[1])+'</option>'}).join("")+'</select></div><div class="erp-products" id="erp-pos-tiles">'+tiles(list)+'</div></div>'
+ +'<section class="erp-card erp-cart"><div class="erp-carthead"><b>Current sale</b>'+badge(items.length+" line"+(items.length===1?"":"s"))+'</div>'
+ +'<div class="erp-cartitems">'+(items.length?items.map(function(x){const p=x.p;return '<div class="erp-cartrow"><div><b>'+esc(p.name)+'</b><small>'+money(p.price)+' × '+x.q+'</small></div><div class="erp-qty"><button type="button" data-erp-action="pos-qty" data-erp-id="'+esc(p.id)+'" data-erp-delta="-1" aria-label="Decrease '+esc(p.name)+'">−</button><b>'+x.q+'</b><button type="button" data-erp-action="pos-qty" data-erp-id="'+esc(p.id)+'" data-erp-delta="1" aria-label="Increase '+esc(p.name)+'">+</button></div></div>'}).join(""):'<div class="erp-empty">Cart is empty. Select products to start.</div>')+'</div>'
+ +'<div class="erp-cartfoot"><div class="erp-field"><label>Customer</label><select id="erp-pos-customer">'+db.customers.map(function(c){return '<option'+(c.name===posCustomer?" selected":"")+'>'+esc(c.name)+'</option>'}).join("")+'</select></div>'
+ +'<div class="erp-formgrid"><div class="erp-field"><label>Discount (৳)</label><input id="erp-discount" type="number" min="0" step="1" inputmode="decimal" value="'+Math.max(0,Number(posDiscount)||0)+'" data-erp-pos-discount></div><div class="erp-field"><label>Payment</label><select id="erp-pay-method">'+PAY_METHODS.map(function(m){return '<option'+(m===posPay?" selected":"")+'>'+esc(m)+'</option>'}).join("")+'</select></div></div>'
+ +'<div id="erp-pos-totals"><div class="erp-totalrow"><span>Subtotal</span><b>'+money(sub)+'</b></div><div class="erp-totalrow"><span>VAT ('+esc(db.settings.vat||0)+'%)</span><b>'+money(vat)+'</b></div>'+(disc?'<div class="erp-totalrow"><span>Discount</span><b>−'+money(disc)+'</b></div>':'')+'<div class="erp-totalrow erp-grand"><span>Total</span><b>'+money(total)+'</b></div></div>'
+ +'<button type="button" class="erp-btn primary" id="erp-pos-checkout" data-erp-action="pos-checkout" style="width:100%;margin-top:11px"'+(!items.length?' disabled':'')+'>Complete sale · '+money(total)+'</button></div></section></div>';
+}
+function addToPos(id){
+ const p=findProduct(id);
+ if(!p||!p.active)return notify("Product is not available");
+ if(p.stock<=0)return notify("Out of stock: "+p.name);
+ if(!(Number(p.price)>0))return notify("Call for price: set a selling price in Products before adding this item to a sale");
+ capturePos();
+ if((cart[p.id]||0)>=p.stock)return notify("Only "+p.stock+" in stock");
+ cart[p.id]=(cart[p.id]||0)+1;
+ pos();
+}
+function qty(id,n){
+ const p=findProduct(id);if(!p)return;
+ capturePos();
+ if(n>0&&(cart[p.id]||0)>=p.stock)return notify("Only "+p.stock+" in stock");
+ cart[p.id]=(cart[p.id]||0)+n;
+ if(cart[p.id]<=0)delete cart[p.id];
+ pos();
+}
+function clearCart(){cart={};posDiscount=0;pos();notify("Cart cleared")}
+function checkout(){
+ capturePos();
+ const items=Object.entries(cart).map(function(e){return {id:e[0],qty:Number(e[1])}}).filter(function(i){return i.qty>0});
+ if(!items.length)return notify("Cart is empty");
+ for(let i=0;i<items.length;i++){
+  const p=findProduct(items[i].id);
+  if(!p)return notify("Product no longer exists");
+  if(!(Number(p.price)>0))return notify("Call for price: set a price for "+p.name+" before completing the sale");
+  if(p.stock<items[i].qty)return notify("Insufficient stock: "+p.name);
+ }
+ const sub=sum(items.map(function(i){return Number(findProduct(i.id).price)*i.qty}));
+ const discount=Math.min(sub+sub*Number(db.settings.vat||0)/100,Math.max(0,Number(posDiscount)||0));
+ const vat=sub*Number(db.settings.vat||0)/100,total=Math.max(0,sub+vat-discount);
+ const customer=$("pos-customer")?$("pos-customer").value:"Walk-in Customer",pay=$("pay-method")?$("pay-method").value:"Cash";
+ let seq=db.sales.length+1,invoice;
+ do{invoice=db.settings.invoice+"-"+pad(seq,5);seq++}while(db.sales.some(function(s){return s.invoice===invoice}));
+ const sale={id:uid(),invoice:invoice,date:new Date().toISOString(),customer:customer,pay:pay,items:items.map(function(i){
+  const p=findProduct(i.id);p.stock-=i.qty;return {id:p.id,name:p.name,price:Number(p.price),cost:Number(p.cost)||0,qty:i.qty};
+ }),subtotal:sub,discount:discount,vat:vat,total:total,status:pay==="Due / Credit"?"Due":"Paid"};
+ db.sales.push(sale);
+ db.cashbook.push({date:today(),type:pay==="Due / Credit"?"Receivable":"Sale",description:invoice,amount:total});
+ const c=db.customers.find(function(x){return x.name===customer});
+ if(c)c.points=(Number(c.points)||0)+Math.floor(total*Number(db.settings.pointsRate||0)/100);
+ cart={};posDiscount=0;posCustomer="";posPay="Cash";
+ save();
+ renderPage();
+ showInvoice(sale.id);
+ notify("Sale completed");
+}
+
+/* ---------- orders & fulfilment ---------- */
+function orders(){
+ view.innerHTML=head("Orders &amp; Fulfilment","Manage storefront, phone and counter orders from one queue",actionBtn("＋ Create order","order-form","","primary"))
+ +'<div class="erp-grid erp-stats">'
+ +stat("NEW",String(db.orders.filter(function(o){return o.status==="New"}).length),"✦","Needs confirmation")
+ +stat("PREPARING",String(db.orders.filter(function(o){return o.status==="Preparing"}).length),"♨","Kitchen queue")
+ +stat("READY",String(db.orders.filter(function(o){return o.status==="Ready"}).length),"✓","Awaiting handoff")
+ +stat("COMPLETED",String(db.orders.filter(function(o){return o.status==="Completed"}).length),"▣","Fulfilled orders")
+ +'</div>'
+ +card("Order queue",table(["ORDER","CUSTOMER","CHANNEL","ITEMS","TOTAL","STATUS","UPDATE"],db.orders.slice().reverse().map(function(o){
+  const items=Array.isArray(o.items)?o.items.length:0;
+  return '<tr><td><b>'+esc(o.ref)+'</b><br><small class="erp-muted">'+esc(String(o.date||"").slice(0,10))+'</small></td><td>'+esc(o.customer)+'<br><small class="erp-muted">'+esc(o.phone||"")+'</small></td><td>'+esc(o.channel||"—")+'</td><td>'+items+'</td><td><b>'+money(o.total)+'</b></td><td>'+badge(o.status,o.status==="Cancelled"?"red":o.status==="Completed"?"":"warn")+'</td><td><select class="erp-select erp-sel-inline" data-erp-order-ref="'+esc(o.ref)+'" aria-label="Update order '+esc(o.ref)+'">'+ORDER_STATUSES.map(function(s){return '<option'+(s===o.status?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select></td></tr>';
+ })));
+}
+function orderForm(){
+ modal("Create customer order",'<div class="erp-formgrid"><div class="erp-field"><label>Customer</label><input id="erp-o-customer" placeholder="Customer name"></div><div class="erp-field"><label>Phone</label><input id="erp-o-phone" inputmode="tel" placeholder="01XXXXXXXXX"></div><div class="erp-field"><label>Channel</label><select id="erp-o-channel"><option>Phone</option><option>WhatsApp</option><option>Website</option><option>Walk-in</option></select></div><div class="erp-field"><label>Order amount (৳)</label><input id="erp-o-total" type="number" min="0" inputmode="decimal" value="0"></div></div><div class="erp-field"><label>Delivery address / notes</label><textarea id="erp-o-address"></textarea></div><button type="button" class="erp-btn primary" data-erp-action="save-order">Create order</button>');
+}
+function saveOrder(){
+ const customer=$("o-customer").value.trim(),total=Number($("o-total").value);
+ if(!customer||!isFinite(total)||total<0)return notify("Enter customer and valid amount");
+ let n=db.orders.length+1,ref;
+ do{ref="ORD-"+pad(n,5);n++}while(db.orders.some(function(o){return o.ref===ref}));
+ db.orders.push({ref:ref,date:new Date().toISOString(),customer:customer,phone:$("o-phone").value.trim(),channel:$("o-channel").value,total:total,address:$("o-address").value.trim(),items:[],status:"New"});
+ closeModal();renderPage();notify("Order created");
+}
+function setOrder(ref,status){
+ const o=db.orders.find(function(x){return x.ref===ref});
+ if(!o||ORDER_STATUSES.indexOf(status)<0)return;
+ o.status=status;
+ if(status==="Out for delivery"&&!db.deliveries.some(function(d){return d.order===ref})){
+  db.deliveries.push({id:uid(),order:ref,customer:o.customer,address:o.address||"",phone:o.phone||"",status:"Assigned",rider:"Unassigned"});
+ }
+ if(status==="Completed"){
+  db.deliveries.forEach(function(d){if(d.order===ref)d.status="Delivered"});
+ }
+ save();renderPage();notify("Order status updated");
+}
+
+/* ---------- products ---------- */
+function products(){
+ const q=filter.toLowerCase(),l=db.products.filter(function(p){return (p.name+" "+p.bn+" "+p.sku).toLowerCase().indexOf(q)>=0});
+ view.innerHTML=head("Products &amp; Categories","Master catalogue shared with the storefront · pricing, stock and visibility",actionBtn("Export CSV","export",'data-erp-kind="products"')+actionBtn("＋ Add product","product-form",'data-erp-id=""',"primary"))
+ +'<div class="erp-syncbox"><b>Storefront sync:</b> price, stock and visibility changes here update the Ahan Mart storefront catalogue. Items with price ৳0 stay as <b>Call for price</b>.</div>'
+ +'<div class="erp-toolbar"><input class="erp-search" data-erp-product-search placeholder="Search name, বাংলা name or SKU…" aria-label="Search products" value="'+esc(filter)+'">'+badge(l.length+" product"+(l.length===1?"":"s"))+'</div>'
+ +card("Product master",table(["PRODUCT","SKU","CATEGORY","COST","SELL PRICE","STOCK","STATUS","ACTION"],l.map(function(p){
+  return '<tr><td>'+productCell(p)+'</td><td>'+esc(p.sku)+'</td><td>'+esc(CATS[p.category]||"Other")+'</td><td>'+money(p.cost)+'</td><td><b>'+esc(priceText(p))+'</b></td><td>'+esc(p.stock)+' '+esc(p.unit||"")+'</td><td>'+badge(p.active?"Active":"Hidden",p.active?"":"red")+'</td><td>'+actionBtn("Edit","product-form",'data-erp-id="'+esc(p.id)+'"')+'</td></tr>';
+ })));
+}
+function productForm(id){
+ const p=(id!=null?findProduct(id):null)||{name:"",bn:"",sku:"",category:4,price:0,cost:0,stock:0,low:5,unit:"pcs",active:true};
+ modal(id!=null?"Edit product":"Add product",'<div class="erp-formgrid"><div class="erp-field"><label>Product name (English)</label><input id="erp-f-name" maxlength="120" value="'+esc(p.name)+'"></div><div class="erp-field"><label>বাংলা নাম</label><input id="erp-f-bn" maxlength="120" value="'+esc(p.bn)+'"></div><div class="erp-field"><label>SKU / Barcode</label><input id="erp-f-sku" maxlength="40" value="'+esc(p.sku)+'"></div><div class="erp-field"><label>Category</label><select id="erp-f-cat">'+Object.entries(CATS).map(function(e){return '<option value="'+e[0]+'"'+(String(p.category)===String(e[0])?" selected":"")+'>'+esc(e[1])+'</option>'}).join("")+'</select></div><div class="erp-field"><label>Cost price (৳)</label><input id="erp-f-cost" type="number" min="0" step="0.01" inputmode="decimal" value="'+esc(p.cost)+'"></div><div class="erp-field"><label>Selling price (৳) · 0 = Call for price</label><input id="erp-f-price" type="number" min="0" step="0.01" inputmode="decimal" value="'+esc(p.price)+'"></div><div class="erp-field"><label>On-hand stock</label><input id="erp-f-stock" type="number" min="0" step="1" inputmode="numeric" value="'+esc(p.stock)+'"></div><div class="erp-field"><label>Reorder level</label><input id="erp-f-low" type="number" min="0" step="1" inputmode="numeric" value="'+esc(p.low)+'"></div><div class="erp-field"><label>Unit</label><select id="erp-f-unit">'+["pcs","kg","L"].map(function(u){return '<option'+(u===(p.unit||"pcs")?" selected":"")+'>'+u+'</option>'}).join("")+'</select></div></div><label class="erp-check"><input id="erp-f-active" type="checkbox"'+(p.active!==false?" checked":"")+'> Show on storefront &amp; sell in POS</label><button type="button" class="erp-btn primary" data-erp-action="save-product" data-erp-id="'+(id!=null?esc(id):"")+'">Save product</button>');
+}
+function saveProduct(id){
+ const name=$("f-name").value.trim(),bn=$("f-bn").value.trim(),sku=$("f-sku").value.trim();
+ const price=Number($("f-price").value),cost=Number($("f-cost").value),stock=Number($("f-stock").value),low=Number($("f-low").value);
+ if(!name||!isFinite(price)||price<0||!isFinite(cost)||cost<0||!isFinite(stock)||stock<0||!isFinite(low)||low<0)return notify("Enter a valid name, price, cost and stock");
+ const ex=(id!=null?findProduct(id):null);
+ if(id!=null&&!ex)return notify("Product not found");
+ const data={name:name,bn:bn,sku:sku||("AH-"+pad(db.products.length+1,4)),category:Number($("f-cat").value)||4,cost:cost,price:price,stock:Math.round(stock),low:Math.round(low),unit:$("f-unit").value||"pcs",active:!!$("f-active").checked};
+ if(ex)Object.assign(ex,data);
+ else{
+  let nid=(typeof D!=="undefined"&&Array.isArray(D))?D.length:uid();
+  while(findProduct(nid)||(typeof D!=="undefined"&&Array.isArray(D)&&D[nid]))nid++;
+  db.products.push(Object.assign({id:nid,emoji:"▤",img:""},data));
+ }
+ closeModal();renderPage();notify("Product saved");
+}
+
+/* ---------- inventory ---------- */
+function inventory(){
+ const low=db.products.filter(function(p){return p.stock<=p.low});
+ view.innerHTML=head("Inventory &amp; Stock","Stock ledger, reorder monitoring, adjustments and valuation",actionBtn("Export CSV","export",'data-erp-kind="inventory"')+actionBtn("＋ Stock adjustment","adjust-form",'data-erp-id=""',"primary"))
+ +'<div class="erp-grid erp-stats">'
+ +stat("SKU COUNT",String(db.products.length),"▤","Catalogue items")
+ +stat("LOW STOCK",String(low.length),"⚠","At / below reorder point")
+ +stat("TOTAL UNITS",String(sum(db.products.map(function(p){return p.stock}))),"▣","Across products")
+ +stat("STOCK VALUE",money(sum(db.products.map(function(p){return p.stock*p.cost}))),"৳","At current cost")
+ +'</div>'
+ +card("Stock ledger",table(["SKU","PRODUCT","ON HAND","REORDER","COST VALUE","STATUS","ACTION"],db.products.map(function(p){
+  return '<tr><td>'+esc(p.sku)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.stock)+' '+esc(p.unit||"")+'</td><td>'+esc(p.low)+'</td><td>'+money(p.stock*p.cost)+'</td><td>'+badge(p.stock<=p.low?"Reorder":"Healthy",p.stock<=p.low?"red":"")+'</td><td>'+actionBtn("Adjust","adjust-form",'data-erp-id="'+esc(p.id)+'"')+'</td></tr>';
+ })));
+}
+function adjustForm(id){
+ if(!db.products.length)return notify("Add a product first");
+ const p=(id!=null?findProduct(id):null)||db.products[0];
+ modal("Stock adjustment",'<div class="erp-field"><label>Product</label><select id="erp-adj-product">'+db.products.map(function(x){return '<option value="'+esc(x.id)+'"'+(String(x.id)===String(p.id)?" selected":"")+'>'+esc(x.name)+' · '+esc(x.stock)+' on hand</option>'}).join("")+'</select></div><div class="erp-formgrid"><div class="erp-field"><label>Change quantity (+ / −)</label><input id="erp-adj-qty" type="number" step="1" inputmode="numeric" value="0"></div><div class="erp-field"><label>Reason</label><select id="erp-adj-reason"><option>Stock count correction</option><option>Damaged goods</option><option>Expired goods</option><option>Internal use</option><option>Other</option></select></div></div><button type="button" class="erp-btn primary" data-erp-action="save-adjust">Post adjustment</button>');
+}
+function saveAdjust(){
+ const p=findProduct($("adj-product").value),n=Number($("adj-qty").value);
+ if(!p||!isFinite(n)||!Number.isInteger(n)||n===0)return notify("Enter a non-zero whole-number stock change");
+ if(p.stock+n<0)return notify("Stock cannot be negative");
+ p.stock+=n;
+ db.cashbook.push({date:today(),type:"Stock adjustment",description:p.sku+" · "+$("adj-reason").value+" ("+(n>0?"+":"")+n+")",amount:0});
+ closeModal();renderPage();notify("Stock updated");
+}
+
+/* ---------- purchasing ---------- */
+function purchases(){
+ view.innerHTML=head("Purchasing &amp; Receiving","Supplier orders, receiving and stock replenishment",actionBtn("＋ Receive purchase","purchase-form","","primary"))
+ +card("Purchase register",table(["REFERENCE","DATE","SUPPLIER","PRODUCT LINES","TOTAL"],db.purchases.slice().reverse().map(function(p){
+  return '<tr><td><b>'+esc(p.ref)+'</b></td><td>'+esc(p.date)+'</td><td>'+esc(p.supplier)+'</td><td>'+esc(Array.isArray(p.items)?p.items.length:0)+'</td><td>'+money(p.total)+'</td></tr>';
+ })));
+}
+function purchaseForm(){
+ if(!db.products.length)return notify("Add a product first");
+ const first=db.products[0];
+ modal("Receive supplier purchase",'<div class="erp-formgrid"><div class="erp-field"><label>Supplier</label><select id="erp-pur-supplier">'+db.suppliers.map(function(s){return '<option>'+esc(s.name)+'</option>'}).join("")+'</select></div><div class="erp-field"><label>Product</label><select id="erp-pur-product">'+db.products.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>'}).join("")+'</select></div><div class="erp-field"><label>Quantity received</label><input id="erp-pur-qty" type="number" min="1" step="1" inputmode="numeric" value="10"></div><div class="erp-field"><label>Unit cost (৳)</label><input id="erp-pur-cost" type="number" min="0" step="0.01" inputmode="decimal" value="'+esc(first.cost||0)+'"></div></div><button type="button" class="erp-btn primary" data-erp-action="save-purchase">Save receiving</button>');
+}
+function savePurchase(){
+ const p=findProduct($("pur-product").value),q=Number($("pur-qty").value),c=Number($("pur-cost").value);
+ if(!p||!isFinite(q)||!Number.isInteger(q)||q<1||!isFinite(c)||c<0)return notify("Check quantity and cost");
+ p.stock+=q;if(c>0)p.cost=c;
+ let n=db.purchases.length+1,ref;do{ref="PUR-"+pad(n,4);n++}while(db.purchases.some(function(x){return x.ref===ref}));
+ db.purchases.push({ref:ref,date:today(),supplier:$("pur-supplier").value,items:[{id:p.id,qty:q,cost:c}],total:q*c});
+ closeModal();renderPage();notify("Stock received");
+}
+
+/* ---------- recipes ---------- */
+function recipes(){
+ view.innerHTML=head("Recipes &amp; Ingredients","Recipe cards and theoretical ingredient costing",actionBtn("＋ New recipe","recipe-form",'data-erp-id=""',"primary"))
+ +card("Recipe library",table(["RECIPE","MENU ITEM","INGREDIENTS","YIELD","EST. COST","ACTION"],db.recipes.map(function(r){
+  return '<tr><td><b>'+esc(r.name)+'</b></td><td>'+esc(r.product)+'</td><td>'+esc(Array.isArray(r.lines)?r.lines.length:0)+'</td><td>'+esc(r.yield)+'</td><td>'+money(r.cost)+'</td><td>'+actionBtn("Edit","recipe-form",'data-erp-id="'+esc(r.id)+'"')+'</td></tr>';
+ })));
+}
+function recipeForm(id){
+ if(!db.products.length)return notify("Add a product first");
+ const r=(id!=null?db.recipes.find(function(x){return String(x.id)===String(id)}):null)||{name:"",product:db.products[0].name,yield:1,cost:0,lines:[]};
+ modal("Recipe setup",'<div class="erp-formgrid"><div class="erp-field"><label>Recipe name</label><input id="erp-r-name" maxlength="100" value="'+esc(r.name)+'"></div><div class="erp-field"><label>Menu product</label><select id="erp-r-product">'+db.products.map(function(p){return '<option'+(p.name===r.product?" selected":"")+'>'+esc(p.name)+'</option>'}).join("")+'</select></div><div class="erp-field"><label>Batch yield (portions)</label><input id="erp-r-yield" type="number" min="1" step="1" inputmode="numeric" value="'+esc(r.yield||1)+'"></div><div class="erp-field"><label>Ingredient cost per batch (৳)</label><input id="erp-r-cost" type="number" min="0" step="0.01" inputmode="decimal" value="'+esc(r.cost||0)+'"></div></div><p class="erp-note">Recipe cards store yield and total ingredient cost. Ingredient-level stock deduction is not automated.</p><button type="button" class="erp-btn primary" data-erp-action="save-recipe" data-erp-id="'+(id!=null?esc(id):"")+'">Save recipe</button>');
+}
+function saveRecipe(id){
+ const name=$("r-name").value.trim(),yieldN=Number($("r-yield").value),cost=Number($("r-cost").value),product=$("r-product").value;
+ if(!name||!isFinite(yieldN)||yieldN<1||!isFinite(cost)||cost<0)return notify("Enter recipe, yield and cost");
+ const ex=(id!=null?db.recipes.find(function(x){return String(x.id)===String(id)}):null);
+ const data={name:name,product:product,yield:Math.round(yieldN),cost:cost,lines:ex&&Array.isArray(ex.lines)?ex.lines:[]};
+ if(ex)Object.assign(ex,data);else db.recipes.push(Object.assign({id:uid()},data));
+ closeModal();renderPage();notify("Recipe saved");
+}
+
+/* ---------- kitchen production ---------- */
+function production(){
+ view.innerHTML=head("Kitchen / Production","Batch planning and preparation status",actionBtn("＋ Create batch","batch-form","","primary"))
+ +card("Production batches",table(["BATCH","DATE","PRODUCT","PLANNED QTY","ASSIGNED TO","STATUS","UPDATE"],db.production.slice().reverse().map(function(b){
+  return '<tr><td><b>'+esc(b.ref)+'</b></td><td>'+esc(b.date)+'</td><td>'+esc(b.product)+'</td><td>'+esc(b.qty)+'</td><td>'+esc(b.staff)+'</td><td>'+badge(b.status,b.status==="Cancelled"?"red":b.status==="Ready"?"":"warn")+'</td><td><select class="erp-select erp-sel-inline" data-erp-batch-ref="'+esc(b.ref)+'" aria-label="Update batch '+esc(b.ref)+'">'+BATCH_STATUSES.map(function(s){return '<option'+(s===b.status?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select></td></tr>';
+ })));
+}
+function productionForm(){
+ const menu=db.products.filter(function(p){return p.category<=3});
+ const list=menu.length?menu:db.products;
+ if(!list.length)return notify("Add a food product first");
+ modal("Create kitchen batch",'<div class="erp-formgrid"><div class="erp-field"><label>Menu product</label><select id="erp-b-product">'+list.map(function(p){return '<option>'+esc(p.name)+'</option>'}).join("")+'</select></div><div class="erp-field"><label>Planned quantity</label><input id="erp-b-qty" type="number" min="1" step="1" inputmode="numeric" value="10"></div><div class="erp-field"><label>Assigned staff</label><select id="erp-b-staff">'+db.staff.map(function(s){return '<option>'+esc(s.name)+'</option>'}).join("")+'</select></div></div><button type="button" class="erp-btn primary" data-erp-action="save-batch">Create batch</button>');
+}
+function saveBatch(){
+ const qty=Number($("b-qty").value);
+ if(!isFinite(qty)||!Number.isInteger(qty)||qty<1)return notify("Quantity must be a positive whole number");
+ let n=db.production.length+1,ref;do{ref="BATCH-"+pad(n,4);n++}while(db.production.some(function(x){return x.ref===ref}));
+ db.production.push({ref:ref,date:today(),product:$("b-product").value,qty:qty,staff:$("b-staff").value,status:"Planned"});
+ closeModal();renderPage();notify("Batch created");
+}
+function setBatch(ref,status){
+ const b=db.production.find(function(x){return x.ref===ref});
+ if(!b||BATCH_STATUSES.indexOf(status)<0)return;
+ b.status=status;save();renderPage();notify("Production updated");
+}
+
+/* ---------- delivery ---------- */
+function delivery(){
+ view.innerHTML=head("Delivery Management","Dispatch queue, delivery assignments and completion",actionBtn("＋ Assign delivery","delivery-form","","primary"))
+ +card("Delivery board",table(["ORDER","CUSTOMER","ADDRESS","RIDER","STATUS","UPDATE"],db.deliveries.map(function(d){
+  return '<tr><td><b>'+esc(d.order)+'</b></td><td>'+esc(d.customer)+'<br><small class="erp-muted">'+esc(d.phone||"")+'</small></td><td style="white-space:normal;min-width:150px">'+esc(d.address||"—")+'</td><td>'+esc(d.rider)+'</td><td>'+badge(d.status,d.status==="Failed"?"red":d.status==="Delivered"?"":"warn")+'</td><td><select class="erp-select erp-sel-inline" data-erp-delivery-id="'+esc(d.id)+'" aria-label="Update delivery '+esc(d.order)+'">'+DELIVERY_STATUSES.map(function(s){return '<option'+(s===d.status?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select></td></tr>';
+ })));
+}
+function deliveryForm(){
+ if(!db.orders.length)return notify("Create an order first");
+ modal("Assign delivery",'<div class="erp-field"><label>Order</label><select id="erp-d-order">'+db.orders.slice().reverse().map(function(o){return '<option value="'+esc(o.ref)+'">'+esc(o.ref)+' · '+esc(o.customer)+'</option>'}).join("")+'</select></div><div class="erp-field"><label>Rider / delivery person</label><input id="erp-d-rider" maxlength="80" placeholder="Rider name"></div><button type="button" class="erp-btn primary" data-erp-action="assign-delivery">Assign</button>');
+}
+function assignDelivery(){
+ const ref=$("d-order").value,rider=$("d-rider").value.trim()||"Unassigned";
+ const o=db.orders.find(function(x){return x.ref===ref});
+ if(!o)return notify("Create an order first");
+ if(db.deliveries.some(function(d){return d.order===ref})){closeModal();notify("Delivery already assigned for "+ref);return}
+ db.deliveries.push({id:uid(),order:ref,customer:o.customer,address:o.address||"",phone:o.phone||"",rider:rider,status:"Assigned"});
+ o.status="Out for delivery";
+ closeModal();renderPage();notify("Delivery assigned");
+}
+function setDelivery(id,status){
+ const d=db.deliveries.find(function(x){return String(x.id)===String(id)});
+ if(!d||DELIVERY_STATUSES.indexOf(status)<0)return;
+ d.status=status;
+ const o=db.orders.find(function(x){return x.ref===d.order});
+ if(o){
+  if(status==="Delivered")o.status="Completed";
+  else if(status==="Picked up"||status==="On the way")o.status="Out for delivery";
+ }
+ save();renderPage();notify("Delivery updated");
+}
+
+/* ---------- customers, suppliers ---------- */
+function customers(){
+ view.innerHTML=head("Customers &amp; Loyalty","Customer profiles, purchase relationship and loyalty points",actionBtn("＋ Add customer","party-form",'data-erp-key="customers"',"primary"))
+ +card("Customer directory",table(["CUSTOMER","PHONE","ADDRESS","LOYALTY POINTS","ORDERS"],db.customers.map(function(c){
+  const orderCount=db.orders.filter(function(o){return (c.phone&&o.phone===c.phone)||o.customer===c.name}).length+db.sales.filter(function(s){return s.customer===c.name}).length;
+  return '<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.phone||"—")+'</td><td style="white-space:normal;min-width:130px">'+esc(c.address||"—")+'</td><td>'+badge((Number(c.points)||0)+" pts")+'</td><td>'+orderCount+'</td></tr>';
+ })));
+}
+function suppliers(){
+ view.innerHTML=head("Suppliers","Supplier contacts and purchasing history",actionBtn("＋ Add supplier","party-form",'data-erp-key="suppliers"',"primary"))
+ +card("Supplier directory",table(["NAME","PHONE","ADDRESS","PURCHASES"],db.suppliers.map(function(p){
+  return '<tr><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.phone||"—")+'</td><td>'+esc(p.address||"—")+'</td><td>'+db.purchases.filter(function(s){return s.supplier===p.name}).length+'</td></tr>';
+ })));
+}
+function partyForm(key){
+ if(key!=="customers"&&key!=="suppliers")return;
+ modal(key==="customers"?"Add customer":"Add supplier",'<div class="erp-field"><label>Name</label><input id="erp-party-name" maxlength="100"></div><div class="erp-field"><label>Phone</label><input id="erp-party-phone" inputmode="tel" maxlength="24"></div><div class="erp-field"><label>Address</label><input id="erp-party-address" maxlength="180"></div><button type="button" class="erp-btn primary" data-erp-action="save-party" data-erp-key="'+esc(key)+'">Save</button>');
+}
+function saveParty(key){
+ if(key!=="customers"&&key!=="suppliers")return;
+ const n=$("party-name").value.trim();
+ if(!n)return notify("Name required");
+ db[key].push({id:uid(),name:n,phone:$("party-phone").value.trim(),address:$("party-address").value.trim(),points:0});
+ closeModal();renderPage();notify(key==="customers"?"Customer saved":"Supplier saved");
+}
+
+/* ---------- expenses & cashbook ---------- */
+function expenses(){
+ view.innerHTML=head("Expenses &amp; Cashbook","Operating expenses and cash movement register",actionBtn("Export CSV","export",'data-erp-kind="expenses"')+actionBtn("＋ Add expense","expense-form","","primary"))
+ +'<div class="erp-grid erp-stats">'
+ +stat("TOTAL EXPENSES",money(sum(db.expenses.map(function(e){return e.amount}))),"৳","Recorded expenses")
+ +stat("CASHBOOK ENTRIES",String(db.cashbook.length),"▤","Sales, expenses & adjustments")
+ +stat("TODAY'S EXPENSES",money(sum(db.expenses.filter(function(e){return e.date===today()}).map(function(e){return e.amount}))),"↘","Today")
+ +stat("DUE SALES",money(sum(db.sales.filter(function(s){return s.status==="Due"}).map(function(s){return s.total}))),"◷","Receivables")
+ +'</div><div class="erp-grid erp-two">'
+ +card("Expense register",table(["DATE","CATEGORY","DESCRIPTION","AMOUNT"],db.expenses.slice().reverse().map(function(e){
+  return '<tr><td>'+esc(e.date)+'</td><td>'+esc(e.cat)+'</td><td style="white-space:normal;min-width:130px">'+esc(e.desc)+'</td><td><b>'+money(e.amount)+'</b></td></tr>';
+ })))
+ +card("Cashbook movement",table(["DATE","TYPE","DESCRIPTION","AMOUNT"],db.cashbook.slice().reverse().slice(0,30).map(function(c){
+  const amt=Number(c.amount)||0;
+  return '<tr><td>'+esc(c.date)+'</td><td>'+esc(c.type)+'</td><td style="white-space:normal;min-width:130px">'+esc(c.description)+'</td><td><b style="color:'+(amt<0?"var(--erp-red)":amt>0?"var(--erp-green)":"var(--erp-muted)")+'">'+(amt<0?"−":"")+money(Math.abs(amt))+'</b></td></tr>';
+ })))
+ +'</div>';
+}
+function expenseForm(){
+ modal("Record expense",'<div class="erp-formgrid"><div class="erp-field"><label>Category</label><select id="erp-ex-cat"><option>Rent</option><option>Utilities</option><option>Delivery</option><option>Packaging</option><option>Staff</option><option>Marketing</option><option>Other</option></select></div><div class="erp-field"><label>Amount (৳)</label><input id="erp-ex-amount" type="number" min="0" step="0.01" inputmode="decimal"></div></div><div class="erp-field"><label>Description</label><input id="erp-ex-desc" maxlength="140"></div><button type="button" class="erp-btn primary" data-erp-action="save-expense">Save expense</button>');
+}
+function saveExpense(){
+ const a=Number($("ex-amount").value);
+ if(!isFinite(a)||a<=0)return notify("Enter an amount greater than zero");
+ const desc=$("ex-desc").value.trim()||$("ex-cat").value;
+ db.expenses.push({id:uid(),date:today(),cat:$("ex-cat").value,amount:a,desc:desc});
+ db.cashbook.push({date:today(),type:"Expense",description:desc,amount:-a});
+ closeModal();renderPage();notify("Expense saved");
+}
+
+/* ---------- staff ---------- */
+function staff(){
+ view.innerHTML=head("Staff &amp; Shifts","Staff directory and simple shift assignment",actionBtn("＋ Add staff","staff-form",'data-erp-id=""',"primary"))
+ +card("Team roster",table(["NAME","ROLE","PHONE","SHIFT","STATUS","ACTION"],db.staff.map(function(s){
+  return '<tr><td><b>'+esc(s.name)+'</b></td><td>'+esc(s.role)+'</td><td>'+esc(s.phone||"—")+'</td><td>'+esc(s.shift)+'</td><td>'+badge(s.status||"Active",(s.status||"Active")==="Active"?"":"red")+'</td><td>'+actionBtn("Edit","staff-form",'data-erp-id="'+esc(s.id)+'"')+'</td></tr>';
+ })));
+}
+function staffForm(id){
+ const s=(id!=null?db.staff.find(function(x){return String(x.id)===String(id)}):null)||{name:"",role:"Cashier",phone:"",shift:"Morning",status:"Active"};
+ modal("Staff profile",'<div class="erp-formgrid"><div class="erp-field"><label>Name</label><input id="erp-st-name" maxlength="90" value="'+esc(s.name)+'"></div><div class="erp-field"><label>Role</label><select id="erp-st-role">'+["Owner","Manager","Cashier","Kitchen","Delivery","Storekeeper"].map(function(x){return '<option'+(x===s.role?" selected":"")+'>'+x+'</option>'}).join("")+'</select></div><div class="erp-field"><label>Phone</label><input id="erp-st-phone" inputmode="tel" maxlength="24" value="'+esc(s.phone||"")+'"></div><div class="erp-field"><label>Shift</label><select id="erp-st-shift">'+["Morning","Evening","Night","Flexible"].map(function(x){return '<option'+(x===s.shift?" selected":"")+'>'+x+'</option>'}).join("")+'</select></div><div class="erp-field"><label>Status</label><select id="erp-st-status">'+["Active","Inactive"].map(function(x){return '<option'+((s.status||"Active")===x?" selected":"")+'>'+x+'</option>'}).join("")+'</select></div></div><button type="button" class="erp-btn primary" data-erp-action="save-staff" data-erp-id="'+(id!=null?esc(id):"")+'">Save staff</button>');
+}
+function saveStaff(id){
+ const name=$("st-name").value.trim();
+ if(!name)return notify("Name required");
+ const data={name:name,role:$("st-role").value,phone:$("st-phone").value.trim(),shift:$("st-shift").value,status:$("st-status").value||"Active"};
+ const ex=(id!=null?db.staff.find(function(x){return String(x.id)===String(id)}):null);
+ if(ex)Object.assign(ex,data);else db.staff.push(Object.assign({id:uid()},data));
+ closeModal();renderPage();notify("Staff saved");
+}
+
+/* ---------- reports ---------- */
+function soldItems(){
+ const a=[];db.sales.forEach(function(s){if(Array.isArray(s.items))a.push.apply(a,s.items)});return a;
+}
+function reports(){
+ const rev=sum(db.sales.map(function(s){return s.total}));
+ const allSold=soldItems();
+ const cogs=sum(allSold.map(function(i){return (Number(i.cost)||0)*(Number(i.qty)||0)}));
+ const ex=sum(db.expenses.map(function(e){return e.amount}));
+ const due=sum(db.sales.filter(function(s){return s.status==="Due"}).map(function(s){return s.total}));
+ const ranking=db.products.map(function(p){
+  const a=allSold.filter(function(i){return String(i.id)===String(p.id)});
+  return {p:p,q:sum(a.map(function(i){return i.qty})),v:sum(a.map(function(i){return (Number(i.price)||0)*(Number(i.qty)||0)}))};
+ }).sort(function(a,b){return b.q-a.q}).slice(0,10);
+ view.innerHTML=head("Reports &amp; Analytics","Business performance · local calculations",actionBtn("Export sales CSV","export",'data-erp-kind="sales"'))
+ +'<div class="erp-grid erp-stats">'
+ +stat("GROSS SALES",money(rev),"↗","Recorded invoices")
+ +stat("EST. COGS",money(cogs),"▤","Captured at sale time")
+ +stat("OPERATING EXPENSES",money(ex),"৳","Recorded expenses")
+ +stat("EST. NET",money(rev-cogs-ex),"◈","Before other adjustments")
+ +'</div><div class="erp-grid erp-two">'
+ +card("Payment mix",table(["METHOD","COUNT","TOTAL"],PAY_METHODS.map(function(m){
+  const a=db.sales.filter(function(s){return s.pay===m});
+  return '<tr><td>'+esc(m)+'</td><td>'+a.length+'</td><td><b>'+money(sum(a.map(function(s){return s.total})))+'</b></td></tr>';
+ })))
+ +card("Receivables &amp; operations",
+   '<div class="erp-totalrow"><span>Outstanding due invoices</span><b>'+money(due)+'</b></div>'
+  +'<div class="erp-totalrow"><span>Completed orders</span><b>'+db.orders.filter(function(o){return o.status==="Completed"}).length+'</b></div>'
+  +'<div class="erp-totalrow"><span>Purchase spend</span><b>'+money(sum(db.purchases.map(function(p){return p.total})))+'</b></div>'
+  +'<div class="erp-totalrow"><span>Current inventory value</span><b>'+money(sum(db.products.map(function(p){return p.stock*p.cost})))+'</b></div>')
+ +'</div><div style="height:14px"></div>'
+ +card("Product sales ranking",table(["PRODUCT","UNITS SOLD","REVENUE"],ranking.map(function(x){return '<tr><td>'+esc(x.p.name)+'</td><td>'+x.q+'</td><td>'+money(x.v)+'</td></tr>'})));
+}
+
+/* ---------- settings, exports, backup ---------- */
+function settings(){
+ view.innerHTML=head("Settings &amp; Data","Store identity, tax configuration, export and restore")
+ +'<div class="erp-grid erp-two">'
+ +card("Store profile &amp; checkout",'<div class="erp-field"><label>Store name</label><input id="erp-set-store" maxlength="100" value="'+esc(db.settings.store||"")+'"></div><div class="erp-field"><label>Address</label><input id="erp-set-address" maxlength="160" value="'+esc(db.settings.address||"")+'"></div><div class="erp-formgrid"><div class="erp-field"><label>Phone</label><input id="erp-set-phone" inputmode="tel" maxlength="24" value="'+esc(db.settings.phone||"")+'"></div><div class="erp-field"><label>Invoice prefix</label><input id="erp-set-prefix" maxlength="12" value="'+esc(db.settings.invoice||"AH")+'"></div><div class="erp-field"><label>VAT / tax (%)</label><input id="erp-set-vat" type="number" min="0" step="0.01" inputmode="decimal" value="'+esc(db.settings.vat||0)+'"></div><div class="erp-field"><label>Loyalty points per ৳100</label><input id="erp-set-points" type="number" min="0" step="1" inputmode="numeric" value="'+esc(db.settings.pointsRate||0)+'"></div></div>'+actionBtn("Save settings","save-settings","","primary"))
+ +card("Backup &amp; restore",'<p class="erp-sub">ERP records are stored in this browser only. Export a JSON backup regularly. On Android, exports are saved to the Downloads folder.</p><div class="erp-actions" style="margin-top:12px">'+actionBtn("Download JSON backup","backup","","primary")+'<label class="erp-btn">Restore backup<input type="file" hidden accept=".json,application/json" data-erp-restore></label>'+actionBtn("Reset demo data","reset-demo","","danger")+'</div><p class="erp-note">Frontend-only workspace: local records, no server authentication, cloud sync, multi-branch data or payment gateway.</p>')
+ +'</div><div style="height:14px"></div>'
+ +card("Storefront integration",'<div class="erp-syncbox"><b>Shared catalogue:</b> the 55 storefront products (with their embedded photos) seed this ERP. Product price, stock and visibility edits sync back to the storefront; zero-priced items stay as “Call for price”. <b>WhatsApp checkout orders</b> placed in the storefront appear in Orders &amp; Fulfilment.</div><div class="erp-actions">'+actionBtn("← Open storefront","close","")+'</div>')
+ +'<div style="height:14px"></div>'
+ +card("System modules",'<div class="erp-grid erp-three"><div><b>Retail operations</b><p class="erp-sub">POS, products, stock, purchases, orders and invoices.</p></div><div><b>Food operations</b><p class="erp-sub">Recipe costing, kitchen batch planning and fulfilment.</p></div><div><b>Business controls</b><p class="erp-sub">Customers, suppliers, staff, cashbook, expenses and reports.</p></div></div>');
+}
+function saveSettings(){
+ const store=$("set-store").value.trim(),prefix=$("set-prefix").value.trim().toUpperCase(),vat=Number($("set-vat").value),points=Number($("set-points").value);
+ if(!store||!prefix||!isFinite(vat)||vat<0||!isFinite(points)||points<0)return notify("Check store name, invoice prefix, VAT and points");
+ db.settings=Object.assign({},db.settings,{store:store,address:$("set-address").value.trim(),phone:$("set-phone").value.trim(),invoice:prefix,vat:vat,pointsRate:points});
+ renderPage();notify("Settings saved");
+}
+function csv(kind){
+ let rows,name="products";
+ if(kind==="sales"){rows=[["Invoice","Date","Customer","Payment","Total","Status"]].concat(db.sales.map(function(s){return [s.invoice,s.date,s.customer,s.pay,s.total,s.status]}));name="sales"}
+ else if(kind==="expenses"){rows=[["Date","Category","Description","Amount"]].concat(db.expenses.map(function(e){return [e.date,e.cat,e.desc,e.amount]}));name="expenses"}
+ else{rows=[["SKU","Product","Bengali name","Category","Cost","Price","Stock","Reorder","Active"]].concat(db.products.map(function(p){return [p.sku,p.name,p.bn,CATS[p.category],p.cost,p.price,p.stock,p.low,p.active?"Active":"Hidden"]}));name=kind==="inventory"?"inventory":"products"}
+ const text=rows.map(function(r){return r.map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+ const ok=download("\ufeff"+text,"ahan-"+name+".csv","text/csv;charset=utf-8");
+ notify(ok?"Exported ahan-"+name+".csv":"Export failed");
+}
+function backup(){
+ const ok=download(JSON.stringify(db,null,2),"ahan-mart-erp-backup.json","application/json");
+ notify(ok?"Backup downloaded":"Backup failed");
+}
+function download(content,name,type){
+ try{
+  if(window.AhanApp&&typeof window.AhanApp.saveFile==="function"){
+   if(window.AhanApp.saveFile(name,type,content)!==false)return true;
+  }
+ }catch(e){}
+ const a=document.createElement("a");
+ a.download=name;a.style.display="none";
+ let u="";
+ try{
+  if(typeof URL!=="undefined"&&URL.createObjectURL){
+   u=URL.createObjectURL(new Blob([content],{type:type}));
+   a.href=u;
+  }else{a.href="data:"+type+";charset=utf-8,"+encodeURIComponent(content)}
+ }catch(e){a.href="data:"+type+";charset=utf-8,"+encodeURIComponent(content)}
+ document.body.appendChild(a);
+ try{a.click()}catch(e){return false}
+ setTimeout(function(){try{a.remove();if(u&&URL.revokeObjectURL)URL.revokeObjectURL(u)}catch(e){}},1200);
+ return true;
+}
+function restore(e){
+ const input=e.target,f=input.files&&input.files[0];
+ if(!f)return;
+ const r=new FileReader();
+ r.onload=function(){
+  try{
+   const d=JSON.parse(String(r.result||""));
+   if(!d||!Array.isArray(d.products)||!d.products.length||!d.settings||!Array.isArray(d.sales))throw new Error("invalid");
+   db=normalizeDb(d);
+   save();closeModal();renderPage();notify("Backup restored");
+  }catch(x){notify("Invalid backup file")}
+  try{input.value=""}catch(x){}
+ };
+ r.onerror=function(){notify("Could not read backup file")};
+ r.readAsText(f);
+}
+function resetDemo(){
+ let ok=true;
+ try{ok=window.confirm("Reset all local ERP demo records? This cannot be undone.")}catch(e){}
+ if(!ok)return;
+ db=defaults();cart={};posDiscount=0;
+ try{
+  if(typeof D!=="undefined"&&Array.isArray(D)){
+   while(D.length>BASE_PRODUCTS.length)D.pop();
+   if(typeof S!=="undefined"&&S.cart)Object.keys(S.cart).forEach(function(k){if(!D[k])delete S.cart[k]});
+   if(typeof S!=="undefined"&&S.last&&S.last.cart)Object.keys(S.last.cart).forEach(function(k){if(!D[k])delete S.last.cart[k]});
+  }
+ }catch(e){}
+ save();closeModal();renderPage();notify("Demo data reset");
+}
+
+/* ---------- storefront order bridge ---------- */
+function recordStorefrontOrder(o){
+ if(!o||!o.ref)return false;
+ const ref=String(o.ref);
+ if(db.orders.some(function(x){return x.ref===ref}))return false;
+ const items=(Array.isArray(o.items)?o.items:[]).map(function(i){return {id:i.id,qty:Number(i.qty)||0,price:Math.max(0,Number(i.price)||0),name:String(i.name||""),cost:Math.max(0,Number(i.cost)||0)}});
+ const order={ref:ref,date:o.date||new Date().toISOString(),customer:String(o.customer||"Storefront customer"),phone:String(o.phone||""),channel:String(o.channel||"WhatsApp"),total:Math.max(0,Number(o.total)||0),address:String(o.address||""),items:items,status:ORDER_STATUSES.indexOf(o.status)>=0?o.status:"New",mode:o.mode||"",slot:o.slot||"",payment:o.payment||"",note:o.note||""};
+ db.orders.push(order);
+ const cname=order.customer.trim(),cphone=order.phone.trim();
+ if(cname&&cname!=="Storefront customer"&&!db.customers.some(function(c){return (cphone&&c.phone===cphone)||c.name===cname})){
+  db.customers.push({id:uid(),name:cname,phone:cphone,address:order.address,points:0});
+ }
+ save();
+ if(isOpenFlag&&["orders","dashboard","customers","reports"].indexOf(page)>=0)renderPage();
+ return true;
+}
+function importLastOrder(){
+ try{
+  if(typeof S==="undefined"||!S.last||!S.last.ono)return;
+  if(db.orders.some(function(o){return o.ref===S.last.ono}))return;
+  const items=Object.entries(S.last.cart||{}).map(function(e){
+   const n=Number(e[0]),d=(typeof D!=="undefined"&&D[n])||{},p=findProduct(n);
+   return {id:n,qty:Number(e[1]&&e[1].q)||1,price:Number(d.p)||0,name:d.en||(p?p.name:"Item"),cost:p?Number(p.cost)||0:0};
+  });
+  recordStorefrontOrder({ref:S.last.ono,date:S.last.date||new Date().toISOString(),customer:(S.info&&S.info.nm)||"Storefront customer",phone:(S.info&&S.info.ph)||"",address:(S.info&&S.info.ad)||"",channel:"WhatsApp",total:Number(S.last.total)||0,items:items,status:"New",mode:S.last.mode||"",slot:S.last.slot||"",payment:S.last.payment||"",note:S.last.note||""});
+ }catch(e){}
+}
+
+/* ---------- open / close workspace ---------- */
+function openERP(startPage){
+ if(isOpenFlag)return;
+ isOpenFlag=true;
+ lastFocus=document.activeElement;
+ try{if(typeof shutAll==="function")shutAll()}catch(e){}
+ root.hidden=false;
+ root.classList.remove("side-open");sideOpen=false;
+ document.documentElement.classList.add("erp-open");
+ document.body.classList.add("erp-open");
+ if(startPage&&PAGE_TITLES[startPage])page=startPage;
+ importLastOrder();
+ setSide(false);
+ renderPage();
+ root.scrollTop=0;
+ setTimeout(function(){try{const f=root.querySelector(".erp-navbtn.active")||root.querySelector("button");if(f)f.focus({preventScroll:true})}catch(e){}},40);
+}
+function closeERP(){
+ if(!isOpenFlag)return;
+ closeModal();setSide(false);
+ isOpenFlag=false;
+ root.hidden=true;
+ document.documentElement.classList.remove("erp-open");
+ document.body.classList.remove("erp-open");
+ syncStorefront(false);
+ try{if(typeof render==="function")render()}catch(e){}
+ try{if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true})}catch(e){}
+ lastFocus=null;
+}
+
+/* ---------- event wiring ---------- */
+const actions={
+ "close":closeERP,
+ "close-side":function(){setSide(false)},
+ "close-modal":closeModal,
+ "nav":function(d){nav(d.page)},
+ "print":function(){try{window.print()}catch(e){notify("Printing is not available here")}},
+ "invoice":function(d){showInvoice(d.id)},
+ "export":function(d){csv(d.kind)},
+ "pos-clear":clearCart,
+ "pos-add":function(d){addToPos(d.id)},
+ "pos-qty":function(d){qty(d.id,Number(d.delta))},
+ "pos-checkout":checkout,
+ "order-form":orderForm,
+ "save-order":saveOrder,
+ "product-form":function(d){productForm(d.id===""||d.id==null?null:d.id)},
+ "save-product":function(d){saveProduct(d.id===""||d.id==null?null:d.id)},
+ "adjust-form":function(d){adjustForm(d.id===""||d.id==null?null:d.id)},
+ "save-adjust":saveAdjust,
+ "purchase-form":purchaseForm,
+ "save-purchase":savePurchase,
+ "recipe-form":function(d){recipeForm(d.id===""||d.id==null?null:d.id)},
+ "save-recipe":function(d){saveRecipe(d.id===""||d.id==null?null:d.id)},
+ "batch-form":productionForm,
+ "save-batch":saveBatch,
+ "delivery-form":deliveryForm,
+ "assign-delivery":assignDelivery,
+ "party-form":function(d){partyForm(d.key)},
+ "save-party":function(d){saveParty(d.key)},
+ "expense-form":expenseForm,
+ "save-expense":saveExpense,
+ "staff-form":function(d){staffForm(d.id===""||d.id==null?null:d.id)},
+ "save-staff":function(d){saveStaff(d.id===""||d.id==null?null:d.id)},
+ "save-settings":saveSettings,
+ "backup":backup,
+ "reset-demo":resetDemo
+};
+function closeSideOverlayClick(){setSide(false)}
+
+root.addEventListener("click",function(e){
+ const t=e.target;
+ if(!t||!t.closest)return;
+ const navEl=t.closest("[data-erp-page]");
+ if(navEl){nav(navEl.getAttribute("data-erp-page"));return}
+ const actEl=t.closest("[data-erp-action]");
+ if(!actEl)return;
+ if(actEl.id==="erp-side-overlay"){closeSideOverlayClick();return}
+ const name=actEl.getAttribute("data-erp-action");
+ const fn=actions[name];
+ if(!fn)return;
+ const ds=actEl.dataset||{};
+ fn({id:ds.erpId,page:ds.erpPage,kind:ds.erpKind,key:ds.erpKey,delta:ds.erpDelta});
+});
+modalBg.addEventListener("click",function(e){if(e.target===modalBg)closeModal()});
+root.addEventListener("change",function(e){
+ const t=e.target;
+ if(!t)return;
+ if(t.matches&&t.matches("[data-erp-order-ref]")){setOrder(t.getAttribute("data-erp-order-ref"),t.value);return}
+ if(t.matches&&t.matches("[data-erp-batch-ref]")){setBatch(t.getAttribute("data-erp-batch-ref"),t.value);return}
+ if(t.matches&&t.matches("[data-erp-delivery-id]")){setDelivery(t.getAttribute("data-erp-delivery-id"),t.value);return}
+ if(t.matches&&t.matches("[data-erp-pos-cat]")){posCat=t.value;posTiles();return}
+ if(t.matches&&t.matches("[data-erp-restore]")){restore(e);return}
+});
+root.addEventListener("input",function(e){
+ const t=e.target;if(!t||!t.matches)return;
+ if(t.matches("[data-erp-pos-search]")){filter=t.value;posTiles();return}
+ if(t.matches("[data-erp-pos-discount]")){posDiscount=Math.max(0,Number(t.value)||0);posTotals();return}
+ if(t.matches("[data-erp-product-search]")){
+  filter=t.value;products();
+  const el=root.querySelector("[data-erp-product-search]");
+  if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(x){}}
+  return;
+ }
+});
+$("hamb").addEventListener("click",function(){setSide(!sideOpen)});
+$("global-search").addEventListener("keydown",function(e){
+ if(e.key==="Enter"){e.preventDefault();filter=e.target.value;nav("products")}
+});
+function anyErpModalOpen(){return modalOpen()}
+document.addEventListener("keydown",function(e){
+ if(!isOpenFlag)return;
+ if(e.key==="Escape"){
+  if(anyErpModalOpen()){e.preventDefault();closeModal()}
+  else if(sideOpen){e.preventDefault();setSide(false)}
+  else{e.preventDefault();closeERP()}
+ }
+});
+document.addEventListener("click",function(e){
+ const t=e.target;
+ if(!t||!t.closest)return;
+ const opener=t.closest("[data-erp-open]");
+ if(opener&&!root.contains(opener)){e.preventDefault();openERP(opener.getAttribute("data-erp-page")||undefined)}
+});
+const prevBack=window.__ahanBack;
+window.__ahanBack=function(){
+ if(isOpenFlag){
+  if(anyErpModalOpen()){closeModal();return true}
+  if(sideOpen){setSide(false);return true}
+  closeERP();return true;
+ }
+ return typeof prevBack==="function"?prevBack():false;
+};
+
+window.AhanERP={
+ open:openERP,
+ close:closeERP,
+ isOpen:function(){return isOpenFlag},
+ getPage:function(){return page},
+ getDb:function(){return db},
+ nav:nav,
+ syncStorefront:function(){return syncStorefront(false)},
+ recordStorefrontOrder:recordStorefrontOrder
+};
+
+/* Apply any saved ERP price/stock/visibility edits to the storefront on load. */
+syncStorefront(true);
+})();
+
 </script>
 </body>
 </html>
