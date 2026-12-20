@@ -313,6 +313,7 @@ html.erp-open,body.erp-open{overflow:hidden!important}
 .erp-navbtn{border:0;background:transparent;color:#c9ddcf;text-align:left;padding:11px 11px;border-radius:10px;display:flex;align-items:center;gap:11px;font-weight:600;font-size:12.5px;min-height:42px;width:100%}
 .erp-navbtn:hover,.erp-navbtn.active{background:rgba(255,255,255,.12);color:#fff}
 .erp-navbtn .erp-ic{width:19px;text-align:center;font-size:15px;flex:none}
+.erp-root [data-erp-page][hidden]{display:none!important}
 .erp-navfoot{margin-top:auto;border-top:1px solid rgba(255,255,255,.13);padding:13px 8px 2px;color:#9eb8a6;font-size:10px;line-height:1.6}
 .erp-storebtn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:11px 12px;font-weight:700;font-size:12px;width:100%;text-align:center;min-height:44px}
 .erp-storebtn:hover{background:rgba(255,255,255,.16)}
@@ -457,6 +458,67 @@ html.erp-open,body.erp-open{overflow:hidden!important}
 .erp-syncbox{background:var(--erp-green2);border:1px solid #cfe5d6;border-radius:12px;padding:12px 13px;font-size:11.5px;color:#24533a;line-height:1.55;margin:10px 0}
 .erp-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;background:#f4f6f3;border:1px solid var(--erp-line);border-radius:9px;padding:9px 10px;overflow:auto;white-space:pre-wrap;word-break:break-word;max-height:170px}
 
+/* signed-in gate and demo users */
+.erp-root.erp-locked .erp-layout,.erp-root.erp-locked .erp-mobilebottom{display:none!important}
+.erp-login{display:none;min-height:100vh;min-height:100dvh;padding:22px 14px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));background:linear-gradient(145deg,#0f2a1c,#17472f 55%,#e9f2eb);align-items:center;justify-content:center}
+.erp-root.erp-locked .erp-login{display:flex}
+.erp-login-panel{width:min(520px,100%);background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.28);color:var(--erp-ink)}
+.erp-login-brand{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid var(--erp-line)}
+.erp-login-brand b{display:block;font-size:16px}
+.erp-login-brand small{display:block;color:var(--erp-muted);font-size:10px}
+.erp-login-head{padding:15px 0 4px}
+.erp-login-head h2{font-size:21px;line-height:1.25;margin:8px 0 4px;letter-spacing:-.3px}
+.erp-login-head p{font-size:11.5px;color:var(--erp-muted);line-height:1.55;margin:0}
+.erp-login-error{background:#fff0f1;border:1px solid #f1cdd1;color:#a53240;border-radius:10px;padding:9px 11px;font-size:11.5px;font-weight:700;line-height:1.45;margin:8px 0}
+.erp-login-error[hidden]{display:none}
+.erp-login-submit{width:100%;min-height:46px;margin-top:4px}
+.erp-demo-box{margin-top:16px;border:1px solid #cfe5d6;background:#f3faf5;border-radius:13px;padding:11px}
+.erp-demo-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.erp-demo-head b{font-size:11.5px;color:#1e5538}
+.erp-demo-head span{font-size:9.5px;color:#557262;font-weight:700}
+.erp-demo-list{display:grid;gap:7px}
+.erp-demo-item{display:flex;align-items:center;justify-content:space-between;gap:9px;background:#fff;border:1px solid #dbeade;border-radius:10px;padding:8px 9px}
+.erp-demo-info{min-width:0}
+.erp-demo-info b{display:block;font-size:11.5px;line-height:1.3}
+.erp-demo-info small{display:block;font-size:9.5px;color:var(--erp-muted);line-height:1.45;word-break:break-word}
+.erp-demo-info code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9.5px;background:#f0f5f1;border-radius:4px;padding:1px 4px;color:#174a33}
+.erp-demo-use{flex:none;min-height:36px;padding:7px 11px;font-size:10.5px}
+.erp-login-foot{display:flex;gap:8px;margin-top:14px}
+.erp-login-foot .erp-btn{flex:1 1 auto}
+.erp-login-note{font-size:9.5px;color:var(--erp-muted);line-height:1.5;margin:12px 0 0;text-align:center}
+.erp-guidebtn,.erp-userbtn{border:1px solid var(--erp-line);background:#fff;color:#35453a;border-radius:10px;min-height:38px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;white-space:nowrap}
+.erp-guidebtn:hover,.erp-userbtn:hover{background:var(--erp-green2);border-color:#c6dfcf}
+.erp-guidebtn span{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--erp-green2);color:var(--erp-green);font-size:11px}
+.erp-userbtn{padding:4px 8px 4px 4px}
+.erp-userbtn .erp-avatar{width:29px;height:29px;font-size:10px}
+.erp-username{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ERP guide, tour and account */
+.erp-guidelist{margin:11px 0 12px;padding-left:20px;color:#37513f;font-size:11.5px;line-height:1.65}
+.erp-guidelist li{margin-bottom:5px}
+.erp-guidelist b{color:var(--erp-ink)}
+.erp-accountcard{display:flex;align-items:center;gap:12px;background:#f3faf5;border:1px solid #cfe5d6;border-radius:13px;padding:12px;margin-bottom:12px}
+.erp-accountcard .erp-avatar{width:46px;height:46px;font-size:15px}
+.erp-accountcard b{display:block;font-size:14px;line-height:1.3}
+.erp-accountcard small{display:block;font-size:10.5px;color:var(--erp-muted);line-height:1.45;margin-top:2px}
+.erp-tourbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.erp-tourcount{font-size:10px;font-weight:900;letter-spacing:.5px;color:var(--erp-green);background:var(--erp-green2);border-radius:99px;padding:5px 9px}
+.erp-tourdots{display:flex;gap:4px;align-items:center}
+.erp-tourdots i{width:6px;height:6px;border-radius:50%;background:#d6e2d9;display:block}
+.erp-tourdots i.on{background:var(--erp-green);width:16px;border-radius:99px}
+.erp-tourapi{background:#f6f9f6;border:1px solid var(--erp-line);border-radius:10px;padding:10px 11px;margin:11px 0;font-size:11.5px;line-height:1.55;color:#405448}
+.erp-tourapi b{color:var(--erp-ink)}
+.erp-touractions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.erp-touractions .erp-btn{flex:1 1 auto}
+.erp-guide-steps{display:grid;gap:8px;margin:11px 0}
+.erp-guide-step{border:1px solid var(--erp-line);border-radius:11px;padding:10px 11px;background:#fbfcfb}
+.erp-guide-step b{display:block;font-size:11.5px;line-height:1.35}
+.erp-guide-step small{display:block;font-size:10.5px;color:var(--erp-muted);line-height:1.5;margin:3px 0 7px}
+.erp-guide-step .erp-btn{min-height:34px;padding:6px 10px;font-size:10.5px}
+.erp-credtable code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;background:#f0f5f1;border-radius:4px;padding:2px 5px;color:#174a33}
+.erp-rolelist{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.erp-rolelist span{font-size:9.5px;font-weight:800;background:#eef4ef;color:#45604f;border-radius:99px;padding:4px 8px}
+
 @media(max-width:1100px){
  .erp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .erp-poslayout{grid-template-columns:minmax(0,1fr) 330px}
@@ -499,6 +561,14 @@ html.erp-open,body.erp-open{overflow:hidden!important}
  .erp-mobilebottom button{border:0;background:none;color:#64736a;font-size:9.5px;display:grid;gap:2px;justify-items:center;align-items:center;min-height:48px;flex:1;padding:3px 2px;border-radius:10px;font-weight:600}
  .erp-mobilebottom button b{font-size:17px;line-height:1}
  .erp-mobilebottom button.active{color:var(--erp-green);background:var(--erp-green2)}
+ .erp-guidebtn{font-size:10px;padding:6px 8px}
+ .erp-guidebtn span{display:none}
+ .erp-userbtn{padding:3px}
+ .erp-username{display:none}
+ .erp-login{padding:12px 10px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));align-items:flex-start}
+ .erp-login-panel{padding:17px;border-radius:17px}
+ .erp-login-head h2{font-size:19px}
+ .erp-demo-item{align-items:flex-start}
  .erp-modalbg{padding:10px;align-items:flex-end}
  .erp-modal{width:100%;max-height:92vh;border-radius:17px 17px 12px 12px}
  .erp-toast{left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:none;text-align:center}
@@ -573,7 +643,28 @@ html.erp-open,body.erp-open{overflow:hidden!important}
 <div id="done" class="done" hidden></div>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div id="erp-root" class="erp-root" hidden role="dialog" aria-modal="true" aria-label="Ahan Mart Retail and Food ERP">
+<div id="erp-root" class="erp-root erp-locked" hidden role="dialog" aria-modal="true" aria-label="Ahan Mart Retail and Food ERP">
+ <section class="erp-login" id="erp-login" aria-labelledby="erp-login-title">
+  <div class="erp-login-panel">
+   <div class="erp-login-brand"><div class="erp-mark" aria-hidden="true">A</div><div><b>Ahan Mart</b><small>Retail • Food • Grocery ERP</small></div></div>
+   <div class="erp-login-head"><span class="erp-pill">● STAFF ACCESS</span><h2 id="erp-login-title">Sign in to the ERP</h2><p>Submit a demo user's credentials below. Tap <b>Use</b> to fill the form, then press <b>Sign in</b>.</p></div>
+   <form id="erp-login-form" novalidate autocomplete="on">
+    <div class="erp-field"><label for="erp-login-user">Username or email</label><input id="erp-login-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="e.g. owner or owner@ahanmart.demo"></div>
+    <div class="erp-field"><label for="erp-login-pass">Password</label><input id="erp-login-pass" name="password" type="password" autocomplete="current-password" maxlength="80" placeholder="Enter password"></div>
+    <div class="erp-login-error" id="erp-login-error" role="alert" hidden></div>
+    <button type="submit" class="erp-btn primary erp-login-submit" id="erp-login-submit">Sign in to ERP</button>
+   </form>
+   <div class="erp-demo-box">
+    <div class="erp-demo-head"><b>Demo users</b><span>One-tap credentials</span></div>
+    <div class="erp-demo-list" id="erp-demo-users"></div>
+   </div>
+   <div class="erp-login-foot">
+    <button type="button" class="erp-btn" data-erp-action="guide">? ERP user guide</button>
+    <button type="button" class="erp-btn" data-erp-action="close">← Back to storefront</button>
+   </div>
+   <p class="erp-login-note">Demo only: accounts are stored locally in this browser for preview and training. Do not use real passwords.</p>
+  </div>
+ </section>
  <div class="erp-layout">
   <aside class="erp-side" id="erp-side" aria-label="ERP modules">
    <div class="erp-brand"><div class="erp-mark" aria-hidden="true">A</div><div><b>Ahan Mart</b><small>Retail • Food • Grocery ERP</small></div><button type="button" class="erp-side-close" data-erp-action="close-side" aria-label="Close menu">✕</button></div>
@@ -608,7 +699,7 @@ html.erp-open,body.erp-open{overflow:hidden!important}
   <main class="erp-main">
    <header class="erp-top">
     <div class="erp-topleft"><button type="button" class="erp-hamb" id="erp-hamb" aria-label="Open ERP menu" aria-controls="erp-side" aria-expanded="false">☰</button><div class="erp-pagetitle" id="erp-crumb">Dashboard</div></div>
-    <div class="erp-topright"><input class="erp-topsearch" placeholder="Search products…" id="erp-global-search" aria-label="Search products"><span class="erp-topbadge">● LOCAL WORKSPACE</span><button type="button" class="erp-storetop" data-erp-action="close">← Store</button><div class="erp-avatar" aria-hidden="true">AM</div></div>
+    <div class="erp-topright"><input class="erp-topsearch" placeholder="Search products…" id="erp-global-search" aria-label="Search products"><button type="button" class="erp-guidebtn" data-erp-action="guide" aria-label="Open ERP user guide"><span aria-hidden="true">?</span> Guide</button><button type="button" class="erp-userbtn" data-erp-action="account" aria-label="Account, role and sign out"><span class="erp-avatar" id="erp-avatar" aria-hidden="true">AM</span><span class="erp-username" id="erp-username">Staff</span></button><button type="button" class="erp-storetop" data-erp-action="close">← Store</button></div>
    </header>
    <div class="erp-content" id="erp-view"></div>
   </main>
@@ -1084,6 +1175,24 @@ const ORDER_STATUSES=["New","Confirmed","Preparing","Ready","Out for delivery","
 const BATCH_STATUSES=["Planned","In progress","Ready","Cancelled"];
 const DELIVERY_STATUSES=["Assigned","Picked up","On the way","Delivered","Failed"];
 const PAY_METHODS=["Cash","bKash","Nagad","Card","Due / Credit"];
+const SESSION_KEY="ahan_erp_session_v1";
+const DEMO_USERS=[
+ {id:1,name:"Ahan Owner",username:"owner",email:"owner@ahanmart.demo",password:"Owner@2026",role:"Owner",active:true},
+ {id:2,name:"Store Manager",username:"manager",email:"manager@ahanmart.demo",password:"Manager@2026",role:"Manager",active:true},
+ {id:3,name:"Counter Cashier",username:"cashier",email:"cashier@ahanmart.demo",password:"Cashier@2026",role:"Cashier",active:true},
+ {id:4,name:"Stock Keeper",username:"storekeeper",email:"storekeeper@ahanmart.demo",password:"Store@2026",role:"Storekeeper",active:true}
+];
+const ROLE_PAGES={Owner:null,Manager:null,Cashier:["dashboard","pos","orders","sales","customers"],Storekeeper:["dashboard","products","inventory","purchases","suppliers","delivery"]};
+const GUIDE_STEPS=[
+ {page:"customers",title:"1 · Start with the customer",desc:"Find a customer or add a new profile. Storefront WhatsApp checkouts and added orders create customers automatically so you can see their order count and loyalty points.",tip:"Add a customer, then open Orders to create an order for them."},
+ {page:"orders",title:"2 · Take or review the order",desc:"Check new storefront orders and create phone or WhatsApp orders for the customer. Move the order through Confirmed, Preparing and Ready as it progresses.",tip:"Set an order to Out for delivery to create a delivery task automatically."},
+ {page:"delivery",title:"3 · Fulfil and deliver",desc:"Assign a rider to the order and update the delivery status. Marking a delivery Delivered automatically completes the linked order.",tip:"Use the status dropdown on the delivery row."},
+ {page:"pos",title:"4 · Counter sales and invoices",desc:"Use Point of Sale for walk-in customers. Add products, apply a discount, choose Cash / bKash / Nagad, complete the sale and print the invoice. Stock decreases automatically.",tip:"Call for price items cannot be sold in POS."},
+ {page:"products",title:"5 · Keep the storefront in sync",desc:"Edit product price, stock and visibility here. Changes sync straight to the storefront app; hidden products disappear and zero-priced items stay as Call for price.",tip:"Use the search box to find a product by name or SKU."},
+ {page:"inventory",title:"6 · Manage stock and purchasing",desc:"Receive supplier purchases to increase stock and update cost, or post stock adjustments for damage and corrections. Every movement is logged.",tip:"Low-stock products are flagged on the dashboard."},
+ {page:"reports",title:"7 · Review, back up and finish",desc:"Review sales, expenses and product ranking. Download a CSV or JSON backup from Settings. Use Reset demo data only when you want a clean training workspace.",tip:"Sign out or switch demo users from the top-right account button."}
+];
+function demoUsers(){return DEMO_USERS.map(function(u){return Object.assign({},u)})}
 
 /* ---------- local database, seeded from the storefront's real catalogue ---------- */
 function baseProducts(){
@@ -1095,7 +1204,7 @@ function baseProducts(){
 const BASE_PRODUCTS=baseProducts();
 function defaultSettings(){return {store:"Ahan Mart",address:"Dhaka, Bangladesh",phone:(typeof CFG!=="undefined"&&CFG.bkash)||"01939994578",invoice:"AH",vat:0,service:50,pointsRate:1}}
 function defaults(){
- return {schema:2,products:BASE_PRODUCTS.map(function(p){return Object.assign({},p)}),sales:[],orders:[],purchases:[],customers:[{id:1,name:"Walk-in Customer",phone:"",address:"Dhaka",points:0}],suppliers:[{id:1,name:"Local Wholesale Market",phone:"",address:"Dhaka"}],expenses:[],staff:[{id:1,name:"Store Manager",role:"Manager",phone:"",shift:"Morning",status:"Active"}],recipes:[],production:[],deliveries:[],cashbook:[],settings:defaultSettings()};
+ return {schema:2,products:BASE_PRODUCTS.map(function(p){return Object.assign({},p)}),sales:[],orders:[],purchases:[],customers:[{id:1,name:"Walk-in Customer",phone:"",address:"Dhaka",points:0}],suppliers:[{id:1,name:"Local Wholesale Market",phone:"",address:"Dhaka"}],expenses:[],staff:[{id:1,name:"Store Manager",role:"Manager",phone:"",shift:"Morning",status:"Active"}],recipes:[],production:[],deliveries:[],cashbook:[],users:demoUsers(),settings:defaultSettings()};
 }
 function normalizeDb(raw){
  const base=defaults();
@@ -1103,6 +1212,11 @@ function normalizeDb(raw){
  const out=Object.assign({},base,raw);
  ["sales","orders","purchases","expenses","staff","recipes","production","deliveries","cashbook","suppliers","customers"].forEach(function(k){if(!Array.isArray(out[k]))out[k]=base[k]});
  out.settings=Object.assign({},base.settings,raw.settings||{});
+ const rawUsers=(Array.isArray(raw.users)&&raw.users.length)?raw.users:base.users;
+ out.users=rawUsers.map(function(u,idx){
+  return {id:(u&&u.id!=null?u.id:idx+1),name:String((u&&u.name)||("Staff "+(idx+1))),username:String((u&&u.username)||("user"+(idx+1))).toLowerCase(),email:String((u&&u.email)||""),password:String((u&&u.password)||""),role:ROLE_PAGES[u&&u.role]!==undefined?(u&&u.role):(u&&u.role==="Manager"?"Manager":"Cashier"),active:!u||u.active!==false};
+ }).filter(function(u){return u.username&&u.password});
+ if(!out.users.length)out.users=base.users;
  if(!Array.isArray(raw.products)||!raw.products.length){out.products=base.products}
  else{
   const aligned=Number(raw.schema)>=2;
@@ -1124,7 +1238,12 @@ let db;
 try{db=normalizeDb(JSON.parse(localStorage.getItem(STORE_KEY)||"null"))}catch(e){db=defaults()}
 
 let page="dashboard",cart={},filter="",posCat="",toastTimer=null,isOpenFlag=false,sideOpen=false,lastFocus=null;
-let posDiscount=0,posCustomer="",posPay="Cash";
+let posDiscount=0,posCustomer="",posPay="Cash",tourIdx=-1,pendingStartPage=null;
+let currentUser=null;
+try{
+ const sid=localStorage.getItem(SESSION_KEY);
+ if(sid)currentUser=db.users.find(function(u){return String(u.id)===String(sid)&&u.active!==false})||null;
+}catch(e){}
 
 function notify(s){toastEl.textContent=s;toastEl.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("on")},2400)}
 function save(){
@@ -1191,13 +1310,44 @@ function modal(title,body){
  $("modal-body").innerHTML=body;
  modalBg.classList.add("show");
 }
-function closeModal(){modalBg.classList.remove("show")}
+function closeModal(){modalBg.classList.remove("show");tourIdx=-1}
 function modalOpen(){return modalBg.classList.contains("show")}
 
-/* ---------- navigation and shell ---------- */
+/* ---------- navigation, auth and shell ---------- */
+function initials(name){
+ const parts=String(name||"").trim().split(/\s+/).filter(Boolean);
+ if(!parts.length)return "AM";
+ if(parts.length===1)return parts[0].slice(0,2).toUpperCase();
+ return (parts[0].charAt(0)+parts[parts.length-1].charAt(0)).toUpperCase();
+}
+function rolePages(){
+ if(!currentUser)return [];
+ const list=ROLE_PAGES[currentUser.role];
+ return list===null||list===undefined?Object.keys(PAGE_TITLES):list.slice();
+}
+function canAccess(p){return rolePages().indexOf(p)>=0}
+function syncCurrentUser(){
+ if(!currentUser)return null;
+ const found=db.users.find(function(u){return String(u.id)===String(currentUser.id)&&u.active!==false})||null;
+ currentUser=found?Object.assign({},found):null;
+ if(!currentUser){try{localStorage.removeItem(SESSION_KEY)}catch(e){}}
+ return currentUser;
+}
+function updateAccountUI(){
+ const av=$("avatar"),un=$("username");
+ if(!av||!un)return;
+ if(currentUser){av.textContent=initials(currentUser.name);un.textContent=currentUser.role||"Staff"}
+ else{av.textContent="AM";un.textContent="Staff"}
+}
 function syncNav(){
- document.querySelectorAll("[data-erp-page]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-erp-page")===page)});
+ const allowed=rolePages();
+ document.querySelectorAll("[data-erp-page]").forEach(function(b){
+  const target=b.getAttribute("data-erp-page"),ok=allowed.indexOf(target)>=0;
+  b.hidden=!ok;b.style.display=ok?"":"none";
+  b.classList.toggle("active",target===page);
+ });
  $("crumb").textContent=PAGE_TITLES[page]||"Dashboard";
+ updateAccountUI();
 }
 function setSide(open){
  sideOpen=!!open;
@@ -1205,17 +1355,130 @@ function setSide(open){
  const h=$("hamb");if(h)h.setAttribute("aria-expanded",sideOpen?"true":"false");
 }
 function renderPage(){
+ if(!currentUser){updateAccountUI();return}
+ if(!canAccess(page))page="dashboard";
  save();
  syncNav();
  const pages={dashboard:dashboard,pos:pos,orders:orders,sales:sales,products:products,inventory:inventory,purchases:purchases,recipes:recipes,production:production,delivery:delivery,customers:customers,suppliers:suppliers,expenses:expenses,staff:staff,reports:reports,settings:settings};
  (pages[page]||dashboard)();
 }
 function nav(p){
- page=PAGE_TITLES[p]?p:"dashboard";
+ if(!currentUser)return false;
+ const target=PAGE_TITLES[p]?p:"dashboard";
+ if(!canAccess(target)){notify((currentUser.role||"This role")+" cannot open "+PAGE_TITLES[target]);return false}
+ page=target;
  filter="";
  setSide(false);
  renderPage();
  root.scrollTop=0;
+ return true;
+}
+
+/* ---------- demo sign-in and user guide ---------- */
+function showLoginError(msg){
+ const el=$("login-error");if(!el)return;
+ el.textContent=msg||"";
+ el.hidden=!msg;
+}
+function renderDemoUsers(){
+ const box=$("demo-users");if(!box)return;
+ box.innerHTML=db.users.filter(function(u){return u.active!==false}).map(function(u){
+  const pgs=ROLE_PAGES[u.role],count=(pgs===null||pgs===undefined)?Object.keys(PAGE_TITLES).length:pgs.length;
+  return '<div class="erp-demo-item"><div class="erp-demo-info"><b>'+esc(u.name)+' · '+esc(u.role)+'</b><small>Username: <code>'+esc(u.username)+'</code> · Password: <code>'+esc(u.password)+'</code><br>'+esc(u.email||"")+' · '+count+' modules</small></div><button type="button" class="erp-btn soft erp-demo-use" data-erp-action="use-demo" data-erp-user="'+esc(u.username)+'">Use</button></div>';
+ }).join("");
+}
+function fillDemo(username){
+ const u=db.users.find(function(x){return String(x.username).toLowerCase()===String(username||"").toLowerCase()});
+ if(!u)return;
+ const a=$("login-user"),b=$("login-pass");
+ if(a)a.value=u.username;
+ if(b)b.value=u.password;
+ showLoginError("");
+ notify("Demo credentials filled — press Sign in");
+ try{const btn=$("login-submit");if(btn)btn.focus()}catch(e){}
+}
+function attemptLogin(login,pass){
+ const id=String(login||"").trim().toLowerCase(),pw=String(pass||"");
+ if(!id||!pw){showLoginError("Enter your username and password.");return false}
+ const user=db.users.find(function(u){return u.active!==false&&((String(u.username).toLowerCase()===id)||(String(u.email||"").toLowerCase()===id))});
+ if(!user||String(user.password)!==pw){showLoginError("Invalid username or password. Use a demo account below.");return false}
+ currentUser=Object.assign({},user);
+ try{localStorage.setItem(SESSION_KEY,String(user.id))}catch(e){}
+ root.classList.remove("erp-locked");
+ showLoginError("");
+ const passEl=$("login-pass");if(passEl)passEl.value="";
+ let target=pendingStartPage&&PAGE_TITLES[pendingStartPage]?pendingStartPage:"dashboard";
+ pendingStartPage=null;
+ if(!canAccess(target))target="dashboard";
+ page=target;
+ importLastOrder();
+ renderPage();
+ notify("Signed in as "+user.name+" ("+user.role+")");
+ return true;
+}
+function logout(){
+ currentUser=null;
+ try{localStorage.removeItem(SESSION_KEY)}catch(e){}
+ closeModal();setSide(false);cart={};posDiscount=0;posCustomer="";posPay="Cash";page="dashboard";
+ root.classList.add("erp-locked");
+ renderDemoUsers();showLoginError("");updateAccountUI();
+ notify("Signed out");
+ setTimeout(function(){try{const f=$("login-user");if(f)f.focus({preventScroll:true})}catch(e){}},40);
+}
+function showAccount(){
+ if(!currentUser)return;
+ const pgs=rolePages();
+ modal("Account & access",'<div class="erp-accountcard"><span class="erp-avatar erp-lgavatar" aria-hidden="true">'+esc(initials(currentUser.name))+'</span><div><b>'+esc(currentUser.name)+'</b><small>'+esc(currentUser.role)+' · @'+esc(currentUser.username)+'<br>'+esc(currentUser.email||"")+'</small></div></div>'
+ +'<div class="erp-kv"><span>Role</span><b>'+esc(currentUser.role)+'</b></div>'
+ +'<div class="erp-kv"><span>Module access</span><b>'+pgs.length+' of 16 modules</b></div>'
+ +'<div class="erp-rolelist">'+pgs.map(function(p){return '<span>'+esc(PAGE_TITLES[p])+'</span>'}).join("")+'</div>'
+ +'<p class="erp-note">Demo session stored in this browser. Sign out to switch demo users.</p>'
+ +'<div class="erp-actions" style="margin-top:12px">'+actionBtn("? ERP user guide","guide","")+actionBtn("Sign out","logout","","danger")+actionBtn("Close","close-modal","")+'</div>');
+}
+function guideCreds(){
+ return '<div class="erp-tablewrap erp-credtable"><table><thead><tr><th>USER</th><th>ROLE</th><th>USERNAME</th><th>EMAIL</th><th>PASSWORD</th></tr></thead><tbody>'
+  +db.users.map(function(u){return '<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.role)+'</td><td><code>'+esc(u.username)+'</code></td><td>'+esc(u.email||"—")+'</td><td><code>'+esc(u.password)+'</code></td></tr>'}).join("")
+  +'</tbody></table></div>';
+}
+function showGuide(){
+ tourIdx=-1;
+ const signed=!!currentUser;
+ const steps=GUIDE_STEPS.map(function(st){
+  let ctrl="";
+  if(signed){
+   ctrl=canAccess(st.page)?actionBtn("Open "+PAGE_TITLES[st.page],"guide-go",'data-erp-guide="'+st.page+'"'):badge("No access for "+currentUser.role,"warn");
+  }else ctrl=badge("Sign in to open","blue");
+  return '<div class="erp-guide-step"><b>'+esc(st.title)+'</b><small>'+esc(st.desc)+'</small>'+ctrl+'</div>';
+ }).join("");
+ modal("ERP user guide",'<p class="erp-sub" style="font-size:12px">Use this guide to run Ahan Mart from first customer contact to fulfilment, stock and reporting. The guided tour starts at <b>Customers</b> and moves through each step.</p>'
+  +(signed?'<div class="erp-actions" style="margin:12px 0 4px">'+actionBtn("Start guided tour from Customers","guide-tour","","primary")+'</div>':'<div class="erp-syncbox" style="margin-top:12px">Sign in with a demo user below to open modules and start the guided tour.</div>')
+  +'<div class="erp-guide-steps">'+steps+'</div>'
+  +'<h3 style="font-size:12.5px;margin:16px 0 8px">Demo users &amp; credentials</h3>'+guideCreds()
+  +'<p class="erp-note">Owner and Manager can open all 16 modules. Cashier is limited to day-to-day sales and customer service. Storekeeper is limited to catalogue, stock, purchasing and delivery. Demo accounts are local to this browser and are not production security.</p>'
+  +'<div class="erp-actions" style="margin-top:12px">'+(signed?'':'<button type="button" class="erp-btn primary" data-erp-action="close-modal">Sign in</button>')+actionBtn("Close","close-modal","")+'</div>');
+}
+function tourSteps(){return GUIDE_STEPS.filter(function(st){return currentUser&&canAccess(st.page)})}
+function showTourStep(){
+ const steps=tourSteps();
+ if(!steps.length){notify("No guided-tour steps are available for this role");return}
+ tourIdx=Math.max(0,Math.min(steps.length-1,tourIdx));
+ const st=steps[tourIdx];
+ page=st.page;filter="";setSide(false);renderPage();root.scrollTop=0;
+ const dots=steps.map(function(_,i){return '<i class="'+(i===tourIdx?"on":"")+'"></i>'}).join("");
+ modal("ERP guided tour",'<div class="erp-tourbar"><span class="erp-tourcount">STEP '+(tourIdx+1)+' OF '+steps.length+'</span><div class="erp-tourdots" aria-hidden="true">'+dots+'</div></div>'
+  +'<h3 style="margin:0 0 6px;font-size:17px;line-height:1.3">'+esc(st.title)+'</h3><p class="erp-sub" style="font-size:12px">'+esc(st.desc)+'</p>'
+  +'<div class="erp-tourapi"><b>Try it:</b> '+esc(st.tip)+'</div>'
+  +'<p class="erp-note">The workspace behind this guide is already on <b>'+esc(PAGE_TITLES[st.page])+'</b>. Close the guide to try it.</p>'
+  +'<div class="erp-touractions">'+(tourIdx>0?actionBtn("← Back","tour-prev",""):actionBtn("Exit guide","tour-exit",""))+(tourIdx<steps.length-1?actionBtn("Next →","tour-next","","primary"):actionBtn("Finish guide","tour-exit","","primary"))+'</div>'
+  +'<div class="erp-actions" style="margin-top:8px">'+actionBtn("Open full guide","guide","")+'</div>');
+}
+function startTour(){
+ if(!currentUser){notify("Sign in to start the guided tour");return}
+ tourIdx=0;showTourStep();
+}
+function tourStep(delta){
+ const steps=tourSteps();if(!steps.length)return;
+ tourIdx=Math.max(0,Math.min(steps.length-1,tourIdx+delta));showTourStep();
 }
 
 /* ---------- dashboard ---------- */
@@ -1575,7 +1838,15 @@ function setDelivery(id,status){
 
 /* ---------- customers, suppliers ---------- */
 function customers(){
- view.innerHTML=head("Customers &amp; Loyalty","Customer profiles, purchase relationship and loyalty points",actionBtn("＋ Add customer","party-form",'data-erp-key="customers"',"primary"))
+ const guideCard=card("ERP guide · start from Customers",
+  '<p class="erp-sub" style="font-size:11.5px">Follow the customer journey — from profile to order, delivery, counter sale, stock and reports.</p>'
+  +'<ol class="erp-guidelist"><li><b>Customer:</b> add a profile here or let storefront checkout / orders create one.</li><li><b>Order:</b> open Orders to create or review their order and update status.</li><li><b>Deliver:</b> assign a rider and mark the delivery delivered.</li><li><b>Sell &amp; stock:</b> use POS for walk-ins, then keep prices and stock synced with the storefront.</li><li><b>Review:</b> check Reports and download a backup from Settings.</li></ol>'
+  +'<div class="erp-actions">'+actionBtn("Start guided tour","guide-tour","","primary")+actionBtn("Open full guide","guide","")+'</div>');
+ const usersCard=card("Demo login users",table(["USER","ROLE","USERNAME","EMAIL","PASSWORD"],db.users.map(function(u){
+  return '<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.role)+'</td><td><code>'+esc(u.username)+'</code></td><td>'+esc(u.email||"—")+'</td><td><code>'+esc(u.password)+'</code></td></tr>';
+ }))+'<p class="erp-note">Tap the account button in the top bar to sign out and switch demo users.</p>');
+ view.innerHTML=head("Customers &amp; Loyalty","Customer profiles, purchase relationship and loyalty points",actionBtn("? Guide","guide","")+actionBtn("＋ Add customer","party-form",'data-erp-key="customers"',"primary"))
+ +'<div class="erp-grid erp-two" style="margin-bottom:14px">'+guideCard+usersCard+'</div>'
  +card("Customer directory",table(["CUSTOMER","PHONE","ADDRESS","LOYALTY POINTS","ORDERS"],db.customers.map(function(c){
   const orderCount=db.orders.filter(function(o){return (c.phone&&o.phone===c.phone)||o.customer===c.name}).length+db.sales.filter(function(s){return s.customer===c.name}).length;
   return '<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.phone||"—")+'</td><td style="white-space:normal;min-width:130px">'+esc(c.address||"—")+'</td><td>'+badge((Number(c.points)||0)+" pts")+'</td><td>'+orderCount+'</td></tr>';
@@ -1631,10 +1902,15 @@ function saveExpense(){
 
 /* ---------- staff ---------- */
 function staff(){
- view.innerHTML=head("Staff &amp; Shifts","Staff directory and simple shift assignment",actionBtn("＋ Add staff","staff-form",'data-erp-id=""',"primary"))
+ view.innerHTML=head("Staff &amp; Shifts","Staff directory, shift assignment and ERP demo logins",actionBtn("＋ Add staff","staff-form",'data-erp-id=""',"primary"))
  +card("Team roster",table(["NAME","ROLE","PHONE","SHIFT","STATUS","ACTION"],db.staff.map(function(s){
   return '<tr><td><b>'+esc(s.name)+'</b></td><td>'+esc(s.role)+'</td><td>'+esc(s.phone||"—")+'</td><td>'+esc(s.shift)+'</td><td>'+badge(s.status||"Active",(s.status||"Active")==="Active"?"":"red")+'</td><td>'+actionBtn("Edit","staff-form",'data-erp-id="'+esc(s.id)+'"')+'</td></tr>';
- })));
+ })))
+ +'<div style="height:14px"></div>'
+ +card("ERP login accounts (demo)",table(["NAME","ROLE","USERNAME","EMAIL","MODULES"],db.users.map(function(u){
+  const pgs=ROLE_PAGES[u.role],count=(pgs===null||pgs===undefined)?16:pgs.length;
+  return '<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.role)+'</td><td><code>'+esc(u.username)+'</code></td><td>'+esc(u.email||"—")+'</td><td>'+count+' / 16</td></tr>';
+ }))+'<p class="erp-note">Passwords are shown on the sign-in screen and in the ERP user guide. Sign out from the top-right account button to switch users.</p>');
 }
 function staffForm(id){
  const s=(id!=null?db.staff.find(function(x){return String(x.id)===String(id)}):null)||{name:"",role:"Cashier",phone:"",shift:"Morning",status:"Active"};
@@ -1690,7 +1966,7 @@ function settings(){
  +card("Store profile &amp; checkout",'<div class="erp-field"><label>Store name</label><input id="erp-set-store" maxlength="100" value="'+esc(db.settings.store||"")+'"></div><div class="erp-field"><label>Address</label><input id="erp-set-address" maxlength="160" value="'+esc(db.settings.address||"")+'"></div><div class="erp-formgrid"><div class="erp-field"><label>Phone</label><input id="erp-set-phone" inputmode="tel" maxlength="24" value="'+esc(db.settings.phone||"")+'"></div><div class="erp-field"><label>Invoice prefix</label><input id="erp-set-prefix" maxlength="12" value="'+esc(db.settings.invoice||"AH")+'"></div><div class="erp-field"><label>VAT / tax (%)</label><input id="erp-set-vat" type="number" min="0" step="0.01" inputmode="decimal" value="'+esc(db.settings.vat||0)+'"></div><div class="erp-field"><label>Loyalty points per ৳100</label><input id="erp-set-points" type="number" min="0" step="1" inputmode="numeric" value="'+esc(db.settings.pointsRate||0)+'"></div></div>'+actionBtn("Save settings","save-settings","","primary"))
  +card("Backup &amp; restore",'<p class="erp-sub">ERP records are stored in this browser only. Export a JSON backup regularly. On Android, exports are saved to the Downloads folder.</p><div class="erp-actions" style="margin-top:12px">'+actionBtn("Download JSON backup","backup","","primary")+'<label class="erp-btn">Restore backup<input type="file" hidden accept=".json,application/json" data-erp-restore></label>'+actionBtn("Reset demo data","reset-demo","","danger")+'</div><p class="erp-note">Frontend-only workspace: local records, no server authentication, cloud sync, multi-branch data or payment gateway.</p>')
  +'</div><div style="height:14px"></div>'
- +card("Storefront integration",'<div class="erp-syncbox"><b>Shared catalogue:</b> the 55 storefront products (with their embedded photos) seed this ERP. Product price, stock and visibility edits sync back to the storefront; zero-priced items stay as “Call for price”. <b>WhatsApp checkout orders</b> placed in the storefront appear in Orders &amp; Fulfilment.</div><div class="erp-actions">'+actionBtn("← Open storefront","close","")+'</div>')
+ +card("Storefront integration",'<div class="erp-syncbox"><b>Shared catalogue:</b> the 55 storefront products (with their embedded photos) seed this ERP. Product price, stock and visibility edits sync back to the storefront; zero-priced items stay as “Call for price”. <b>WhatsApp checkout orders</b> placed in the storefront appear in Orders &amp; Fulfilment.</div><div class="erp-actions">'+actionBtn("? Open ERP guide","guide","")+actionBtn("← Open storefront","close","")+'</div>')
  +'<div style="height:14px"></div>'
  +card("System modules",'<div class="erp-grid erp-three"><div><b>Retail operations</b><p class="erp-sub">POS, products, stock, purchases, orders and invoices.</p></div><div><b>Food operations</b><p class="erp-sub">Recipe costing, kitchen batch planning and fulfilment.</p></div><div><b>Business controls</b><p class="erp-sub">Customers, suppliers, staff, cashbook, expenses and reports.</p></div></div>');
 }
@@ -1742,7 +2018,12 @@ function restore(e){
    const d=JSON.parse(String(r.result||""));
    if(!d||!Array.isArray(d.products)||!d.products.length||!d.settings||!Array.isArray(d.sales))throw new Error("invalid");
    db=normalizeDb(d);
-   save();closeModal();renderPage();notify("Backup restored");
+   const prev=currentUser?Object.assign({},currentUser):null;
+   if(prev)currentUser=prev;
+   syncCurrentUser();
+   closeModal();
+   if(currentUser){root.classList.remove("erp-locked");save();renderPage();notify("Backup restored")}
+   else{root.classList.add("erp-locked");renderDemoUsers();showLoginError("");updateAccountUI();notify("Backup restored — sign in again")}
   }catch(x){notify("Invalid backup file")}
   try{input.value=""}catch(x){}
  };
@@ -1754,6 +2035,7 @@ function resetDemo(){
  try{ok=window.confirm("Reset all local ERP demo records? This cannot be undone.")}catch(e){}
  if(!ok)return;
  db=defaults();cart={};posDiscount=0;
+ syncCurrentUser();
  try{
   if(typeof D!=="undefined"&&Array.isArray(D)){
    while(D.length>BASE_PRODUCTS.length)D.pop();
@@ -1761,7 +2043,9 @@ function resetDemo(){
    if(typeof S!=="undefined"&&S.last&&S.last.cart)Object.keys(S.last.cart).forEach(function(k){if(!D[k])delete S.last.cart[k]});
   }
  }catch(e){}
- save();closeModal();renderPage();notify("Demo data reset");
+ closeModal();
+ if(currentUser){root.classList.remove("erp-locked");save();renderPage();notify("Demo data reset")}
+ else{root.classList.add("erp-locked");renderDemoUsers();showLoginError("");updateAccountUI();notify("Demo data reset — sign in again")}
 }
 
 /* ---------- storefront order bridge ---------- */
@@ -1802,8 +2086,20 @@ function openERP(startPage){
  root.classList.remove("side-open");sideOpen=false;
  document.documentElement.classList.add("erp-open");
  document.body.classList.add("erp-open");
- if(startPage&&PAGE_TITLES[startPage])page=startPage;
+ pendingStartPage=(startPage&&PAGE_TITLES[startPage])?startPage:null;
+ syncCurrentUser();
+ if(!currentUser){
+  root.classList.add("erp-locked");
+  renderDemoUsers();showLoginError("");updateAccountUI();
+  root.scrollTop=0;
+  setTimeout(function(){try{const f=$("login-user");if(f)f.focus({preventScroll:true})}catch(e){}},40);
+  return;
+ }
+ root.classList.remove("erp-locked");
  importLastOrder();
+ const target=pendingStartPage||((PAGE_TITLES[page]&&canAccess(page))?page:"dashboard");
+ pendingStartPage=null;
+ page=canAccess(target)?target:"dashboard";
  setSide(false);
  renderPage();
  root.scrollTop=0;
@@ -1828,6 +2124,15 @@ const actions={
  "close-side":function(){setSide(false)},
  "close-modal":closeModal,
  "nav":function(d){nav(d.page)},
+ "account":showAccount,
+ "logout":logout,
+ "guide":showGuide,
+ "guide-go":function(d){const p=d.guide;closeModal();if(!currentUser){notify("Sign in to open ERP modules");return}if(PAGE_TITLES[p])nav(p)},
+ "guide-tour":startTour,
+ "tour-next":function(){tourStep(1)},
+ "tour-prev":function(){tourStep(-1)},
+ "tour-exit":function(){closeModal()},
+ "use-demo":function(d){fillDemo(d.user)},
  "print":function(){try{window.print()}catch(e){notify("Printing is not available here")}},
  "invoice":function(d){showInvoice(d.id)},
  "export":function(d){csv(d.kind)},
@@ -1873,7 +2178,7 @@ root.addEventListener("click",function(e){
  const fn=actions[name];
  if(!fn)return;
  const ds=actEl.dataset||{};
- fn({id:ds.erpId,page:ds.erpPage,kind:ds.erpKind,key:ds.erpKey,delta:ds.erpDelta});
+ fn({id:ds.erpId,page:ds.erpPage,kind:ds.erpKind,key:ds.erpKey,delta:ds.erpDelta,guide:ds.erpGuide,user:ds.erpUser});
 });
 modalBg.addEventListener("click",function(e){if(e.target===modalBg)closeModal()});
 root.addEventListener("change",function(e){
@@ -1895,6 +2200,17 @@ root.addEventListener("input",function(e){
   if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(x){}}
   return;
  }
+});
+const loginForm=$("login-form");
+if(loginForm){
+ loginForm.addEventListener("submit",function(e){
+  e.preventDefault();
+  attemptLogin($("login-user").value,$("login-pass").value);
+ });
+}
+["login-user","login-pass"].forEach(function(id){
+ const el=$(id);if(!el)return;
+ el.addEventListener("input",function(){const err=$("login-error");if(err&&!err.hidden)showLoginError("")});
 });
 $("hamb").addEventListener("click",function(){setSide(!sideOpen)});
 $("global-search").addEventListener("keydown",function(e){
@@ -1931,11 +2247,18 @@ window.AhanERP={
  isOpen:function(){return isOpenFlag},
  getPage:function(){return page},
  getDb:function(){return db},
+ getUser:function(){return currentUser?Object.assign({},currentUser):null},
+ getDemoUsers:function(){return db.users.map(function(u){return {name:u.name,username:u.username,email:u.email,role:u.role}})},
+ getDemoCredentials:function(){return db.users.map(function(u){return {username:u.username,email:u.email,password:u.password,role:u.role}})},
+ login:function(username,password){const ok=attemptLogin(username,password);if(ok&&!isOpenFlag)openERP(page);return ok},
+ logout:logout,
  nav:nav,
  syncStorefront:function(){return syncStorefront(false)},
  recordStorefrontOrder:recordStorefrontOrder
 };
 
+if(currentUser)root.classList.remove("erp-locked");else root.classList.add("erp-locked");
+updateAccountUI();
 /* Apply any saved ERP price/stock/visibility edits to the storefront on load. */
 syncStorefront(true);
 })();

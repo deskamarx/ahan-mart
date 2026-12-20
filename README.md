@@ -15,6 +15,8 @@ Everything lives in one self-contained `index.html` — all 55 product photos ar
 - **WhatsApp checkout** to `8801939994578` with a full order summary; call button to `01939994578`.
 - **Smart shopping hub** — budget planner, smart suggestions, recipe-to-cart baskets, household shopping lists, demo order tracker, substitution preferences and recently-viewed/upsell suggestions.
 - **Built-in management ERP** (header `ERP` button or footer link) — 16 modules: dashboard, POS, orders & fulfilment, sales/invoices, products & categories, inventory, purchasing, recipes, kitchen production, delivery, customers & loyalty, suppliers, expenses & cashbook, staff & shifts, reports, settings/backup. It reuses the 55 embedded photos, keeps zero-priced items as “Call for price”, syncs catalogue price/stock/visibility with the storefront, and receives storefront WhatsApp orders in its Orders queue. ERP data stays local in the browser (`localStorage`).
+- **ERP demo sign-in & roles** — the ERP opens with a staff sign-in gate and four demo users. Use `owner` / `Owner@2026` (all modules), `manager` / `Manager@2026` (all modules), `cashier` / `Cashier@2026` (dashboard, POS, orders, sales, customers) or `storekeeper` / `Store@2026` (dashboard, products, inventory, purchasing, suppliers, delivery). Email addresses (`owner@ahanmart.demo`, etc.) also work as usernames. Credentials are shown on the sign-in screen, in the guide, and on the Customers page; sign out from the top-bar avatar to switch users.
+- **Guided ERP from Customers** — the Customers module includes an ERP guide card and a role-aware guided tour starting at Customers → Orders → Delivery → POS → Products → Inventory → Reports. The full guide is also available from the top-bar `? Guide` button, the sign-in screen and Settings.
 - **Bengali / English** switch, light / dark theme, keyboard support and accessible dialogs.
 - Unpriced grocery items show **“Call for price”** — no prices are invented.
 
@@ -22,6 +24,17 @@ Everything lives in one self-contained `index.html` — all 55 product photos ar
 
 - Live site: https://deskamarx.github.io/ahan-mart/
 - WhatsApp orders: https://wa.me/8801939994578
+
+## Demo ERP credentials
+
+| Role | Username | Email | Password | Access |
+| --- | --- | --- | --- | --- |
+| Owner | `owner` | `owner@ahanmart.demo` | `Owner@2026` | All 16 modules |
+| Manager | `manager` | `manager@ahanmart.demo` | `Manager@2026` | All 16 modules |
+| Cashier | `cashier` | `cashier@ahanmart.demo` | `Cashier@2026` | Dashboard, POS, Orders, Sales, Customers |
+| Storekeeper | `storekeeper` | `storekeeper@ahanmart.demo` | `Store@2026` | Dashboard, Products, Inventory, Purchasing, Suppliers, Delivery |
+
+These are local demo accounts for preview/training only; the ERP has no server authentication.
 
 ## Photo credits
 
