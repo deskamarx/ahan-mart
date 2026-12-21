@@ -288,6 +288,15 @@ body{padding-bottom:calc(var(--navh) + 104px)}
 .oos{font-size:11.5px;font-weight:700;color:var(--m);background:rgba(139,30,45,.09);border-radius:99px;padding:4px 8px;line-height:1.25;white-space:nowrap}
 #dadd[disabled]{opacity:.5;cursor:not-allowed}
 .erp-foot{margin:8px auto 0;border:0;background:none;color:var(--m);font-weight:700;font-size:12.5px;padding:8px 10px;min-height:40px;text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;justify-content:center}
+.x{width:44px;height:44px}
+.pane{max-height:min(94%,94dvh);scrollbar-width:thin}
+.cta .main[disabled],.act a[disabled]{opacity:.5;cursor:not-allowed}
+@media(max-width:360px){
+ .pane{padding:15px 14px calc(20px + env(safe-area-inset-bottom,0px))}
+ .pane h3{font-size:20px}
+ .done h3{font-size:22px}
+ .ono{font-size:20px}
+}
 /* ---- Ahan Mart ERP workspace (scoped so it never leaks into the storefront) ---- */
 html.erp-open,body.erp-open{overflow:hidden!important}
 .erp-root{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;background:#f4f6f3;color:#17251c;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font:14px/1.45 "Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0px);--erp-bg:#f4f6f3;--erp-surface:#fff;--erp-ink:#17251c;--erp-muted:#6c7a70;--erp-line:#e3e9e4;--erp-green:#176b43;--erp-green2:#e7f4eb;--erp-red:#b83b4a;--erp-amber:#a86b13;--erp-blue:#3269a8;--erp-shadow:0 8px 28px rgba(25,60,36,.07);--erp-r:16px}
@@ -404,6 +413,11 @@ html.erp-open,body.erp-open{overflow:hidden!important}
 .erp-pinfo small{font-size:9.5px;color:var(--erp-muted);line-height:1.35}
 .erp-pprice{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--erp-green);font-weight:900;margin-top:7px;font-size:11.5px;line-height:1.3}
 .erp-pprice .erp-callprice{color:var(--erp-amber);font-size:10px}
+.erp-product-call{border-style:dashed}
+.erp-product-oos{opacity:.72}
+.erp-product-oos img{filter:grayscale(.6)}
+.erp-product-oos .erp-pinfo b{color:var(--erp-muted)}
+.erp-product-oos .erp-pprice span:last-child{opacity:.35}
 .erp-cart{position:sticky;top:80px}
 .erp-carthead{padding:14px 16px;border-bottom:1px solid var(--erp-line);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .erp-cartitems{padding:8px 14px;max-height:300px;overflow:auto}
@@ -515,6 +529,7 @@ html.erp-open,body.erp-open{overflow:hidden!important}
 .erp-guide-step b{display:block;font-size:11.5px;line-height:1.35}
 .erp-guide-step small{display:block;font-size:10.5px;color:var(--erp-muted);line-height:1.5;margin:3px 0 7px}
 .erp-guide-step .erp-btn{min-height:34px;padding:6px 10px;font-size:10.5px}
+.erp-guide-off{background:#f6f7f6;border-style:dashed;opacity:.78}
 .erp-credtable code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;background:#f0f5f1;border-radius:4px;padding:2px 5px;color:#174a33}
 .erp-rolelist{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .erp-rolelist span{font-size:9.5px;font-weight:800;background:#eef4ef;color:#45604f;border-radius:99px;padding:4px 8px}
@@ -572,12 +587,20 @@ html.erp-open,body.erp-open{overflow:hidden!important}
  .erp-modalbg{padding:10px;align-items:flex-end}
  .erp-modal{width:100%;max-height:92vh;border-radius:17px 17px 12px 12px}
  .erp-toast{left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:none;text-align:center}
+ .erp-btn,.erp-guidebtn,.erp-userbtn,.erp-storetop{min-height:44px}
+ .erp-btn.small{min-height:40px;padding:8px 11px}
+ .erp-hamb{width:42px;height:42px}
+ .erp-qty button{width:36px;height:36px}
+ .erp-search,.erp-select,.erp-field input,.erp-field select,.erp-field textarea{min-height:44px;font-size:13px}
+ .erp-modal{max-height:min(92vh,92dvh)}
 }
 @media(max-width:380px){
  .erp-formgrid{grid-template-columns:1fr}
  .erp-stats{grid-template-columns:1fr 1fr}
  .erp-topbadge{display:none}
- .erp-avatar{display:none}
+ .erp-avatar{width:27px;height:27px;font-size:10px}
+ .erp-guidebtn{padding:6px 7px}
+ .erp-storetop{padding:7px 8px}
  .erp-brand small{font-size:9px}
 }
 @supports not (display:grid){
@@ -616,7 +639,7 @@ html.erp-open,body.erp-open{overflow:hidden!important}
 <a href="#home" data-n="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span data-t="nvh"></span></a>
 <a href="#saved" data-n="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg><span data-t="nvs"></span></a>
 <a href="#orders" data-n="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span data-t="nvo"></span></a>
-<button id="navc" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg><span data-t="nvc"></span><i id="nb" hidden></i></button>
+<button id="navc" aria-label="Cart" data-al="nvc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg><span data-t="nvc"></span><i id="nb" hidden></i></button>
 </nav>
 
 <div class="sheet" id="sp" role="dialog" aria-modal="true"><div class="pane" id="spb"></div></div>
@@ -751,7 +774,7 @@ ord:"আপনার অর্ডার",how:"কীভাবে পাবেন
 sub:"সাবটোটাল",dis:"ছাড়",dfee:"ডেলিভারি চার্জ",free:"ফ্রি",tot:"মোট",unp:"দাম ছাড়া আইটেমের দাম আমরা জানিয়ে দেব।",later:"দাম পরে জানানো হবে",
 more:x=>`আর ৳${x} হলেই ফ্রি ডেলিভারি`,got:"আপনি ফ্রি ডেলিভারি পাচ্ছেন 🎉",pkn:"পিকআপে ডেলিভারি চার্জ নেই",okc:p=>`✅ কুপন প্রযোজ্য: ${p}% ছাড়`,bad:"কুপন কোড সঠিক নয়",
 pc:"ক্যাশ অন ডেলিভারি – পণ্য হাতে পেয়ে টাকা দিন।",pm:(n,w)=>`${w} Personal নম্বরে সেন্ড মানি করুন: <b>${n}</b>। তারপর অর্ডারে TrxID জানান।`,cp:"কপি",cd:"কপি হয়েছে",
-er:"নাম, মোবাইল নম্বর ও ঠিকানা লিখুন।",adt:"অর্ডারে যোগ হয়েছে",slots:["যত দ্রুত সম্ভব","আজ বিকাল","আজ সন্ধ্যা","আগামীকাল সকাল"],
+er:"নাম, মোবাইল নম্বর ও ঠিকানা লিখুন।",erph:"সঠিক মোবাইল নম্বর লিখুন (কমপক্ষে ৬টি সংখ্যা)।",adt:"অর্ডারে যোগ হয়েছে",slots:["যত দ্রুত সম্ভব","আজ বিকাল","আজ সন্ধ্যা","আগামীকাল সকাল"],
 nl:"বিশেষ নির্দেশ (যেমন: ঝাল কম)",addo:"অর্ডারে যোগ করুন",upd:"আপডেট করুন",rm:"সরিয়ে দিন",
 pl:"মাসের বাজার",plh:"পরিবারের সদস্য সংখ্যা বেছে নিন। এটি একটি শুরুর তালিকা – পরে কার্টে বদলাতে পারবেন।",ppl:n=>`${n} জন`,addall:"সব অর্ডারে যোগ করুন",
 dt:"ধন্যবাদ!",dd:"WhatsApp-এ অর্ডারটি পাঠিয়ে দিন, আমরা শিগগিরই যোগাযোগ করব।",ono:"অর্ডার নম্বর",newo:"নতুন অর্ডার",copyo:"অর্ডার কপি করুন",shared:"শেয়ার লিংক কপি হয়েছে",
@@ -779,7 +802,7 @@ ord:"Your order",how:"How do you want it",del:"🛵 Delivery",pick:"🏪 Pickup"
 sub:"Subtotal",dis:"Discount",dfee:"Delivery fee",free:"Free",tot:"Total",unp:"Unpriced items will be quoted by us.",later:"Price quoted later",
 more:x=>`Add ৳${x} more for free delivery`,got:"You get free delivery 🎉",pkn:"No delivery fee for pickup",okc:p=>`✅ Coupon applied: ${p}% off`,bad:"Invalid coupon code",
 pc:"Cash on delivery – pay when you receive your order.",pm:(n,w)=>`Send Money to our ${w} Personal number: <b>${n}</b>. Then add your TrxID in the order.`,cp:"Copy",cd:"Copied",
-er:"Please enter your name, mobile number and address.",adt:"Added to order",slots:["As soon as possible","Today afternoon","Today evening","Tomorrow morning"],
+er:"Please enter your name, mobile number and address.",erph:"Enter a valid mobile number (at least 6 digits).",adt:"Added to order",slots:["As soon as possible","Today afternoon","Today evening","Tomorrow morning"],
 nl:"Special request (e.g. less spicy)",addo:"Add to order",upd:"Update",rm:"Remove",
 pl:"Monthly bazaar",plh:"Choose your household size. This is a starting list – adjust it in the cart.",ppl:n=>`${n} people`,addall:"Add all to order",
 dt:"Thank you!",dd:"Send the order on WhatsApp if you have not yet. We will contact you shortly.",ono:"Order number",newo:"New order",copyo:"Copy order",shared:"Link copied",
@@ -814,8 +837,8 @@ const COL=["","#e9a96b","#f0b25e","#7fb2e0","#e2cf72","#e8c04f","#e0836a","#7fc6
 const PLAN=p=>[["Rice",4*p],["Masoor dal",Math.ceil(p/2)],["Moong dal",Math.ceil(p/4)],["Atta",Math.ceil(p/2)],["Sugar",Math.ceil(p/2)],["Salt",1],["Soybean oil",Math.ceil(p/2)],["Turmeric",1],["Chilli powder",1]];
 const S={L:"bn",svc:"food",cur:0,cart:{},fav:{},cpn:0,sort:0,info:{},last:null,det:null,dq:1,fam:4};
 const $=id=>document.getElementById(id),t=k=>T[S.L][k];
-try{const o=JSON.parse(localStorage.getItem("ahan")||"{}");["L","fav","info","last"].forEach(k=>{if(o[k]!==undefined)S[k]=o[k]});if(o.cart)for(const k in o.cart)if(D[k]&&o.cart[k]&&o.cart[k].q>0)S.cart[k]={q:+o.cart[k].q||1,n:String(o.cart[k].n||"")}}catch(e){}
-const save=()=>{try{localStorage.setItem("ahan",JSON.stringify({L:S.L,cart:S.cart,fav:S.fav,info:S.info,last:S.last}))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem("ahan")||"{}");["L","fav","info","last","svc"].forEach(k=>{if(o[k]!==undefined)S[k]=o[k]});if(o.cart)for(const k in o.cart)if(D[k]&&o.cart[k]&&o.cart[k].q>0)S.cart[k]={q:+o.cart[k].q||1,n:String(o.cart[k].n||"")}}catch(e){}
+const save=()=>{try{localStorage.setItem("ahan",JSON.stringify({L:S.L,svc:S.svc,cart:S.cart,fav:S.fav,info:S.info,last:S.last}))}catch(e){}};
 const F=n=>S.L==="bn"?String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]):String(n);
 const nm=i=>S.L==="bn"?i.bn:i.en,alt=i=>S.L==="bn"?i.en:i.bn;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -910,7 +933,7 @@ function catView(n,items,title){
 }
 function orders(){
  const o=S.last;if(!o)return `<div class="empty">📦<b>${t("noord")}</b>${t("noordd")}</div>`;
- return `<div class="ch"><h2>${t("nvo")}</h2></div><div class="sec"><div class="sh"><b>#${o.ono||""}</b><span class="pr">${o.total?"৳"+F(o.total):""}</span></div><div class="tl">${t("stat").map((s,i)=>`<div class="${i===0?"d":""}"><i></i>${s}</div>`).join("")}</div><p class="note">${t("stnote")}</p>${Object.entries(o.cart||{}).map(([id,v])=>D[id]?`<div class="ln"><div class="li"><img class="lt" src="${IMG[D[id].img]||""}" alt=""><div><b>${nm(D[id])}</b>${D[id].p?`<small>৳${F(D[id].p)} × ${F(v.q)}</small>`:""}</div></div><b>×${F(v.q)}${un(D[id])}</b></div>`:"").join("")}<div class="cta"><button class="main" data-again>${t("reorder")}</button></div></div>`;
+ return `<div class="ch"><h2>${t("nvo")}</h2></div><div class="sec"><div class="sh"><b>#${o.ono||""}</b><span class="pr">${o.total?"৳"+F(o.total):""}</span></div><div class="tl">${t("stat").map((s,i)=>`<div class="${i===0?"d":""}"><i></i>${s}</div>`).join("")}</div><p class="note">${t("stnote")}</p><p class="note">${o.date?esc(new Date(o.date).toLocaleDateString())+" · ":""}${o.mode==="pick"?t("pick"):t("del")}${o.slot?" · "+esc(o.slot):""}${o.payment?" · "+esc(o.payment):""}</p>${Object.entries(o.cart||{}).map(([id,v])=>D[id]?`<div class="ln"><div class="li"><img class="lt" src="${IMG[D[id].img]||""}" alt=""><div><b>${nm(D[id])}</b>${D[id].p?`<small>৳${F(D[id].p)} × ${F(v.q)}</small>`:""}</div></div><b>×${F(v.q)}${un(D[id])}</b></div>`:"").join("")}<div class="cta"><button class="main" data-again>${t("reorder")}</button></div></div>`;
 }
 function addrSheet(){
  $("sab").innerHTML=`<div class="sh"><h3>${t("adh")}</h3><button class="x" data-x aria-label="${t("close")}">✕</button></div><textarea class="fld" id="sad" rows="3" maxlength="240" placeholder="${t("ad")}" style="margin-top:14px">${esc(S.info.ad||"")}</textarea><div class="cta"><button class="main" id="sasave">${t("sv")}</button></div>`;
@@ -924,13 +947,14 @@ function render(){
  const hits=$("main").querySelectorAll(".pc").length;
  if(nq&&hits)$("main").insertAdjacentHTML("afterbegin",`<div class="v6-search-note">✦ ${t("foundResults")(F(hits))} · ${t("trySearch")}</div>`);
  document.querySelectorAll(".hs,.bs,.cr,.chips").forEach((e,i)=>{if(sl[i])e.scrollLeft=sl[i]});
- document.querySelectorAll("[data-n]").forEach(a=>a.classList.toggle("on",!nq&&a.dataset.n===(typeof v==="number"?"home":v)));
+ document.querySelectorAll("[data-n]").forEach(a=>{const on=!nq&&a.dataset.n===(typeof v==="number"?"home":v);a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  const ls=Object.entries(S.cart),qty=ls.reduce((a,[,v2])=>a+v2.q,0),m=money(),unp=ls.some(([id])=>!D[id].p);
  $("bar").hidden=!qty;$("cc").textContent=t("items")(F(qty));$("ct").textContent=!m.sub&&unp?t("later"):"৳"+F(m.tot);
  $("nb").hidden=!qty;$("nb").textContent=F(qty);
  syncLayout();save();
 }
-function go(h){$("q").value="";if(location.hash.slice(1)===h)route();else{location.hash=h;route()}}
+let suppressHash=false;
+function go(h){$("q").value="";if(location.hash.slice(1)===h){route();return}suppressHash=true;location.hash=h;route()}
 function route(){const h=location.hash.slice(1),m=h.match(/^cat-([0-7])$/);S.view=m?+m[1]:h==="saved"||h==="orders"?h:"home";render();window.scrollTo(0,0)}
 function cartSheet(){
  const ls=Object.entries(S.cart);
@@ -991,6 +1015,16 @@ document.addEventListener("click",e=>{
 });
 document.querySelectorAll(".sheet").forEach(s=>s.addEventListener("click",e=>{if(e.target===s)shut(s.id)}));
 document.addEventListener("keydown",e=>{
+ if(e.key==="Tab"){
+  const sheet=document.querySelector(".sheet.on");
+  if(sheet){
+   const f=[...sheet.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x=>!x.closest("[hidden]"));
+   if(f.length){const first=f[0],last=f[f.length-1],a=document.activeElement;
+    if(e.shiftKey&&(a===first||!sheet.contains(a))){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&(a===last||!sheet.contains(a))){e.preventDefault();first.focus()}
+   }
+  }
+ }
  if(e.key==="Escape"){const id=["sp","sm","sa","sc"].find(x=>$(x).classList.contains("on"));if(id){e.preventDefault();shut(id)}return}
  if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.o!==undefined){e.preventDefault();detail(+e.target.dataset.o);return}
  if(e.key==="Enter"&&e.target.id==="cpn"){e.preventDefault();$("apply").click()}
@@ -1014,7 +1048,7 @@ try{const mq=matchMedia("(prefers-color-scheme:dark)");if(mq.addEventListener)mq
 syncThemeIcon();
 $("navc").onclick=()=>Object.keys(S.cart).length?$("cartBtn").click():toast(t("empty"));
 $("sa").addEventListener("click",e=>{if(e.target.id==="sasave"){S.info.ad=$("sad").value.trim().slice(0,240);if(!$("ad").value.trim())$("ad").value=S.info.ad;shut("sa");render();toast(t("adt2"))}});
-window.addEventListener("hashchange",route);
+window.addEventListener("hashchange",()=>{if(suppressHash){suppressHash=false;return}route()});
 window.addEventListener("resize",syncLayout);
 window.addEventListener("load",syncLayout);
 window.__ahanBack=function(){
@@ -1030,13 +1064,16 @@ $("apply").onclick=()=>{S.cpn=$("cpn").value.trim().toUpperCase()===CFG.code;car
 $("wa").addEventListener("click",e=>{
  const nm_=$("nm").value.trim(),ph=$("ph").value.trim(),ad=$("ad").value.trim(),m=money();
  if(!nm_||!ph||(m.mode==="del"&&!ad)){e.preventDefault();$("err").textContent=t("er");return}
+ if(ph.replace(/\D/g,"").length<6){e.preventDefault();$("err").textContent=t("erph");return}
  const bad=Object.entries(S.cart).find(([id,v])=>{const it=D[id];return !it||!avail(it)||(it.stock!==undefined&&v.q>it.stock)});
  if(bad){e.preventDefault();toast(t("sold"));return}
  $("err").textContent="";
  const ono="AM"+Date.now().toString(36).slice(-5).toUpperCase(),msg=summary(m,ono);
  e.currentTarget.href="https://wa.me/"+CFG.phone+"?text="+encodeURIComponent(msg);
  const pm=document.querySelector("[name=pm]:checked").value;
- S.info={nm:nm_,ph,ad};S.last={cart:JSON.parse(JSON.stringify(S.cart)),ono,total:m.tot};save();
+ S.info={nm:nm_,ph,ad};
+ S.last={cart:JSON.parse(JSON.stringify(S.cart)),ono,total:m.tot,date:new Date().toISOString(),mode:m.mode,slot:$("slot").value,payment:pm==="cod"?"Cash":pm==="bkash"?"bKash":"Nagad"};
+ save();
  try{
   if(window.AhanERP&&typeof window.AhanERP.recordStorefrontOrder==="function"){
    const edb=window.AhanERP.getDb?window.AhanERP.getDb():null;
@@ -1046,8 +1083,9 @@ $("wa").addEventListener("click",e=>{
  }catch(err){}
  confetti();
  $("cform").hidden=true;$("done").hidden=false;
- $("done").innerHTML=`<div class="ck">✅</div><h3>${t("dt")}</h3><p class="note">${t("dd")}</p><div class="note">${t("ono")}</div><div class="ono">#${ono}</div><div class="cta"><button class="cp" id="co" style="border:1.5px solid var(--g);background:none;border-radius:99px;padding:11px 18px;font-weight:600;color:var(--g);margin-top:0">${t("copyo")}</button><button class="main" id="no">${t("newo")}</button></div>`;
+ $("done").innerHTML=`<div class="ck">✅</div><h3>${t("dt")}</h3><p class="note">${t("dd")}</p><div class="note">${t("ono")}</div><div class="ono">#${ono}</div><div class="cta"><button class="cp" id="co" style="border:1.5px solid var(--g);background:none;border-radius:99px;padding:11px 18px;font-weight:600;color:var(--g);margin-top:0">${t("copyo")}</button><button class="main" id="no">${t("newo")}</button></div><div style="text-align:center;margin-top:8px"><button class="sa" id="doneclose" type="button">${t("close")}</button></div>`;
  $("co").onclick=()=>copyText(msg);
+ $("doneclose").onclick=()=>shut("sc");
  $("no").onclick=()=>{S.cart={};S.cpn=0;$("cpn").value="";$("cmsg").textContent="";shut("sc");labels();render()};
  labels();
 });
@@ -1106,7 +1144,7 @@ function v7lists(){
 function v7tracking(){
  const o=S.last;
  if(!o){v7modal(t("trackerTitle"),`<div class="v7-empty">${t("noTrack")}</div>`);return}
- const states=t("stat"),step=Math.max(0,Math.min(3,o.demoStep??1));
+ const states=t("stat"),step=Math.max(0,Math.min(3,typeof o.demoStep==="number"?o.demoStep:1));
  v7modal(t("trackerTitle"),`<div class="v7-panel"><span class="v7-pill">${t("demoOrder")}</span><h4 style="margin-top:8px">#${esc(o.ono||"")}</h4><p>${t("tot")}: ৳${F(o.total||0)}</p><div class="v7-progress">${states.map((s,i)=>`<div class="v7-step ${i<=step?"done":""}">${s}</div>`).join("")}</div><p>${t("trackerNote")}</p><div class="cta"><button class="v7-btn alt" id="v7stepback" aria-label="${t("prev")}" ${step<=0?"disabled":""}>←</button><button class="v7-btn" id="v7stepnext" ${step>=3?"disabled":""}>${t("next")} →</button></div></div>`);
 }
 function v7settings(){
@@ -1126,7 +1164,7 @@ document.addEventListener("click",e=>{
  }
  if(e.target.id==="v7newlist"){const el=$("v7listname"),name=el?el.value.trim():"";if(!name)return;V7.lists.unshift({name,items:[]});v7save();v7lists();return}
  if(e.target.id==="v7additem"){const el=$("v7item"),name=el?el.value.trim():"";if(!name)return;if(!V7.lists.length)V7.lists.unshift({name:S.L==="bn"?"আমার বাজার":"My groceries",items:[]});const found=v7find([name])[0];V7.lists[0].items.push({name,id:found?found.id:undefined,done:false});v7save();v7lists();return}
- if(e.target.id==="v7stepnext"||e.target.id==="v7stepback"){if(!S.last)return;S.last.demoStep=Math.max(0,Math.min(3,(S.last.demoStep??1)+(e.target.id==="v7stepnext"?1:-1)));save();v7tracking();return}
+ if(e.target.id==="v7stepnext"||e.target.id==="v7stepback"){if(!S.last)return;const cur=typeof S.last.demoStep==="number"?S.last.demoStep:1;S.last.demoStep=Math.max(0,Math.min(3,cur+(e.target.id==="v7stepnext"?1:-1)));save();v7tracking();return}
 });
 document.addEventListener("change",e=>{
  if(e.target.matches("[data-v7-check]")){const [li,ii]=e.target.dataset.v7Check.split(":").map(Number);if(V7.lists[li]&&V7.lists[li].items[ii]){V7.lists[li].items[ii].done=e.target.checked;v7save();v7lists()}}
@@ -1163,9 +1201,10 @@ const $=function(id){return document.getElementById("erp-"+id)};
 const view=$("view"),toastEl=$("toast"),modalBg=$("modal-bg");
 const esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 const sum=function(a){return a.reduce(function(x,y){return x+(Number(y)||0)},0)};
-const today=function(){return new Date().toISOString().slice(0,10)};
 const money=function(n){return "৳"+Number(n||0).toLocaleString("en-BD",{maximumFractionDigits:2})};
 const pad=function(n,l){let x=String(n);while(x.length<l)x="0"+x;return x};
+const today=function(){const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1,2)+"-"+pad(d.getDate(),2)};
+const localDay=function(v){const d=(v instanceof Date)?v:new Date(v);if(isNaN(d.getTime()))return String(v||"").slice(0,10);return d.getFullYear()+"-"+pad(d.getMonth()+1,2)+"-"+pad(d.getDate(),2)};
 const uid=function(){return Date.now()+Math.floor(Math.random()*1000)};
 const CATS={1:"Combos",2:"Ready Food",3:"Frozen & Ready-to-cook",4:"Groceries",5:"Oil & Ghee",6:"Spices & Pickles",7:"Personal Care"};
 const STORE_KEY="ahan_erp_full_v2";
@@ -1184,13 +1223,13 @@ const DEMO_USERS=[
 ];
 const ROLE_PAGES={Owner:null,Manager:null,Cashier:["dashboard","pos","orders","sales","customers"],Storekeeper:["dashboard","products","inventory","purchases","suppliers","delivery"]};
 const GUIDE_STEPS=[
- {page:"customers",title:"1 · Start with the customer",desc:"Find a customer or add a new profile. Storefront WhatsApp checkouts and added orders create customers automatically so you can see their order count and loyalty points.",tip:"Add a customer, then open Orders to create an order for them."},
- {page:"orders",title:"2 · Take or review the order",desc:"Check new storefront orders and create phone or WhatsApp orders for the customer. Move the order through Confirmed, Preparing and Ready as it progresses.",tip:"Set an order to Out for delivery to create a delivery task automatically."},
- {page:"delivery",title:"3 · Fulfil and deliver",desc:"Assign a rider to the order and update the delivery status. Marking a delivery Delivered automatically completes the linked order.",tip:"Use the status dropdown on the delivery row."},
- {page:"pos",title:"4 · Counter sales and invoices",desc:"Use Point of Sale for walk-in customers. Add products, apply a discount, choose Cash / bKash / Nagad, complete the sale and print the invoice. Stock decreases automatically.",tip:"Call for price items cannot be sold in POS."},
- {page:"products",title:"5 · Keep the storefront in sync",desc:"Edit product price, stock and visibility here. Changes sync straight to the storefront app; hidden products disappear and zero-priced items stay as Call for price.",tip:"Use the search box to find a product by name or SKU."},
- {page:"inventory",title:"6 · Manage stock and purchasing",desc:"Receive supplier purchases to increase stock and update cost, or post stock adjustments for damage and corrections. Every movement is logged.",tip:"Low-stock products are flagged on the dashboard."},
- {page:"reports",title:"7 · Review, back up and finish",desc:"Review sales, expenses and product ranking. Download a CSV or JSON backup from Settings. Use Reset demo data only when you want a clean training workspace.",tip:"Sign out or switch demo users from the top-right account button."}
+ {page:"customers",title:"Start with the customer",desc:"Find a customer or add a new profile. Storefront WhatsApp checkouts and added orders create customers automatically so you can see their order count and loyalty points.",tip:"Add a customer, then open Orders to create an order for them."},
+ {page:"orders",title:"Take or review the order",desc:"Check new storefront orders and create phone or WhatsApp orders for the customer. Move the order through Confirmed, Preparing and Ready as it progresses.",tip:"Set an order to Out for delivery to create a delivery task automatically."},
+ {page:"delivery",title:"Fulfil and deliver",desc:"Assign a rider to the order and update the delivery status. Marking a delivery Delivered automatically completes the linked order.",tip:"Use the status dropdown on the delivery row."},
+ {page:"pos",title:"Counter sales and invoices",desc:"Use Point of Sale for walk-in customers. Add products, apply a discount, choose Cash / bKash / Nagad, complete the sale and print the invoice. Stock decreases automatically.",tip:"Call for price items cannot be sold in POS."},
+ {page:"products",title:"Keep the storefront in sync",desc:"Edit product price, stock and visibility here. Changes sync straight to the storefront app; hidden products disappear and zero-priced items stay as Call for price.",tip:"Use the search box to find a product by name or SKU."},
+ {page:"inventory",title:"Manage stock and purchasing",desc:"Receive supplier purchases to increase stock and update cost, or post stock adjustments for damage and corrections. Every movement is logged.",tip:"Low-stock products are flagged on the dashboard."},
+ {page:"reports",title:"Review, back up and finish",desc:"Review sales, expenses and product ranking. Download a CSV or JSON backup from Settings. Use Reset demo data only when you want a clean training workspace.",tip:"Sign out or switch demo users from the top-right account button."}
 ];
 function demoUsers(){return DEMO_USERS.map(function(u){return Object.assign({},u)})}
 
@@ -1238,7 +1277,7 @@ let db;
 try{db=normalizeDb(JSON.parse(localStorage.getItem(STORE_KEY)||"null"))}catch(e){db=defaults()}
 
 let page="dashboard",cart={},filter="",posCat="",toastTimer=null,isOpenFlag=false,sideOpen=false,lastFocus=null;
-let posDiscount=0,posCustomer="",posPay="Cash",tourIdx=-1,pendingStartPage=null;
+let posDiscount=0,posCustomer="",posPay="Cash",tourIdx=-1,pendingStartPage=null,modalFocus=null;
 let currentUser=null;
 try{
  const sid=localStorage.getItem(SESSION_KEY);
@@ -1306,11 +1345,18 @@ function navBtn(label,p,primary){return '<button type="button" class="erp-btn'+(
 
 /* ---------- modal ---------- */
 function modal(title,body){
+ if(!modalBg.classList.contains("show"))modalFocus=document.activeElement;
  $("modal-title").textContent=title;
  $("modal-body").innerHTML=body;
  modalBg.classList.add("show");
+ const f=modalBg.querySelector("input:not([type=hidden]),select,textarea,button");
+ if(f){try{f.focus({preventScroll:true})}catch(e){}}
 }
-function closeModal(){modalBg.classList.remove("show");tourIdx=-1}
+function closeModal(){
+ modalBg.classList.remove("show");tourIdx=-1;
+ const f=modalFocus;modalFocus=null;
+ if(f&&document.contains(f)){try{f.focus({preventScroll:true})}catch(e){}}
+}
 function modalOpen(){return modalBg.classList.contains("show")}
 
 /* ---------- navigation, auth and shell ---------- */
@@ -1346,6 +1392,11 @@ function syncNav(){
   b.hidden=!ok;b.style.display=ok?"":"none";
   b.classList.toggle("active",target===page);
  });
+ document.querySelectorAll(".erp-navgroup").forEach(function(g){
+  let vis=false;
+  g.querySelectorAll("[data-erp-page]").forEach(function(b){if(!b.hidden)vis=true});
+  g.style.display=vis?"":"none";
+ });
  $("crumb").textContent=PAGE_TITLES[page]||"Dashboard";
  updateAccountUI();
 }
@@ -1362,12 +1413,12 @@ function renderPage(){
  const pages={dashboard:dashboard,pos:pos,orders:orders,sales:sales,products:products,inventory:inventory,purchases:purchases,recipes:recipes,production:production,delivery:delivery,customers:customers,suppliers:suppliers,expenses:expenses,staff:staff,reports:reports,settings:settings};
  (pages[page]||dashboard)();
 }
-function nav(p){
+function nav(p,keepFilter){
  if(!currentUser)return false;
  const target=PAGE_TITLES[p]?p:"dashboard";
  if(!canAccess(target)){notify((currentUser.role||"This role")+" cannot open "+PAGE_TITLES[target]);return false}
  page=target;
- filter="";
+ if(!keepFilter)filter="";
  setSide(false);
  renderPage();
  root.scrollTop=0;
@@ -1411,6 +1462,7 @@ function attemptLogin(login,pass){
  pendingStartPage=null;
  if(!canAccess(target))target="dashboard";
  page=target;
+ filter="";
  importLastOrder();
  renderPage();
  notify("Signed in as "+user.name+" ("+user.role+")");
@@ -1419,7 +1471,7 @@ function attemptLogin(login,pass){
 function logout(){
  currentUser=null;
  try{localStorage.removeItem(SESSION_KEY)}catch(e){}
- closeModal();setSide(false);cart={};posDiscount=0;posCustomer="";posPay="Cash";page="dashboard";
+ closeModal();setSide(false);cart={};posDiscount=0;posCustomer="";posPay="Cash";page="dashboard";filter="";pendingStartPage=null;
  root.classList.add("erp-locked");
  renderDemoUsers();showLoginError("");updateAccountUI();
  notify("Signed out");
@@ -1430,7 +1482,7 @@ function showAccount(){
  const pgs=rolePages();
  modal("Account & access",'<div class="erp-accountcard"><span class="erp-avatar erp-lgavatar" aria-hidden="true">'+esc(initials(currentUser.name))+'</span><div><b>'+esc(currentUser.name)+'</b><small>'+esc(currentUser.role)+' · @'+esc(currentUser.username)+'<br>'+esc(currentUser.email||"")+'</small></div></div>'
  +'<div class="erp-kv"><span>Role</span><b>'+esc(currentUser.role)+'</b></div>'
- +'<div class="erp-kv"><span>Module access</span><b>'+pgs.length+' of 16 modules</b></div>'
+ +'<div class="erp-kv"><span>Module access</span><b>'+pgs.length+' of '+Object.keys(PAGE_TITLES).length+' modules</b></div>'
  +'<div class="erp-rolelist">'+pgs.map(function(p){return '<span>'+esc(PAGE_TITLES[p])+'</span>'}).join("")+'</div>'
  +'<p class="erp-note">Demo session stored in this browser. Sign out to switch demo users.</p>'
  +'<div class="erp-actions" style="margin-top:12px">'+actionBtn("? ERP user guide","guide","")+actionBtn("Sign out","logout","","danger")+actionBtn("Close","close-modal","")+'</div>');
@@ -1442,19 +1494,25 @@ function guideCreds(){
 }
 function showGuide(){
  tourIdx=-1;
- const signed=!!currentUser;
+ const signed=!!currentUser,total=Object.keys(PAGE_TITLES).length;
+ const available=signed?tourSteps():[];
+ const first=available.length?PAGE_TITLES[available[0].page]:"Customers";
+ const tourLabel="Start guided tour"+(first==="Customers"?" from Customers":"");
+ let stepNo=0;
  const steps=GUIDE_STEPS.map(function(st){
-  let ctrl="";
+  let ctrl="",num="—";
   if(signed){
-   ctrl=canAccess(st.page)?actionBtn("Open "+PAGE_TITLES[st.page],"guide-go",'data-erp-guide="'+st.page+'"'):badge("No access for "+currentUser.role,"warn");
-  }else ctrl=badge("Sign in to open","blue");
-  return '<div class="erp-guide-step"><b>'+esc(st.title)+'</b><small>'+esc(st.desc)+'</small>'+ctrl+'</div>';
+   const allowed=canAccess(st.page);
+   if(allowed)num=String(++stepNo);
+   ctrl=allowed?actionBtn("Open "+PAGE_TITLES[st.page],"guide-go",'data-erp-guide="'+st.page+'"'):badge("No access for "+currentUser.role,"warn");
+  }else{num=String(++stepNo);ctrl=badge("Sign in to open","blue")}
+  return '<div class="erp-guide-step'+((signed&&!canAccess(st.page))?' erp-guide-off':'')+'"><b>'+(signed&&!canAccess(st.page)?"—":num)+' · '+esc(st.title)+'</b><small>'+esc(st.desc)+'</small>'+ctrl+'</div>';
  }).join("");
- modal("ERP user guide",'<p class="erp-sub" style="font-size:12px">Use this guide to run Ahan Mart from first customer contact to fulfilment, stock and reporting. The guided tour starts at <b>Customers</b> and moves through each step.</p>'
-  +(signed?'<div class="erp-actions" style="margin:12px 0 4px">'+actionBtn("Start guided tour from Customers","guide-tour","","primary")+'</div>':'<div class="erp-syncbox" style="margin-top:12px">Sign in with a demo user below to open modules and start the guided tour.</div>')
+ modal("ERP user guide",'<p class="erp-sub" style="font-size:12px">Use this guide to run Ahan Mart from first customer contact to fulfilment, stock and reporting. The guided tour for your role starts at <b>'+esc(first)+'</b> and moves through each available step.</p>'
+  +(signed?'<div class="erp-actions" style="margin:12px 0 4px">'+actionBtn(tourLabel,"guide-tour","","primary")+'</div>':'<div class="erp-syncbox" style="margin-top:12px">Sign in with a demo user below to open modules and start the guided tour.</div>')
   +'<div class="erp-guide-steps">'+steps+'</div>'
   +'<h3 style="font-size:12.5px;margin:16px 0 8px">Demo users &amp; credentials</h3>'+guideCreds()
-  +'<p class="erp-note">Owner and Manager can open all 16 modules. Cashier is limited to day-to-day sales and customer service. Storekeeper is limited to catalogue, stock, purchasing and delivery. Demo accounts are local to this browser and are not production security.</p>'
+  +'<p class="erp-note">Owner and Manager can open all '+total+' modules. Cashier is limited to day-to-day sales and customer service. Storekeeper is limited to catalogue, stock, purchasing and delivery. Demo accounts are local to this browser and are not production security.</p>'
   +'<div class="erp-actions" style="margin-top:12px">'+(signed?'':'<button type="button" class="erp-btn primary" data-erp-action="close-modal">Sign in</button>')+actionBtn("Close","close-modal","")+'</div>');
 }
 function tourSteps(){return GUIDE_STEPS.filter(function(st){return currentUser&&canAccess(st.page)})}
@@ -1484,20 +1542,20 @@ function tourStep(delta){
 /* ---------- dashboard ---------- */
 function dashboard(){
  const td=today();
- const d=db.sales.filter(function(s){return String(s.date||"").slice(0,10)===td});
+ const d=db.sales.filter(function(s){return localDay(s.date)===td});
  const rev=sum(d.map(function(s){return s.total}));
- const month=db.sales.filter(function(s){return String(s.date||"").slice(0,7)===td.slice(0,7)});
+ const month=db.sales.filter(function(s){return localDay(s.date).slice(0,7)===td.slice(0,7)});
  const mrev=sum(month.map(function(s){return s.total}));
  const low=db.products.filter(function(p){return p.stock<=p.low});
  const pending=db.orders.filter(function(o){return ["Completed","Cancelled"].indexOf(o.status)<0});
  const bars=Array.from({length:7},function(_,i){
   const x=new Date();x.setDate(x.getDate()-6+i);
-  const k=x.toISOString().slice(0,10);
-  const v=sum(db.sales.filter(function(s){return String(s.date||"").slice(0,10)===k}).map(function(s){return s.total}));
+  const k=localDay(x);
+  const v=sum(db.sales.filter(function(s){return localDay(s.date)===k}).map(function(s){return s.total}));
   return {d:x.toLocaleDateString("en",{weekday:"short"}),v:v};
  });
  const max=Math.max(1,...bars.map(function(x){return x.v}));
- view.innerHTML=head("Good day, Ahan Mart 👋","Your business at a glance · "+new Date().toLocaleDateString(),navBtn("＋ New sale","pos",true)+navBtn("Receive stock","purchases",false))
+ view.innerHTML=head("Good day, Ahan Mart","Your business at a glance · "+new Date().toLocaleDateString(),navBtn("＋ New sale","pos",true)+navBtn("Receive stock","purchases",false))
  +'<div class="erp-grid erp-stats">'
  +stat("TODAY'S SALES",money(rev),"৳",d.length+" transaction"+(d.length===1?"":"s"))
  +stat("MONTHLY REVENUE",money(mrev),"↗",month.length+" invoice"+(month.length===1?"":"s"))
@@ -1508,7 +1566,7 @@ function dashboard(){
  +card("Operations snapshot",
    '<div class="erp-totalrow"><span>Orders awaiting fulfilment</span><b>'+pending.length+'</b></div>'
   +'<div class="erp-totalrow"><span>Kitchen production batches</span><b>'+db.production.length+'</b></div>'
-  +'<div class="erp-totalrow"><span>Active delivery tasks</span><b>'+db.deliveries.filter(function(x){return x.status!=="Delivered"}).length+'</b></div>'
+  +'<div class="erp-totalrow"><span>Active delivery tasks</span><b>'+db.deliveries.filter(function(x){return x.status!=="Delivered"&&x.status!=="Failed"}).length+'</b></div>'
   +'<div class="erp-totalrow"><span>Active staff</span><b>'+db.staff.filter(function(x){return x.status==="Active"}).length+'</b></div>'
   +'<div class="erp-totalrow"><span>Stock value at cost</span><b>'+money(sum(db.products.map(function(p){return p.stock*p.cost})))+'</b></div>')
  +'</div><div style="height:14px"></div><div class="erp-grid erp-two">'
@@ -1532,8 +1590,9 @@ function showInvoice(id){
  const s=db.sales.find(function(x){return String(x.id)===String(id)});
  if(!s)return;
  const st=s.items.map(function(i){return '<div class="erp-receiptline"><span>'+esc(i.name)+' × '+esc(i.qty)+'</span><b>'+money(i.price*i.qty)+'</b></div>'}).join("");
+ const dt=new Date(s.date);
  modal("Invoice "+s.invoice,'<div class="erp-receipt"><h2>'+esc(db.settings.store)+'</h2><p>'+esc(db.settings.address)+'<br>'+esc(db.settings.phone)+'<br><b>INVOICE '+esc(s.invoice)+'</b></p>'
- +'<div class="erp-receiptline"><span>Date</span><span>'+esc(new Date(s.date).toLocaleString())+'</span></div>'
+ +'<div class="erp-receiptline"><span>Date</span><span>'+esc(isNaN(dt.getTime())?String(s.date||""):dt.toLocaleString())+'</span></div>'
  +'<div class="erp-receiptline"><span>Customer</span><span>'+esc(s.customer)+'</span></div>'
  +st
  +'<div class="erp-receiptline"><span>Subtotal</span><b>'+money(s.subtotal)+'</b></div>'
@@ -1565,10 +1624,12 @@ function posTotals(){
 }
 function tiles(list){
  return list.map(function(p){
-  const src=productPhoto(p);
+  const src=productPhoto(p),call=!(Number(p.price)>0),oos=Number(p.stock)<=0;
   const vis=src?'<img src="'+esc(src)+'" alt="" loading="lazy" decoding="async">':'<span class="erp-noimg" aria-hidden="true">'+esc(p.emoji||"▤")+'</span>';
-  const pr=Number(p.price)>0?'<span>'+money(p.price)+'</span>':'<span class="erp-callprice">Call for price</span>';
-  return '<button type="button" class="erp-product" data-erp-action="pos-add" data-erp-id="'+esc(p.id)+'" aria-label="Add '+esc(p.name)+' to sale">'+vis+'<div class="erp-pinfo"><b>'+esc(p.name)+'</b><small>'+esc(p.sku)+' · Stock '+esc(p.stock)+' '+esc(p.unit||"")+'</small><div class="erp-pprice">'+pr+'<span>＋</span></div></div></button>';
+  const pr=call?'<span class="erp-callprice">Call for price</span>':'<span>'+money(p.price)+'</span>';
+  const cls="erp-product"+(oos?" erp-product-oos":"")+(call?" erp-product-call":"");
+  const aria=call?"Call for price — set a selling price before adding "+p.name:(oos?"Out of stock: "+p.name:"Add "+p.name+" to sale");
+  return '<button type="button" class="'+cls+'" data-erp-action="pos-add" data-erp-id="'+esc(p.id)+'" aria-label="'+esc(aria)+'">'+vis+'<div class="erp-pinfo"><b>'+esc(p.name)+'</b><small>'+esc(p.sku)+' · '+esc(oos?"Out of stock":("Stock "+p.stock+" "+(p.unit||"")))+'</small><div class="erp-pprice">'+pr+'<span>＋</span></div></div></button>';
  }).join("")||'<div class="erp-empty" style="grid-column:1/-1">No matching products.</div>';
 }
 function posTiles(){
@@ -1651,7 +1712,11 @@ function orders(){
  +'</div>'
  +card("Order queue",table(["ORDER","CUSTOMER","CHANNEL","ITEMS","TOTAL","STATUS","UPDATE"],db.orders.slice().reverse().map(function(o){
   const items=Array.isArray(o.items)?o.items.length:0;
-  return '<tr><td><b>'+esc(o.ref)+'</b><br><small class="erp-muted">'+esc(String(o.date||"").slice(0,10))+'</small></td><td>'+esc(o.customer)+'<br><small class="erp-muted">'+esc(o.phone||"")+'</small></td><td>'+esc(o.channel||"—")+'</td><td>'+items+'</td><td><b>'+money(o.total)+'</b></td><td>'+badge(o.status,o.status==="Cancelled"?"red":o.status==="Completed"?"":"warn")+'</td><td><select class="erp-select erp-sel-inline" data-erp-order-ref="'+esc(o.ref)+'" aria-label="Update order '+esc(o.ref)+'">'+ORDER_STATUSES.map(function(s){return '<option'+(s===o.status?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select></td></tr>';
+  const meta=[localDay(o.date)];
+  if(o.mode)meta.push(o.mode==="pick"?"Pickup":"Delivery");
+  if(o.slot)meta.push(o.slot);
+  if(o.payment)meta.push(o.payment);
+  return '<tr><td><b>'+esc(o.ref)+'</b><br><small class="erp-muted">'+esc(meta.join(" · "))+'</small></td><td>'+esc(o.customer)+'<br><small class="erp-muted">'+esc(o.phone||"")+'</small></td><td>'+esc(o.channel||"—")+'</td><td>'+items+'</td><td><b>'+money(o.total)+'</b></td><td>'+badge(o.status,o.status==="Cancelled"?"red":o.status==="Completed"?"":"warn")+'</td><td><select class="erp-select erp-sel-inline" data-erp-order-ref="'+esc(o.ref)+'" aria-label="Update order '+esc(o.ref)+'">'+ORDER_STATUSES.map(function(s){return '<option'+(s===o.status?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select></td></tr>';
  })));
 }
 function orderForm(){
@@ -1698,7 +1763,10 @@ function saveProduct(id){
  if(!name||!isFinite(price)||price<0||!isFinite(cost)||cost<0||!isFinite(stock)||stock<0||!isFinite(low)||low<0)return notify("Enter a valid name, price, cost and stock");
  const ex=(id!=null?findProduct(id):null);
  if(id!=null&&!ex)return notify("Product not found");
- const data={name:name,bn:bn,sku:sku||("AH-"+pad(db.products.length+1,4)),category:Number($("f-cat").value)||4,cost:cost,price:price,stock:Math.round(stock),low:Math.round(low),unit:$("f-unit").value||"pcs",active:!!$("f-active").checked};
+ const finalSku=sku||("AH-"+pad(db.products.length+1,4));
+ const dup=db.products.find(function(p){return String(p.sku||"").toLowerCase()===finalSku.toLowerCase()&&(id==null||String(p.id)!==String(id))});
+ if(dup)return notify("SKU "+finalSku+" is already used by "+dup.name);
+ const data={name:name,bn:bn,sku:finalSku,category:Number($("f-cat").value)||4,cost:cost,price:price,stock:Math.round(stock),low:Math.round(low),unit:$("f-unit").value||"pcs",active:!!$("f-active").checked};
  if(ex)Object.assign(ex,data);
  else{
   let nid=(typeof D!=="undefined"&&Array.isArray(D))?D.length:uid();
@@ -1831,6 +1899,7 @@ function setDelivery(id,status){
  const o=db.orders.find(function(x){return x.ref===d.order});
  if(o){
   if(status==="Delivered")o.status="Completed";
+  else if(status==="Failed")o.status="Confirmed";
   else if(status==="Picked up"||status==="On the way")o.status="Out for delivery";
  }
  save();renderPage();notify("Delivery updated");
@@ -1908,8 +1977,8 @@ function staff(){
  })))
  +'<div style="height:14px"></div>'
  +card("ERP login accounts (demo)",table(["NAME","ROLE","USERNAME","EMAIL","MODULES"],db.users.map(function(u){
-  const pgs=ROLE_PAGES[u.role],count=(pgs===null||pgs===undefined)?16:pgs.length;
-  return '<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.role)+'</td><td><code>'+esc(u.username)+'</code></td><td>'+esc(u.email||"—")+'</td><td>'+count+' / 16</td></tr>';
+  const pgs=ROLE_PAGES[u.role],total=Object.keys(PAGE_TITLES).length,count=(pgs===null||pgs===undefined)?total:pgs.length;
+  return '<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.role)+'</td><td><code>'+esc(u.username)+'</code></td><td>'+esc(u.email||"—")+'</td><td>'+count+' / '+total+'</td></tr>';
  }))+'<p class="erp-note">Passwords are shown on the sign-in screen and in the ERP user guide. Sign out from the top-right account button to switch users.</p>');
 }
 function staffForm(id){
@@ -2021,6 +2090,14 @@ function restore(e){
    const prev=currentUser?Object.assign({},currentUser):null;
    if(prev)currentUser=prev;
    syncCurrentUser();
+   cart={};posDiscount=0;posCustomer="";posPay="Cash";filter="";
+   try{
+    if(typeof D!=="undefined"&&Array.isArray(D)){
+     while(D.length>BASE_PRODUCTS.length)D.pop();
+     if(typeof S!=="undefined"&&S.cart)Object.keys(S.cart).forEach(function(k){if(!D[k])delete S.cart[k]});
+     if(typeof S!=="undefined"&&S.last&&S.last.cart)Object.keys(S.last.cart).forEach(function(k){if(!D[k])delete S.last.cart[k]});
+    }
+   }catch(e){}
    closeModal();
    if(currentUser){root.classList.remove("erp-locked");save();renderPage();notify("Backup restored")}
    else{root.classList.add("erp-locked");renderDemoUsers();showLoginError("");updateAccountUI();notify("Backup restored — sign in again")}
@@ -2034,7 +2111,7 @@ function resetDemo(){
  let ok=true;
  try{ok=window.confirm("Reset all local ERP demo records? This cannot be undone.")}catch(e){}
  if(!ok)return;
- db=defaults();cart={};posDiscount=0;
+ db=defaults();cart={};posDiscount=0;posCustomer="";posPay="Cash";filter="";
  syncCurrentUser();
  try{
   if(typeof D!=="undefined"&&Array.isArray(D)){
@@ -2214,11 +2291,25 @@ if(loginForm){
 });
 $("hamb").addEventListener("click",function(){setSide(!sideOpen)});
 $("global-search").addEventListener("keydown",function(e){
- if(e.key==="Enter"){e.preventDefault();filter=e.target.value;nav("products")}
+ if(e.key!=="Enter")return;
+ e.preventDefault();
+ if(!currentUser){notify("Sign in to search products");return}
+ if(!canAccess("products")){notify((currentUser.role||"This role")+" cannot open "+PAGE_TITLES.products);return}
+ filter=e.target.value;
+ nav("products",true);
 });
 function anyErpModalOpen(){return modalOpen()}
 document.addEventListener("keydown",function(e){
  if(!isOpenFlag)return;
+ if(e.key==="Tab"&&anyErpModalOpen()){
+  const items=[...modalBg.querySelectorAll('a[href],button:not([disabled]),input:not([type=hidden]):not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(function(el){return !el.hidden&&!el.closest('[hidden]')});
+  if(items.length){
+   const first=items[0],last=items[items.length-1],a=document.activeElement;
+   if(e.shiftKey&&(a===first||!modalBg.contains(a))){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&(a===last||!modalBg.contains(a))){e.preventDefault();first.focus()}
+  }
+  return;
+ }
  if(e.key==="Escape"){
   if(anyErpModalOpen()){e.preventDefault();closeModal()}
   else if(sideOpen){e.preventDefault();setSide(false)}
